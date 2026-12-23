@@ -47,6 +47,8 @@ The prototype does not configure a workbench login. Run it on localhost for a si
 
 Compose binds port 8000 to VM loopback by default. For a VM demo, use an SSH local port forward and open localhost on your workstation. Expose it on an officer network only behind the insurer's authenticated gateway.
 
+The Oracle VM that hosts JobBeeper already uses port 8000. Keep its services untouched and run the claims stack on a separate loopback port with `HOST_PORT=8003 docker compose up -d --build`. A private workstation preview can use `ssh -L 18003:127.0.0.1:8003 <ssh-user>@<oracle-vm>` and then open [http://localhost:18003](http://localhost:18003). This tunnel is private and does not satisfy the public live-link requirement by itself. Public routing needs a separate reviewed proxy route and must not replace JobBeeper's existing service or data volumes.
+
 The `.env.example` keeps SOAP credentials blank. Add the assignment's sandbox values locally to the untracked `.env` file, then replace them with secret-manager values for deployment. The database and claim files live under `data/`, which is ignored by Git.
 
 ## Evaluation hook
@@ -97,7 +99,7 @@ The local OCR plus sandbox policy-lookup run evaluated all 20 supplied gold clai
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. Production authentication and roles are absent |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Sandbox policy reads were exercised, while live submit/reconcile remains unverified |
-| M7 Released claim type and co-pay change | Waiting for the exact released specification. The portal page available during implementation did not show its parameters |
+| M7 Released claim type and co-pay change | Waiting for the exact released specification. The portal page and supplied ZIP do not show its parameters |
 | G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
