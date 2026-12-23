@@ -50,7 +50,7 @@ Run the application, database, source documents, logs, backups, OCR, and any cla
 
 ## Oracle VM deployment
 
-The Compose file is suitable for a Linux Oracle VM with Docker Engine and the Compose plugin. It binds port `8000` to VM loopback. For a private demo, access it through an SSH tunnel. To provide the required public evaluation link, configure a TLS reverse proxy and authentication, open only the required network ports, and keep claim data and secrets on the VM. Select an India region and verify the VM, attached storage, backups, and any model endpoint remain in India. The container has not been built on this Windows workstation because Docker CLI is unavailable here.
+The Compose file is suitable for a Linux Oracle VM with Docker Engine and the Compose plugin. It binds port `8000` to VM loopback by default and supports `HOST_PORT=8003` for a second service on a host that already uses port 8000. For a private demo, access it through an SSH tunnel. To provide the required public evaluation link, configure a separate TLS reverse proxy route and expose only the required network ports without replacing any existing service or data volume. Select an India region and verify the VM, attached storage, backups, and any model endpoint remain in India. The container has not been built on this Windows workstation because Docker CLI is unavailable here.
 
 ## Five-officer pilot
 
