@@ -7,3 +7,12 @@
 - Added the opt-in evaluation hook, local evaluation utility, container setup, and pilot/data-residency documentation.
 - The scheduled 23 Dec claim-type and co-pay change is pending release of its exact specification. No rule has been inferred ahead of that release.
 
+## 0.1.1 — reliability hardening
+
+- Reject non-finite OCR, amount, age, and fraud-total values, and flag malformed date or bill-total inputs for officer review.
+- Apply one room-rent cap across multiple room-rent lines and prorate related charges from the combined room-rent ratio.
+- Make claim, job, and audit-event creation atomic. Clean up partial uploads and downloads when intake or size checks fail.
+- Expanded coverage to 41 tests across policy boundaries, malformed inputs, upload rollback, download limits, SSRF checks, and private redirects.
+- Re-ran all 20 gold claims with 100% decision accuracy, ₹0.10 payable MAE, and field F1 of 1.00 except discharge date at 0.95.
+- The M7 specification remains unavailable in the portal and supplied claims pack, so its claim type and co-pay rule remain unimplemented pending exact parameters.
+

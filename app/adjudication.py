@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import calendar
+import math
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any
@@ -22,8 +23,9 @@ def _money(value: Any) -> float:
         amount = Decimal(str(value))
         if not amount.is_finite() or amount < 0:
             return 0.0
-        return float(amount)
-    except (InvalidOperation, TypeError, ValueError):
+        converted = float(amount)
+        return converted if math.isfinite(converted) else 0.0
+    except (InvalidOperation, TypeError, ValueError, OverflowError):
         return 0.0
 
 

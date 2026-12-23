@@ -79,7 +79,7 @@ Run unit tests with `pytest -q`.
 
 ### Local gold-set baseline
 
-The local OCR plus sandbox policy-lookup run evaluated all 20 supplied gold claims. It reached 100% decision accuracy and ₹0.10 payable MAE. Field F1 was 1.00 for patient name, admission date, diagnosis, and billed total, and 0.95 for discharge date. Mean latency was 7.36 seconds for ingestion, 5.21 seconds for policy lookup, and 12.57 seconds end to end in that run. These are synthetic-set measurements, not a production accuracy or latency guarantee. The discharge-date miss is retained as a source conflict for officer review rather than silently inferred from other dates.
+The local OCR plus sandbox policy-lookup run evaluated all 20 supplied gold claims. It reached 100% decision accuracy and ₹0.10 payable MAE. Field F1 was 1.00 for patient name, admission date, diagnosis, and billed total, and 0.95 for discharge date. Mean latency was 8.32 seconds for ingestion, 5.36 seconds for policy lookup, and 13.68 seconds end to end in the latest run. These are synthetic-set measurements, not a production accuracy or latency guarantee. The discharge-date miss is retained as a source conflict for officer review rather than silently inferred from other dates.
 
 ## Workbench review flow
 
@@ -100,7 +100,7 @@ The local OCR plus sandbox policy-lookup run evaluated all 20 supplied gold clai
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. Production authentication and roles are absent |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Sandbox policy reads were exercised, while live submit/reconcile remains unverified |
 | M7 Released claim type and co-pay change | Waiting for the exact released specification. The portal page and supplied ZIP do not show its parameters |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 41 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |
