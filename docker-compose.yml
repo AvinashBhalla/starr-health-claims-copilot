@@ -1,0 +1,18 @@
+services:
+  claims-copilot:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /srv/starr/data/starr_claims.sqlite3
+      DATA_DIR: /srv/starr/data/claims
+    volumes:
+      - starr-data:/srv/starr/data
+    restart: unless-stopped
+
+volumes:
+  starr-data:
+

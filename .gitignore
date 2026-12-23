@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/
+*.zip
+gold_set_*.json
+claims_index.json
+predictions*.json
+*.sqlite3
+*.db
+dist/
+build/
+

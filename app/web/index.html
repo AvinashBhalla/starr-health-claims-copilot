@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starr Health · Claims Copilot</title>
+  <style>
+    :root { color-scheme: light; --ink:#182833; --muted:#62747d; --line:#d9e2e5; --teal:#087e80; --mint:#e7f5f2; --amber:#fff2d7; --red:#a63d38; --paper:#f5f8f8; }
+    * { box-sizing:border-box } body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif }
+    header { background:#103940; color:white; padding:17px 26px; display:flex; align-items:center; justify-content:space-between }
+    header strong { font-size:16px; letter-spacing:.02em } header span { color:#b7d6d3; font-size:12px }
+    main { max-width:1400px; margin:auto; padding:22px; display:grid; grid-template-columns:360px 1fr; gap:18px }
+    .card { background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 16px #183d4408 }
+    .queue { overflow:hidden } .card-head { padding:15px 17px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center }
+    h1,h2,h3,p { margin:0 } h1 { font-size:18px } h2 { font-size:15px } h3 { font-size:13px }
+    .subtle { color:var(--muted); font-size:12px } button { cursor:pointer; border:0; background:var(--teal); color:white; border-radius:7px; padding:9px 12px; font-weight:650 }
+    button.secondary { color:var(--teal); background:var(--mint) } button:disabled { opacity:.5; cursor:default }
+    .metrics { display:flex; gap:9px; padding:12px; border-bottom:1px solid var(--line) } .metric { flex:1; background:#f5f8f8; padding:9px; border-radius:8px; text-align:center }
+    .metric b { display:block; font-size:18px } .metric small { color:var(--muted) }
+    .claim-row { padding:13px 15px; border-bottom:1px solid #edf1f2; cursor:pointer } .claim-row:hover,.claim-row.active { background:#eaf6f4 }
+    .rowtop { display:flex; justify-content:space-between; gap:8px; font-weight:700 } .rowbottom { margin-top:4px; display:flex; justify-content:space-between; color:var(--muted); font-size:12px }
+    .badge { display:inline-flex; border-radius:20px; padding:3px 8px; font-size:11px; font-weight:700; background:#edf1f2; color:#53646a; white-space:nowrap }
+    .badge.queued,.badge.processing { color:#8c6100; background:var(--amber) } .badge.ready { color:#146a61; background:var(--mint) } .badge.failed,.badge.query { color:var(--red); background:#fdecea }
+    .detail { min-width:0 } .detail-empty { min-height:380px; display:grid; place-items:center; color:var(--muted); text-align:center; padding:30px }
+    .detail-head { padding:18px 20px; display:flex; align-items:start; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line) }
+    .detail-head h1 { margin-bottom:4px } .decision-pill { text-transform:uppercase; letter-spacing:.05em }
+    .detail-body { padding:18px 20px } .section { margin:0 0 20px } .section h2 { margin-bottom:10px }
+    .fields { display:grid; grid-template-columns:repeat(5,minmax(110px,1fr)); gap:8px }
+    .field { padding:10px; border:1px solid var(--line); border-radius:8px; min-width:0 } .field label { display:block; color:var(--muted); font-size:11px; margin-bottom:4px }
+    .field a { color:var(--teal); font-weight:650; text-decoration:none; overflow-wrap:anywhere } .field a:hover { text-decoration:underline }
+    .fraud { padding:10px; border-radius:8px; background:var(--amber); color:#6a4a00; margin:8px 0 }
+    .docs { display:flex; gap:8px; flex-wrap:wrap } .doc { padding:9px 11px; border:1px solid var(--line); border-radius:8px; color:var(--teal); text-decoration:none; }
+    table { width:100%; border-collapse:collapse; font-size:12px } th { color:var(--muted); text-align:left; font-weight:650 } th,td { padding:8px 7px; border-bottom:1px solid #edf1f2; vertical-align:top } td.money { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums }
+    .reason { color:#4e6268; max-width:410px } .clauses { color:var(--teal); white-space:nowrap }
+    .action { border:1px solid #cfe1df; background:#f7fbfa; padding:14px; border-radius:10px } .action-grid { display:grid; grid-template-columns:140px 160px 1fr auto; gap:9px; align-items:end }
+    input,select { width:100%; font:inherit; border:1px solid #cbd9dc; padding:9px; border-radius:7px; background:white } .control label { display:block; font-size:11px; color:var(--muted); margin-bottom:4px }
+    .audit { max-height:190px; overflow:auto; border:1px solid var(--line); border-radius:8px } .audit-row { padding:8px 10px; border-bottom:1px solid #edf1f2; font-size:12px } .audit-row:last-child { border:0 }
+    .notice { margin-top:10px; font-size:12px; color:var(--muted) } .toast { position:fixed; right:20px; bottom:20px; background:#123e42; color:white; padding:12px 15px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none } .toast.show { opacity:1 }
+    @media(max-width:900px) { main { grid-template-columns:1fr } .fields { grid-template-columns:repeat(2,1fr) } .action-grid { grid-template-columns:1fr 1fr } }
+  </style>
+</head>
+<body>
+  <header><div><strong>STARR HEALTH</strong> <span>Claims Copilot · Officer Workbench</span></div><span id="health">Connecting…</span></header>
+  <main>
+    <aside class="card queue">
+      <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><button class="secondary" id="refresh">Refresh</button></div>
+      <div class="metrics" id="metrics"></div>
+      <div id="queue-list"></div>
+      <div style="padding:13px 15px;border-top:1px solid var(--line)">
+        <h3 style="margin-bottom:9px">Add claim documents</h3>
+        <form id="upload-form">
+          <input name="claim_id" placeholder="Claim ID, for example CLM061" required style="margin-bottom:7px">
+          <input name="policy_number" placeholder="Policy number" required style="margin-bottom:7px">
+          <input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp" required style="margin-bottom:8px">
+          <button type="submit">Queue claim</button>
+        </form>
+      </div>
+    </aside>
+    <section class="card detail" id="detail"><div class="detail-empty"><div><h2>Choose a claim</h2><p style="margin-top:5px">Field values link to their source page. Review every suggested amount before submitting it to core.</p></div></div></section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    let selectedClaim = null;
+    const esc = (value) => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const money = value => value == null ? "—" : "₹" + Number(value).toLocaleString("en-IN", {maximumFractionDigits:2});
+    const toast = message => { const el=document.querySelector('#toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2600); };
+    async function api(url, options) { const response=await fetch(url,options); if(!response.ok) { let text=await response.text(); try { text=JSON.parse(text).detail || text } catch {} throw new Error(text) } return response.json(); }
+    async function refresh() {
+      const [queue, metrics, health] = await Promise.all([api('/api/claims'),api('/api/metrics'),api('/health')]);
+      document.querySelector('#health').textContent = health.soap_configured ? 'Core connected · officer confirmation required' : 'Local mode · SOAP credentials not configured';
+      document.querySelector('#queue-count').textContent = `${queue.items.length} claims`;
+      document.querySelector('#metrics').innerHTML = `<div class="metric"><b>${metrics.queued+metrics.processing}</b><small>In flight</small></div><div class="metric"><b>${metrics.ready}</b><small>Ready</small></div><div class="metric"><b>${metrics.failed}</b><small>Failed</small></div>`;
+      document.querySelector('#queue-list').innerHTML = queue.items.map(item => `<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(item.status)}</span></div><div class="rowbottom"><span>${esc(item.policy_number)}</span><span>${item.decision ? `${esc(item.decision)} · ${money(item.payable_amount)}` : (item.fraud_flags?.length ? '⚠ Review signal' : '')}</span></div></div>`).join('') || '<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
+      document.querySelectorAll('.claim-row').forEach(el => el.onclick=()=>openClaim(el.dataset.id));
+      if(selectedClaim) { const present=queue.items.some(item=>item.claim_id===selectedClaim); if(present) await renderDetail(selectedClaim); }
+    }
+    async function openClaim(id) { selectedClaim=id; await refresh(); }
+    function sourceLink(field, claim) {
+      const src=claim.fields?.field_sources?.[field]; const doc=claim.documents.find(d=>d.filename===src?.filename);
+      if(!src||!doc) return esc(claim.fields?.[field]);
+      return `<a target="_blank" rel="noopener" href="/api/documents/${doc.id}${src.page?`#page=${src.page}`:''}" title="${esc(src.filename)}, page ${src.page}">${esc(claim.fields?.[field])} ↗ p.${src.page}</a>`;
+    }
+    async function renderDetail(id) {
+      const c=await api(`/api/claims/${encodeURIComponent(id)}`); const detail=document.querySelector('#detail');
+      if(c.status!=='ready') { const job=c.job; detail.innerHTML=`<div class="detail-head"><div><h1>${esc(c.claim_id)}</h1><p class="subtle">${esc(c.policy_number)}</p></div><span class="badge ${esc(c.status)}">${esc(c.status)}</span></div><div class="detail-empty"><div><h2>${esc(job?.stage||'Processing documents')}</h2><progress max="100" value="${Number(job?.progress||0)}" style="width:min(360px,80vw);margin:15px 0"></progress><p class="subtle">${Number(job?.progress||0)}% · OCR, policy lookup, checks and pricing run asynchronously.</p>${job?.error?`<p style="color:var(--red);margin-top:9px">${esc(job.error)}</p>`:''}</div></div>`; return; }
+      const sourceFields=[['patient_name','Patient'],['admission_date','Admission'],['discharge_date','Discharge'],['diagnosis','Diagnosis'],['total_billed','Total billed']];
+      const flags=(c.fraud_flags||[]).map(flag=>`<span class="badge query">${esc(flag.replaceAll('_',' '))}</span>`).join(' ');
+      const clauseText=(c.policy.citations||[]).map(cl=>`<div class="audit-row"><b>Clause ${esc(cl.number)} · ${esc(cl.title)}</b><div class="subtle">${esc(cl.text)}</div></div>`).join('');
+      detail.innerHTML=`<div class="detail-head"><div><h1>${esc(c.claim_id)}</h1><div class="subtle">Policy ${esc(c.policy_number)} · ${esc(c.policy.plan||'Plan lookup unavailable')} ${c.policy.member_name?`· ${esc(c.policy.member_name)}`:''} · Rule version ${esc(c.policy.rule_version||'unknown')}</div></div><div style="text-align:right"><span class="badge decision-pill ${esc(c.decision)}">${esc(c.decision)}</span><div style="font-size:23px;font-weight:750;margin-top:5px">${money(c.payable_amount)}</div><div class="subtle">of ${money(c.billed_amount)}</div></div></div>
+        <div class="detail-body"><section class="section"><h2>Extracted claim fields</h2><div class="fields">${sourceFields.map(([key,label])=>`<div class="field"><label>${label}</label><div>${sourceLink(key,c)}</div></div>`).join('')}</div>${flags?`<div class="fraud"><b>Quality and fraud signals</b><div style="margin-top:7px">${flags}</div></div>`:''}${c.metrics?.warnings?.map(w=>`<div class="notice">${esc(w)}</div>`).join('')||''}</section>
+        <section class="section"><h2>Source documents</h2><div class="docs">${c.documents.map(doc=>`<a class="doc" target="_blank" rel="noopener" href="/api/documents/${doc.id}">${esc(doc.filename)} <span class="subtle">· ${doc.page_count} page(s)</span></a>`).join('')||'<span class="subtle">No source files recorded.</span>'}</div></section>
+        <section class="section"><h2>Line-by-line adjudication</h2><div style="overflow:auto"><table><thead><tr><th>Charge</th><th>Source</th><th style="text-align:right">Billed</th><th style="text-align:right">Payable</th><th>Reason and policy citation</th></tr></thead><tbody>${c.lines.map(line=>`<tr><td>${esc(line.description)}</td><td>${line.source?`<a target="_blank" rel="noopener" href="${c.documents.find(d=>d.filename===line.source.filename)?`/api/documents/${c.documents.find(d=>d.filename===line.source.filename).id}#page=${line.source.page}`:'#'}">p.${esc(line.source.page)}</a>`:'—'}</td><td class="money">${money(line.amount)}</td><td class="money">${money(line.payable_amount)}</td><td class="reason">${esc(line.reason)} <span class="clauses">${(line.policy_clauses||[]).map(n=>`§${esc(n)}`).join(' ')}</span></td></tr>`).join('')||'<tr><td colspan="5" class="subtle">No itemized charges were confidently extracted. Review the source bill and enter the officer decision below.</td></tr>'}</tbody></table></div></section>
+        <section class="section"><h2>Policy citations</h2><div class="audit">${clauseText||'<div class="audit-row subtle">No citations were available. Policy lookup needs review.</div>'}</div></section>
+        ${c.policy.llm_interpretation?`<section class="section"><h2>Clause interpretation</h2><p>${esc(c.policy.llm_interpretation.summary)}</p><div class="subtle">Model cited clauses ${esc(c.policy.llm_interpretation.citations.join(', ')||'none')}. Arithmetic remains rule-calculated.</div></section>`:''}
+        <section class="section action"><h2 style="margin-bottom:10px">Officer decision and core submission</h2><form id="decision-form"><div class="action-grid"><div class="control"><label>Decision</label><select name="decision"><option value="approve">Approve</option><option value="partial">Partial</option><option value="reject">Reject</option><option value="query">Query</option></select></div><div class="control"><label>Payable amount (INR)</label><input name="payable_amount" type="number" min="0" step="0.01" value="${esc(c.payable_amount??0)}" required></div><div class="control"><label>Officer reason</label><input name="reason" minLength="5" value="${esc(c.reason||'Reviewed suggested calculation')}" required></div><button type="submit">Confirm and submit</button></div><div class="notice">This action is audit logged. If the SOAP core is configured, the adapter submits with an idempotency key and checks the returned claim status.</div></form><div class="notice">Core status: ${esc(c.soap_status||'not submitted')}${c.soap_status?` · <button class="secondary" id="reconcile" type="button">Reconcile status</button>`:''}</div></section>
+        <section class="section"><h2>Audit history</h2><div class="audit">${c.audit.map(event=>`<div class="audit-row"><b>${esc(event.event_type.replaceAll('_',' '))}</b><span class="subtle"> · ${esc(event.actor)} · ${esc(event.created_at)}</span><div class="subtle">${esc(JSON.stringify(event.details))}</div></div>`).join('')}</div></section></div>`;
+      const decisionForm=document.querySelector('#decision-form');
+      decisionForm.elements.decision.value=c.decision||'query';
+      decisionForm.elements.decision.onchange=()=>{ if(decisionForm.elements.decision.value==='reject') decisionForm.elements.payable_amount.value=0; };
+      decisionForm.onsubmit=async event=>{event.preventDefault();const payload=Object.fromEntries(new FormData(decisionForm));payload.payable_amount=Number(payload.payable_amount);try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/decision`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});toast(result.soap.status==='error'?'Saved locally; core submission needs retry':'Officer decision saved');await refresh()}catch(error){toast(error.message)}};
+      document.querySelector('#reconcile')?.addEventListener('click',async()=>{try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/reconcile`,{method:'POST'});toast(`Core status ${result.core.Status||'updated'}`);await refresh()}catch(error){toast(error.message)}});
+    }
+    document.querySelector('#refresh').onclick=()=>refresh().catch(error=>toast(error.message));
+    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;uploadForm.reset();await refresh()}catch(error){toast(error.message)}};
+    refresh().catch(error=>toast(error.message));
+    setInterval(()=>refresh().catch(()=>{}),4000);
+  </script>
+</body>
+</html>

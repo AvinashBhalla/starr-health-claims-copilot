@@ -122,4 +122,3 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the system diagram, data model, trade
 - The assignment's change request is scheduled to unlock on 23 Dec at 10:00. The new claim type and rule are not guessed in advance. Add the released specification to `CHANGELOG.md`, implement it as a versioned rule, and extend regression fixtures before submission.
 - Public repository publication should contain code and docs only. The supplied claims, gold labels, OCR outputs, local database, and `.env` remain untracked.
 
-
