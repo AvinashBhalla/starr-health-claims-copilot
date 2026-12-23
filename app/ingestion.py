@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 import re
 import threading
@@ -136,7 +137,7 @@ def _amount(raw: str) -> float | None:
             if len(groups[-1]) == 2 and len(groups[-2]) == 3:
                 raw = ",".join(groups[:-1]) + "." + groups[-1]
         value = float(raw.replace(",", ""))
-        return value if value >= 0 else None
+        return value if math.isfinite(value) and value >= 0 else None
     except ValueError:
         return None
 

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 from difflib import SequenceMatcher
+from datetime import date
+from math import isfinite
 from typing import Any
 
 from app.db import Database
@@ -25,22 +27,45 @@ def _names_from_text(text: str) -> list[str]:
     return result
 
 
+def _valid_date(value: Any) -> date | None:
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def _valid_amount(value: Any) -> float | None:
+    try:
+        amount = float(value)
+        return amount if isfinite(amount) and amount >= 0 else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
 def detect_fraud(claim_id: str, extracted: dict[str, Any], document_hashes: list[tuple[str, str]], database: Database) -> list[str]:
     flags: list[str] = []
     fields = extracted.get("fields") or {}
-    admission = fields.get("admission_date")
-    discharge = fields.get("discharge_date")
-    if admission and discharge and admission > discharge:
+    admission_raw = fields.get("admission_date")
+    discharge_raw = fields.get("discharge_date")
+    admission = _valid_date(admission_raw)
+    discharge = _valid_date(discharge_raw)
+    if admission_raw and discharge_raw and (not admission or not discharge or admission > discharge):
         flags.append("impossible_dates")
     dates = fields.get("document_dates") or []
-    if admission and discharge and len(dates) > 1:
-        if min(dates) > max(admission, discharge) or max(dates) < min(admission, discharge):
+    valid_dates = [parsed for parsed in (_valid_date(value) for value in dates) if parsed]
+    if admission and discharge and len(valid_dates) > 1:
+        if min(valid_dates) > max(admission, discharge) or max(valid_dates) < min(admission, discharge):
             flags.append("impossible_dates")
 
-    total = fields.get("printed_bill_total") or fields.get("total_billed")
+    total_raw = fields.get("printed_bill_total") if fields.get("printed_bill_total") is not None else fields.get("total_billed")
+    total = _valid_amount(total_raw)
     line_items = extracted.get("line_items") or []
-    line_total = sum(float(item.get("amount") or 0) for item in line_items)
-    if total and len(line_items) >= 2 and abs(float(total) - line_total) > max(10, float(total) * 0.03):
+    line_total = sum(_valid_amount(item.get("amount")) or 0 for item in line_items)
+    if total_raw is not None and total is None:
+        flags.append("total_mismatch")
+    elif total is not None and len(line_items) >= 2 and abs(total - line_total) > max(10, total * 0.03):
         flags.append("total_mismatch")
 
     names = []

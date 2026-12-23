@@ -47,35 +47,42 @@ def _validate_download_url(url: str) -> None:
 
 async def _download_file(url: str, destination: Path, max_bytes: int) -> Path:
     current = url
-    async with httpx.AsyncClient(timeout=httpx.Timeout(45, connect=10), follow_redirects=False) as client:
-        for hop in range(4):
-            _validate_download_url(current)
-            async with client.stream("GET", current) as response:
-                if response.status_code in {301, 302, 303, 307, 308}:
-                    if hop == 3:
-                        raise ValueError("File URL redirected too many times")
-                    location = response.headers.get("location")
-                    if not location:
-                        raise ValueError("File redirect did not include a location")
-                    current = urljoin(current, location)
-                    continue
-                response.raise_for_status()
-                size_header = response.headers.get("content-length")
-                if size_header and int(size_header) > max_bytes:
-                    raise ValueError("Downloaded file exceeds the configured size limit")
-                byte_count = 0
-                with destination.open("wb") as output:
-                    async for chunk in response.aiter_bytes():
-                        byte_count += len(chunk)
-                        if byte_count > max_bytes:
-                            output.close()
-                            destination.unlink(missing_ok=True)
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(45, connect=10), follow_redirects=False) as client:
+            for hop in range(4):
+                _validate_download_url(current)
+                async with client.stream("GET", current) as response:
+                    if response.status_code in {301, 302, 303, 307, 308}:
+                        if hop == 3:
+                            raise ValueError("File URL redirected too many times")
+                        location = response.headers.get("location")
+                        if not location:
+                            raise ValueError("File redirect did not include a location")
+                        current = urljoin(current, location)
+                        continue
+                    response.raise_for_status()
+                    size_header = response.headers.get("content-length")
+                    if size_header:
+                        try:
+                            announced_size = int(size_header)
+                        except ValueError as exc:
+                            raise ValueError("File response contained an invalid content length") from exc
+                        if announced_size > max_bytes:
                             raise ValueError("Downloaded file exceeds the configured size limit")
-                        output.write(chunk)
-                if byte_count == 0:
-                    raise ValueError("Downloaded file was empty")
-                return destination
-    raise ValueError("File download failed")
+                    byte_count = 0
+                    with destination.open("wb") as output:
+                        async for chunk in response.aiter_bytes():
+                            byte_count += len(chunk)
+                            if byte_count > max_bytes:
+                                raise ValueError("Downloaded file exceeds the configured size limit")
+                            output.write(chunk)
+                    if byte_count == 0:
+                        raise ValueError("Downloaded file was empty")
+                    return destination
+        raise ValueError("File download failed")
+    except BaseException:
+        destination.unlink(missing_ok=True)
+        raise
 
 
 class ClaimProcessor:

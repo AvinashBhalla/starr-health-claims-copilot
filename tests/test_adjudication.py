@@ -127,3 +127,46 @@ def test_icu_room_uses_the_icu_limit_and_compact_ocr_labels_are_recognized():
     assert result["payable_amount"] == 29900
     assert result["decision"] == "partial"
 
+
+def test_multiple_room_rent_lines_share_one_room_cap_and_prorate_related_charges():
+    result = adjudicate(
+        {"admission_date": "2026-10-01", "discharge_date": "2026-10-03", "diagnosis": "Pneumonia", "room_type": "normal", "total_billed": 30000},
+        [
+            {"description": "Room rent day 1", "amount": 10000},
+            {"description": "Room rent day 2", "amount": 10000},
+            {"description": "Nursing charges", "amount": 10000},
+        ],
+        {"plan": "SMART", "sum_insured": 500000, "age": 45},
+        [],
+    )
+
+    assert result["payable_amount"] == 15000
+    assert [line["payable_amount"] for line in result["lines"]] == [5000, 5000, 5000]
+    assert all("4.1" in line["policy_clauses"] for line in result["lines"])
+    assert "4.2" in result["lines"][2]["policy_clauses"]
+
+
+def test_malformed_age_falls_back_to_extracted_age_and_non_finite_amounts_are_ignored():
+    result = adjudicate(
+        {"admission_date": "2026-10-01", "discharge_date": "2026-10-02", "diagnosis": "Pneumonia", "patient_age": 65, "total_billed": float("inf")},
+        [{"description": "Medicine", "amount": 1000}, {"description": "Invalid OCR amount", "amount": float("nan")}],
+        {"plan": "SMART", "sum_insured": 500000, "age": "unknown"},
+        [],
+    )
+
+    assert result["payable_amount"] == 900
+    assert result["billed_amount"] == 1000
+    assert len(result["lines"]) == 1
+    assert "6.1" in result["lines"][0]["policy_clauses"]
+
+
+def test_billed_amount_uses_half_up_rounding():
+    result = adjudicate(
+        {"admission_date": "2026-10-01", "discharge_date": "2026-10-02", "diagnosis": "Pneumonia", "total_billed": 10.5},
+        [{"description": "Medicine", "amount": 10.5}],
+        {"plan": "FAMILY", "sum_insured": 500000, "age": 45},
+        [],
+    )
+
+    assert result["billed_amount"] == 11
+

@@ -22,8 +22,8 @@ def import_pack(archive: Path, data_dir: Path) -> int:
     data_dir.mkdir(parents=True, exist_ok=True)
     claims_root = data_dir / "claims"
     reference_root = data_dir / "reference"
-    claims_root.mkdir(exist_ok=True)
-    reference_root.mkdir(exist_ok=True)
+    claims_root.mkdir(parents=True, exist_ok=True)
+    reference_root.mkdir(parents=True, exist_ok=True)
     allowed = {"claims_index.json", "gold_set_20.json"}
     with zipfile.ZipFile(archive) as pack:
         for item in pack.infolist():

@@ -25,3 +25,17 @@ def test_detects_exact_document_reuse_across_claims(tmp_path: Path):
     result = detect_fraud("CLM002", {"fields": {}, "line_items": [], "raw_page_text": []}, [("samehash", "copy.pdf")], database)
     assert result == ["duplicate_bill"]
 
+
+def test_malformed_dates_and_non_finite_totals_are_reported_without_crashing(tmp_path: Path):
+    database = Database(tmp_path / "test.db")
+    database.initialize()
+    extracted = {
+        "fields": {"admission_date": "not-a-date", "discharge_date": "2026-11-02", "printed_bill_total": float("inf")},
+        "line_items": [{"amount": "not-an-amount"}, {"amount": float("nan")}],
+        "raw_page_text": [],
+    }
+
+    result = detect_fraud("CLMBAD", extracted, [], database)
+
+    assert set(result) == {"impossible_dates", "total_mismatch"}
+

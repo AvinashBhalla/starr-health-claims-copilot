@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import calendar
 from datetime import date, timedelta
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any
 
 from app.policies import clauses_for_plan
@@ -19,9 +19,25 @@ SPECIFIC_WAIT_TERMS = ("cataract", "inguinal hernia", "knee replacement", "hyste
 
 def _money(value: Any) -> float:
     try:
-        return max(0.0, float(value or 0))
-    except (TypeError, ValueError):
+        amount = Decimal(str(value))
+        if not amount.is_finite() or amount < 0:
+            return 0.0
+        return float(amount)
+    except (InvalidOperation, TypeError, ValueError):
         return 0.0
+
+
+def _round_money(value: Any) -> float:
+    amount = Decimal(str(_money(value))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return float(amount)
+
+
+def _age(value: Any) -> int:
+    try:
+        age = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return 0
+    return age if 0 <= age < 125 else 0
 
 
 def _plus_months(day: date, months: int) -> date:
@@ -49,7 +65,7 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
     plan = str(policy.get("plan") or "UNKNOWN").upper()
     policy_known = plan in {"SMART", "SENIOR", "FAMILY"}
     catalog = clauses_for_plan(plan)
-    age = int(policy.get("age") or fields.get("patient_age") or 0)
+    age = _age(policy.get("age")) or _age(fields.get("patient_age"))
     sum_insured = _money(policy.get("sum_insured"))
     start_date_text = policy.get("first_policy_start_date")
     admission_text = fields.get("admission_date")
@@ -76,7 +92,7 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         elif any(term in diagnosis for term in SPECIFIC_WAIT_TERMS) and admission < _plus_months(start_date, 24):
             waiting_reason = "Specific 24-month waiting period applies under clause 3.2"
 
-    room_line = next((line for line in lines if "roomrent" in _normalized_words(str(line.get("description", "")))), None)
+    room_lines = [line for line in lines if "roomrent" in _normalized_words(str(line.get("description", "")))]
     stay_days = 1
     try:
         discharge = date.fromisoformat(str(fields.get("discharge_date")))
@@ -86,9 +102,10 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         pass
     room_ratio = 1.0
     room_cap = None
-    if room_line and policy_known:
-        room_desc = str(room_line.get("description", "")).lower()
-        icu = "icu" in room_desc or "intensive care" in room_desc or str(fields.get("room_type", "")).lower() == "icu"
+    if room_lines and policy_known:
+        room_descriptions = [str(line.get("description", "")).lower() for line in room_lines]
+        room_type = str(fields.get("room_type", "")).lower()
+        icu = room_type == "icu" or (room_type != "normal" and all("icu" in desc or "intensive care" in desc for desc in room_descriptions))
         if plan == "SMART" and sum_insured:
             daily_limit = sum_insured * (0.02 if icu else 0.01)
         elif plan == "SENIOR":
@@ -96,7 +113,7 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         else:
             daily_limit = 12_000 if icu else 6_000
         room_cap = daily_limit * stay_days
-        room_amount = _money(room_line.get("amount"))
+        room_amount = sum(_money(line.get("amount")) for line in room_lines)
         room_ratio = min(1.0, (room_cap / room_amount) if room_amount else 1.0)
 
     for line in lines:
@@ -116,10 +133,10 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
             payable = 0.0
             line_clauses.append("3.1" if "Initial" in waiting_reason else "3.2")
             reason_parts.append(waiting_reason)
-        elif line is room_line and room_cap is not None and amount > room_cap:
-            payable = room_cap
+        elif line in room_lines and room_cap is not None and room_ratio < 1:
+            payable = amount * room_ratio
             line_clauses.append("4.1")
-            reason_parts.append(f"Room rent capped at INR {room_cap:,.0f} under clause 4.1")
+            reason_parts.append(f"Room rent capped at INR {room_cap:,.0f} across room-rent lines under clause 4.1")
         elif room_ratio < 1 and any(_normalized_words(term) in normalized_description for term in PROPORTIONATE_TERMS):
             payable = amount * room_ratio
             line_clauses.extend(["4.1", "4.2"])
@@ -127,7 +144,7 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         else:
             line_clauses.append("2.1")
             reason_parts.append("Admissible hospital expense under clause 2.1")
-        line.update({"amount": round(amount, 2), "pre_sub_limit": round(payable, 2), "payable_amount": round(payable, 2), "reason": "; ".join(reason_parts), "policy_clauses": list(dict.fromkeys(line_clauses))})
+        line.update({"amount": _round_money(amount), "pre_sub_limit": _round_money(payable), "payable_amount": _round_money(payable), "reason": "; ".join(reason_parts), "policy_clauses": list(dict.fromkeys(line_clauses))})
 
     if policy_known and "cataract" in diagnosis and lines and not waiting_reason:
         per_eye_limit = 40_000 if plan == "SMART" else 30_000 if plan == "SENIOR" else 35_000
@@ -168,7 +185,7 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         payable = min(payable, sum_insured)
 
     payable = int(Decimal(str(payable)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-    billed = round(_money(fields.get("total_billed")) or sum(_money(line.get("amount")) for line in lines))
+    billed = int(Decimal(str(_money(fields.get("total_billed")) or sum(_money(line.get("amount")) for line in lines))).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     serious_flags = {"duplicate_bill", "impossible_dates", "total_mismatch", "name_age_mismatch"}
     query_flags = [flag for flag in fraud_flags if flag in serious_flags]
     if waiting_reason:

@@ -1,4 +1,4 @@
-from app.ingestion import _extract_lines, _parse_date
+from app.ingestion import _amount, _extract_lines, _parse_date
 
 
 def test_dates_are_extracted_as_fields_not_bill_amounts():
@@ -34,4 +34,11 @@ def test_ocr_punctuation_and_multiple_labels_before_amounts_are_recovered():
         ("Consumables /", 2500.0),
         ("Doctor visit", 7200.0),
     ]
+
+
+def test_amount_parser_rejects_non_finite_and_negative_values():
+    assert _amount("1e9999") is None
+    assert _amount("NaN") is None
+    assert _amount("-100.00") is None
+    assert _amount("1,250.50") == 1250.5
 

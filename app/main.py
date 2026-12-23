@@ -3,8 +3,9 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+import shutil
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -80,14 +81,19 @@ def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], sour
         raise HTTPException(422, "policy_number is required")
     now = utc_now()
     job_id = str(uuid.uuid4())
-    database.execute(
-        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,source) VALUES(?,?,?,?,?,?) "
-        "ON CONFLICT(claim_id) DO UPDATE SET policy_number=excluded.policy_number,status='queued',updated_at=excluded.updated_at,source=excluded.source",
-        (claim_id, policy_number, "queued", now, now, source),
-    )
-    database.execute("INSERT INTO jobs(job_id,claim_id,status,files_json,created_at,updated_at) VALUES(?,?,?,?,?,?)",
-                     (job_id, claim_id, "queued", json.dumps(files), now, now))
-    database.audit(claim_id, "claim_queued", source, {"job_id": job_id, "file_count": len(files)})
+    with closing(database.connect()) as connection:
+        with connection:
+            connection.execute(
+                "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,source) VALUES(?,?,?,?,?,?) "
+                "ON CONFLICT(claim_id) DO UPDATE SET policy_number=excluded.policy_number,status='queued',updated_at=excluded.updated_at,source=excluded.source",
+                (claim_id, policy_number, "queued", now, now, source),
+            )
+            connection.execute("INSERT INTO jobs(job_id,claim_id,status,files_json,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+                               (job_id, claim_id, "queued", json.dumps(files), now, now))
+            connection.execute(
+                "INSERT INTO audit_events(claim_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
+                (claim_id, "claim_queued", source, json.dumps({"job_id": job_id, "file_count": len(files)}), now),
+            )
     return job_id
 
 
@@ -131,21 +137,25 @@ async def upload_claim(
     upload_dir.mkdir(parents=True, exist_ok=True)
     sources = []
     maximum = settings.max_upload_mb * 1024 * 1024
-    for index, upload in enumerate(files, 1):
-        suffix = Path(upload.filename or "document").suffix.lower()
-        if suffix not in {".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}:
-            raise HTTPException(415, f"Unsupported document type for file {index}")
-        destination = upload_dir / f"{index:03d}-{Path(upload.filename or 'document').name}"
-        size = 0
-        with destination.open("wb") as output:
-            while chunk := await upload.read(1024 * 1024):
-                size += len(chunk)
-                if size > maximum:
-                    destination.unlink(missing_ok=True)
-                    raise HTTPException(413, f"File {index} exceeds {settings.max_upload_mb} MB")
-                output.write(chunk)
-        sources.append({"path": str(destination.resolve()), "filename": upload.filename or destination.name})
-    job_id = _create_claim_job(claim_id, policy_number, sources, "officer-upload")
+    try:
+        for index, upload in enumerate(files, 1):
+            filename = (upload.filename or "document").replace("\\", "/").rsplit("/", 1)[-1]
+            suffix = Path(filename).suffix.lower()
+            if suffix not in {".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}:
+                raise HTTPException(415, f"Unsupported document type for file {index}")
+            destination = upload_dir / f"{index:03d}-{filename}"
+            size = 0
+            with destination.open("wb") as output:
+                while chunk := await upload.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > maximum:
+                        raise HTTPException(413, f"File {index} exceeds {settings.max_upload_mb} MB")
+                    output.write(chunk)
+            sources.append({"path": str(destination.resolve()), "filename": filename})
+        job_id = _create_claim_job(claim_id, policy_number, sources, "officer-upload")
+    except BaseException:
+        shutil.rmtree(upload_dir, ignore_errors=True)
+        raise
     app.state.work_queue.put_nowait(job_id)
     return {"claim_id": claim_id, "status_url": f"/api/jobs/{job_id}"}
 
