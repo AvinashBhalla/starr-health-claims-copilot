@@ -66,14 +66,16 @@ The API returns a relative `status_url`. Poll it until the status is `ready` or 
 
 ## Evaluation workflow
 
-Keep the provided claim archive local. Import it to the ignored `data/` directory, then use the evaluator against collected predictions.
+Keep the provided claim archive and all extracted data outside Git. Set the SOAP sandbox values in the untracked `.env` file before running the gold set. The SOAP URL used by the working sandbox is `https://d1zpa9eaxy19y4.cloudfront.net/core`.
 
 ```powershell
-python scripts/import_pack.py C:\Users\avibh\Downloads\1797832538736-starr_claims_v1.zip
-python scripts/evaluate.py --gold data/reference/gold_set_20.json --predictions data/predictions.json
+$claimData = Join-Path $env:TEMP 'starr-claims-eval'
+python scripts/import_pack.py C:\Users\avibh\Downloads\1797832538736-starr_claims_v1.zip --data-dir $claimData
+python scripts/run_local_eval.py --data-dir $claimData --output (Join-Path $claimData 'predictions.json')
+python scripts/evaluate.py --gold (Join-Path $claimData 'reference\gold_set_20.json') --predictions (Join-Path $claimData 'predictions.json')
 ```
 
-Prediction records are JSON objects keyed by `claim_id`. The evaluator reports decision accuracy, field-level F1, payable amount MAE and relative error, and average per-step latency from `metrics` when present. It makes no calls to external model services.
+`run_local_eval.py` processes the first 20 claims in the gold set with the same local OCR and deterministic adjudication path used by the workbench. Prediction records are JSON objects keyed by `claim_id`. The evaluator reports decision accuracy, field-level F1, payable amount MAE and relative error, and average per-step latency from `metrics` when present. It makes no calls to external model services. Without SOAP sandbox credentials, policy lookups return `UNKNOWN` and the results will be officer queries, so configure `.env` first.
 
 Run unit tests with `pytest -q`.
 
