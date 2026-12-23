@@ -14,5 +14,6 @@
 - Make claim, job, and audit-event creation atomic. Clean up partial uploads and downloads when intake or size checks fail.
 - Expanded coverage to 41 tests across policy boundaries, malformed inputs, upload rollback, download limits, SSRF checks, and private redirects.
 - Re-ran all 20 gold claims with 100% decision accuracy, ₹0.10 payable MAE, and field F1 of 1.00 except discharge date at 0.95.
+- Ran an all-60 OCR smoke check over 286 pages and 605 line items. All five required fields were present for each claim, with zero empty OCR pages and zero processing errors. This checks pipeline completion, not field accuracy outside the gold set.
 - The M7 specification remains unavailable in the portal and supplied claims pack, so its claim type and co-pay rule remain unimplemented pending exact parameters.
 

@@ -83,6 +83,8 @@ Run unit tests with `pytest -q`.
 
 The local OCR plus sandbox policy-lookup run evaluated all 20 supplied gold claims. It reached 100% decision accuracy and ₹0.10 payable MAE. Field F1 was 1.00 for patient name, admission date, diagnosis, and billed total, and 0.95 for discharge date. Mean latency was 8.32 seconds for ingestion, 5.36 seconds for policy lookup, and 13.68 seconds end to end in the latest run. These are synthetic-set measurements, not a production accuracy or latency guarantee. The discharge-date miss is retained as a source conflict for officer review rather than silently inferred from other dates.
 
+A separate local OCR smoke run processed all 60 synthetic claims across 286 pages and extracted 605 line items. All five required fields were present on every claim, with no empty OCR pages or document-processing errors. Field presence is a pipeline-completion check, not an accuracy score for the 40 claims outside the gold set.
+
 ## Workbench review flow
 
 1. Upload multiple PDFs or phone images, or submit a job through the evaluation hook.
