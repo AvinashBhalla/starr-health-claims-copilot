@@ -16,6 +16,7 @@ class Settings:
     database_path: Path
     data_dir: Path
     eval_hook_enabled: bool
+    public_path_prefix: str
     max_upload_mb: int
     ocr_engine: str
     soap_base_url: str | None
@@ -31,6 +32,7 @@ def load_settings() -> Settings:
         database_path=Path(os.getenv("DATABASE_PATH", "./data/starr_claims.sqlite3")),
         data_dir=Path(os.getenv("DATA_DIR", "./data/claims")),
         eval_hook_enabled=os.getenv("EVAL_HOOK_ENABLED", "false").lower() in {"1", "true", "yes"},
+        public_path_prefix=os.getenv("PUBLIC_PATH_PREFIX", "").strip().rstrip("/"),
         max_upload_mb=max(1, int(os.getenv("MAX_UPLOAD_MB", "20"))),
         ocr_engine=os.getenv("OCR_ENGINE", "auto").strip().lower(),
         soap_base_url=os.getenv("SOAP_BASE_URL") or None,

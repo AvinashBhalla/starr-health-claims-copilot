@@ -53,7 +53,7 @@ The `.env.example` keeps SOAP credentials blank. Add the assignment's sandbox va
 
 ## Evaluation hook
 
-The required hook is disabled by default. Enable it only in an evaluation deployment with `EVAL_HOOK_ENABLED=true`.
+The required hook is disabled by default. Enable it only in an evaluation deployment with `EVAL_HOOK_ENABLED=true`. When the service is routed under `/starr/`, set `PUBLIC_PATH_PREFIX=/starr` so the returned status URL stays under the claims route and does not overlap with other apps on the same host.
 
 ```http
 POST /api/eval/claims

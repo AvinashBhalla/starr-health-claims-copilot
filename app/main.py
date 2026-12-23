@@ -112,7 +112,7 @@ async def eval_claim(request: EvalClaimRequest) -> dict:
             raise HTTPException(422, "Evaluation files must be HTTP or HTTPS URLs")
     job_id = _create_claim_job(request.claim_id, request.policy_number, [{"url": url} for url in request.files], "eval-hook")
     app.state.work_queue.put_nowait(job_id)
-    return {"status_url": f"/api/jobs/{job_id}"}
+    return {"status_url": f"{settings.public_path_prefix}/api/jobs/{job_id}"}
 
 
 @app.post("/api/claims", status_code=202)
