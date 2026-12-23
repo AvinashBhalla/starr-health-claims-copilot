@@ -102,9 +102,9 @@ A separate local OCR smoke run processed all 60 synthetic claims across 286 page
 | M3 Deterministic line-level adjudication and policy citations | Implemented as `rules-v1`. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. Production authentication and roles are absent |
-| M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Sandbox policy reads were exercised, while live submit/reconcile remains unverified |
+| M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
 | M7 Released claim type and co-pay change | Waiting for the exact released specification. The portal page and supplied ZIP do not show its parameters |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 41 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 42 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |

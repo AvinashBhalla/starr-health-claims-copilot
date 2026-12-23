@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import math
 import time
 import xml.etree.ElementTree as ET
 from typing import Any
@@ -20,6 +21,14 @@ class SoapError(RuntimeError):
 
 def _local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
+
+
+def _nonnegative_number(value: Any) -> float | None:
+    try:
+        number = float(value)
+        return number if math.isfinite(number) and number >= 0 else None
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 class CoreClient:
@@ -75,7 +84,13 @@ class CoreClient:
             content=self._envelope(operation, values),
             headers={"Content-Type": "text/xml; charset=utf-8", "SOAPAction": operation},
         )
-        response.raise_for_status()
+        if response.is_error:
+            try:
+                self._parse_response(response.content)
+            except SoapError as exc:
+                if "SOAP response was not valid XML" not in str(exc):
+                    raise
+            response.raise_for_status()
         return self._parse_response(response.content)
 
     async def login(self, force: bool = False) -> str:
@@ -120,14 +135,15 @@ class CoreClient:
         policy = {key: result.get(key) for key in ("PolicyNumber", "Plan", "MemberName", "Age", "Gender", "DateOfBirth", "SumInsured", "FirstPolicyStartDate")}
         if not policy.get("PolicyNumber"):
             raise SoapError("GetPolicy returned no policy")
+        age_text = str(policy.get("Age") or "")
         return {
             "policy_number": policy["PolicyNumber"],
             "plan": policy.get("Plan") or "UNKNOWN",
             "member_name": policy.get("MemberName"),
-            "age": int(policy["Age"]) if policy.get("Age", "").isdigit() else None,
+            "age": int(age_text) if age_text.isdigit() else None,
             "gender": policy.get("Gender"),
             "date_of_birth": policy.get("DateOfBirth"),
-            "sum_insured": float(policy["SumInsured"]) if policy.get("SumInsured") else None,
+            "sum_insured": _nonnegative_number(policy.get("SumInsured")),
             "first_policy_start_date": policy.get("FirstPolicyStartDate"),
         }
 

@@ -1,6 +1,8 @@
 import asyncio
 import time
 
+import httpx
+
 from app.soap import CoreClient, SoapError
 
 
@@ -50,6 +52,41 @@ def test_expired_session_logs_in_again_and_retries():
             assert result["Status"] == "Accepted"
             assert request_count == 2
             assert login_tokens == ["token-1", "token-2"]
+        finally:
+            await client.close()
+
+    asyncio.run(exercise())
+
+
+def test_http_500_soap_session_fault_triggers_live_style_session_refresh():
+    async def exercise():
+        client = CoreClient("https://example.test/core", "user", "pass")
+        await client._client.aclose()
+        login_count = 0
+        get_policy_tokens = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            nonlocal login_count
+            body = request.content
+            if b"<c:Login>" in body:
+                login_count += 1
+                return httpx.Response(200, content=b'''<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:c="http://starrhealth.example/core/v1"><soap:Body><c:LoginResponse><c:SessionToken>fresh-token</c:SessionToken></c:LoginResponse></soap:Body></soap:Envelope>''')
+            token = "expired" if b"expired-token" in body else "fresh"
+            get_policy_tokens.append(token)
+            if token == "expired":
+                return httpx.Response(500, content=b'''<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:c="http://starrhealth.example/core/v1"><soap:Body><soap:Fault><faultstring>Session expired, log in again</faultstring><detail><c:ErrorCode>SESSION_EXPIRED</c:ErrorCode></detail></soap:Fault></soap:Body></soap:Envelope>''')
+            return httpx.Response(200, content=b'''<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:c="http://starrhealth.example/core/v1"><soap:Body><c:GetPolicyResponse><c:PolicyNumber>STH-TEST</c:PolicyNumber><c:Plan>SMART</c:Plan><c:SumInsured>500000</c:SumInsured></c:GetPolicyResponse></soap:Body></soap:Envelope>''')
+
+        client._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        client.session_token = "expired-token"
+        client._session_started = time.monotonic()
+        client._calls = 0
+        try:
+            policy = await client.get_policy("STH-TEST")
+            assert policy["plan"] == "SMART"
+            assert policy["sum_insured"] == 500000
+            assert login_count == 1
+            assert get_policy_tokens == ["expired", "fresh"]
         finally:
             await client.close()
 

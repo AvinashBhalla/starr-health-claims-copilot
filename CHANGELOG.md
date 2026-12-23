@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.1.0 — implementation started
+## 0.1.2 — SOAP session expiry handling
 
-- Added asynchronous claim jobs, multi-file uploads, OCR/page classification, structured field and line extraction, and source-page references.
-- Added deterministic line-level adjudication and clause citations, fraud and quality signals, officer overrides, audit history, and a SOAP adapter with sessions, retries, request IDs, and reconciliation.
-- Added the opt-in evaluation hook, local evaluation utility, container setup, and pilot/data-residency documentation.
-- The scheduled 23 Dec claim-type and co-pay change is pending release of its exact specification. No rule has been inferred ahead of that release.
+- Parse SOAP faults from HTTP 500 responses so an expired session triggers login and a retry instead of repeating the stale token.
+- Treat absent or malformed policy ages and sum-insured values as unknown rather than raising an adapter error.
+- Verified live sandbox policy lookup after a forced expired token, a synthetic decision submission, reconciliation, and an identical retry returning the same reference.
+- Expanded the local unit and edge suite to 42 passing tests.
 
 ## 0.1.1 — reliability hardening
 
@@ -17,3 +17,9 @@
 - Ran an all-60 OCR smoke check over 286 pages and 605 line items. All five required fields were present for each claim, with zero empty OCR pages and zero processing errors. This checks pipeline completion, not field accuracy outside the gold set.
 - The M7 specification remains unavailable in the portal and supplied claims pack, so its claim type and co-pay rule remain unimplemented pending exact parameters.
 
+## 0.1.0 — implementation started
+
+- Added asynchronous claim jobs, multi-file uploads, OCR/page classification, structured field and line extraction, and source-page references.
+- Added deterministic line-level adjudication and clause citations, fraud and quality signals, officer overrides, audit history, and a SOAP adapter with sessions, retries, request IDs, and reconciliation.
+- Added the opt-in evaluation hook, local evaluation utility, container setup, and pilot/data-residency documentation.
+- The scheduled 23 Dec claim-type and co-pay change is pending release of its exact specification. No rule has been inferred ahead of that release.
