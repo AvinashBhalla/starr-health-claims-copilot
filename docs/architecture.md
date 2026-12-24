@@ -8,7 +8,7 @@
 | Durable job state | Persist claim/job status, documents, and audit events | Local encrypted disk in an India facility or approved India cloud region |
 | Ingestion worker | OCR each page, classify bill/discharge/prescription/ID/other, extract fields and line items with page provenance | OCR is a suggestion. Officer can inspect original page |
 | Fraud/quality checks | Detect repeated file hashes across claims, inconsistent dates/names/ages, and bill-total variance | Signals route to review. A signal is not a fraud finding |
-| Rules engine | Apply non-payables, room caps and proportional deductions, waiting periods, cataract sub-limits, co-pay, and sum-insured cap | Versioned deterministic arithmetic; line-level reasons and citations |
+| Rules engine | Apply non-payables, room caps and proportional deductions, waiting periods, cataract sub-limits, co-pay, and sum-insured cap | Versioned deterministic arithmetic; M7 version is selected by admission date, with line-level reasons and citations |
 | Clause explainer | Interpret relevant supplied wording in plain language | Optional India-hosted model endpoint. It cannot set or change amounts |
 | Officer workbench | Review evidence, approve/override/query, record a reason, inspect turnaround | Human decision is required before any core submission |
 | SOAP adapter | Login, retrieve policy, submit with request ID, retry transient errors, reconcile status | Only calls the client-approved core URL over TLS |
@@ -61,5 +61,7 @@ The LLM does not calculate rupee amounts, decide fraud, override a policy exclus
 
 ## Change request handling
 
-The brief says a new claim type and co-pay rule unlock on 23 Dec at 10:00. Once that specification is available, add it as a versioned rule instead of modifying prior plan behavior implicitly. Record its effective version in the audit trail, add fixtures for boundary cases, update the change log and evaluation set, and rerun all baseline claims before publishing.
+M7 is implemented in `rules-v2`, effective for admissions on or after 1 Jan 2027. Day-care is inferred from discharge-summary wording or a same-date admission and discharge. It skips room-rent capping and proportional deductions while retaining waiting periods, non-payables, cataract limits, and co-pay. Non-network treatment adds 15% after other deductions, combined with age-based co-pay and capped at 30%.
+
+The test hook maps its `network` boolean to hospital network status. Workbench uploads may start with unknown status; the officer can set it and trigger a recalculation, which is audited. Claims with an unknown admission date or effective-date network status route to officer review. `rules-v1` remains selected for pre-2027 admissions regardless of queue or processing time. Six synthetic regression cases compare before-and-after amounts, and the full unit suite is rerun before publication.
 
