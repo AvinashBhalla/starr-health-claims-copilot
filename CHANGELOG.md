@@ -7,7 +7,7 @@
 - Added the 15% non-network co-pay after other deductions, combined with age-based co-pay and capped at 30%.
 - Persisted hospital network status from the evaluation hook and workbench. Officer updates recalculate the claim and create audit events.
 - Added `claim_type` to ready evaluation results and visible workbench claim details.
-- Added six M7 synthetic regression cases with before-and-after amount checks. All six pass; the full unit suite has 52 passing tests.
+- Added six M7 synthetic regression cases with before-and-after amount checks. All six pass; the full unit suite has 54 passing tests, including worker-to-rules and ready-result contract checks.
 
 ## 0.1.2 — SOAP session expiry handling
 

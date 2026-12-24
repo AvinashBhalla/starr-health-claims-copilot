@@ -1,4 +1,5 @@
 import asyncio
+import json
 import socket
 from pathlib import Path
 
@@ -6,6 +7,8 @@ import httpx
 import pytest
 
 from app import processor
+from app.config import Settings
+from app.db import Database
 
 
 def _resolved_address(host: str, port: int, type=None, address: str = "93.184.216.34"):
@@ -97,3 +100,61 @@ def test_redirect_to_private_host_is_rejected_and_leaves_no_file(tmp_path: Path,
 
     assert len(requests) == 1
     assert not destination.exists()
+
+
+def test_worker_applies_network_and_daycare_inputs_to_adjudication(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    data_dir = tmp_path / "claim-data"
+    source = tmp_path / "bill.pdf"
+    source.write_bytes(b"synthetic source")
+    database.execute(
+        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,network_status) VALUES(?,?,?,?,?,?)",
+        ("CLMWORKM7", "STH-TEST-6", "queued", "now", "now", "non-network"),
+    )
+    database.execute(
+        "INSERT INTO jobs(job_id,claim_id,status,files_json,network_status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
+        ("job-worker-m7", "CLMWORKM7", "queued", json.dumps([{"path": str(source), "filename": "bill.pdf"}]), "non-network", "now", "now"),
+    )
+    fields = {"admission_date": "2027-01-01", "discharge_date": "2027-01-01", "diagnosis": "Pneumonia", "total_billed": 50_000}
+    extracted = {
+        "fields": fields,
+        "field_sources": {},
+        "line_items": [
+            {"description": "Room rent", "amount": 12_000},
+            {"description": "Nursing charges", "amount": 6_000},
+            {"description": "Procedure", "amount": 32_000},
+        ],
+        "day_care_indicated": True,
+        "pages": [{"filename": "001-bill.pdf", "page": 1, "page_type": "bill", "text_excerpt": "synthetic"}],
+        "ocr_warnings": [],
+    }
+
+    class MockCore:
+        def configured(self):
+            return True
+
+        async def get_policy(self, policy_number):
+            return {"policy_number": policy_number, "plan": "SENIOR", "age": 74, "sum_insured": 500_000}
+
+    settings = Settings(
+        database_path=tmp_path / "claims.sqlite3", data_dir=data_dir, eval_hook_enabled=True,
+        public_path_prefix="", max_upload_mb=20, ocr_engine="tesseract", soap_base_url="mock",
+        soap_username="mock", soap_password="mock", clause_llm_base_url=None,
+        clause_llm_api_key=None, clause_llm_model=None,
+    )
+    monkeypatch.setattr(processor, "extract_claim", lambda paths: extracted)
+    monkeypatch.setattr(processor, "detect_fraud", lambda *args: [])
+
+    asyncio.run(processor.ClaimProcessor(settings, database, MockCore()).process("job-worker-m7"))
+    saved = database.one("SELECT status,decision,payable_amount,network_status,policy_json FROM claims WHERE claim_id=?", ("CLMWORKM7",))
+    policy_state = json.loads(saved["policy_json"])
+    job = database.one("SELECT status FROM jobs WHERE job_id=?", ("job-worker-m7",))
+
+    assert saved["status"] == "ready"
+    assert saved["decision"] == "partial"
+    assert saved["payable_amount"] == 35_000
+    assert saved["network_status"] == "non-network"
+    assert policy_state["claim_type"] == "daycare"
+    assert policy_state["rule_version"] == "rules-v2"
+    assert job["status"] == "ready"

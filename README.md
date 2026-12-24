@@ -119,7 +119,7 @@ The latest M7 evaluator run passed 6/6 cases. These fixtures check the 1 Jan 202
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. Production authentication and roles are absent |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
 | M7 Released claim type and co-pay change | Implemented from the portal release. Day-care starts 1 Jan 2027, skips room-rent caps and proportional deductions, and retains other policy rules. Non-network care adds 15% co-pay after deductions, combined with age co-pay up to 30%. The hook returns `claim_type`; six synthetic evals pass |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 52 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 54 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |

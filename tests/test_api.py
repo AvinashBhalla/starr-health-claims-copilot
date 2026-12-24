@@ -94,6 +94,28 @@ def test_officer_network_update_recalculates_and_audits(tmp_path, monkeypatch):
     assert [event["event_type"] for event in events] == ["network_status_updated", "automated_decision_recalculated"]
 
 
+def test_ready_job_result_includes_claim_type_and_required_fields(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    monkeypatch.setattr(main, "database", database)
+    fields = {"patient_name": "Synthetic Member", "admission_date": "2027-01-01", "discharge_date": "2027-01-01", "diagnosis": "Endoscopy", "total_billed": 10_000}
+    database.execute(
+        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,fields_json,policy_json,fraud_json,decision,payable_amount) VALUES(?,?,?,?,?,?,?,?,?,?)",
+        ("CLMDAYCARE", "STH-TEST-5", "ready", "now", "now", json.dumps(fields), json.dumps({"claim_type": "daycare"}), "[]", "approve", 10_000),
+    )
+    database.execute(
+        "INSERT INTO jobs(job_id,claim_id,status,progress,stage,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
+        ("job-daycare", "CLMDAYCARE", "ready", 100, "ready for officer review", "now", "now"),
+    )
+
+    result = asyncio.run(main.job_status("job-daycare"))["result"]
+
+    assert result["claim_type"] == "daycare"
+    assert result["decision"] == "approve"
+    assert result["payable_amount"] == 10_000
+    assert result["fields"] == {key: fields[key] for key in ("patient_name", "admission_date", "discharge_date", "diagnosis", "total_billed")}
+
+
 def test_failed_multi_file_upload_cleans_partial_files(tmp_path, monkeypatch):
     database = Database(tmp_path / "claims.sqlite3")
     database.initialize()
