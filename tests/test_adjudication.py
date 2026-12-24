@@ -170,3 +170,102 @@ def test_billed_amount_uses_half_up_rounding():
 
     assert result["billed_amount"] == 11
 
+
+def test_m7_cutoff_starts_on_2027_01_01_and_same_day_claim_is_daycare():
+    def run(admission_date):
+        return adjudicate(
+            {"admission_date": admission_date, "discharge_date": admission_date, "diagnosis": "Pneumonia", "total_billed": 20_000},
+            [{"description": "Room rent", "amount": 12_000}, {"description": "Medicine", "amount": 8_000}],
+            {"plan": "FAMILY", "sum_insured": 500_000, "age": 45}, [], network_status="network",
+        )
+
+    before = run("2026-12-31")
+    effective = run("2027-01-01")
+
+    assert before["rule_version"] == "rules-v1"
+    assert before["claim_type"] == "inpatient"
+    assert before["payable_amount"] == 14_000
+    assert effective["rule_version"] == "rules-v2"
+    assert effective["claim_type"] == "daycare"
+    assert effective["payable_amount"] == 20_000
+    assert "M7.1" in effective["policy_clauses"]
+
+
+def test_m7_non_network_copay_applies_after_other_deductions_and_caps_total():
+    result = adjudicate(
+        {"admission_date": "2027-01-01", "discharge_date": "2027-01-03", "diagnosis": "Pneumonia", "total_billed": 50_000},
+        [{"description": "Medicine", "amount": 50_000}],
+        {"plan": "SENIOR", "sum_insured": 500_000, "age": 74}, [], network_status=False,
+    )
+
+    assert result["payable_amount"] == 35_000
+    assert result["network_status"] == "non-network"
+    assert "M7.2" in result["policy_clauses"]
+    assert "M7.3" in result["policy_clauses"]
+    assert "capped at 30%" in result["reason"]
+
+
+def test_m7_non_network_copay_is_applied_after_sum_insured_cap():
+    result = adjudicate(
+        {"admission_date": "2027-01-01", "discharge_date": "2027-01-03", "diagnosis": "Pneumonia", "total_billed": 120_000},
+        [{"description": "Medicine", "amount": 120_000}],
+        {"plan": "FAMILY", "sum_insured": 100_000, "age": 45}, [], network_status="non-network",
+    )
+
+    assert result["payable_amount"] == 85_000
+    assert "1.3" in result["policy_clauses"]
+    assert "M7.2" in result["policy_clauses"]
+
+
+def test_m7_unknown_network_status_queries_and_network_status_has_no_extra_copay():
+    fields = {"admission_date": "2027-01-01", "discharge_date": "2027-01-02", "diagnosis": "Pneumonia", "total_billed": 20_000}
+    lines = [{"description": "Medicine", "amount": 20_000}]
+    policy = {"plan": "FAMILY", "sum_insured": 500_000, "age": 45}
+
+    unknown = adjudicate(fields, lines, policy, [], network_status="unknown")
+    network = adjudicate(fields, lines, policy, [], network_status=True)
+
+    assert unknown["decision"] == "query"
+    assert unknown["payable_amount"] == 20_000
+    assert network["decision"] == "approve"
+    assert network["payable_amount"] == 20_000
+
+
+def test_m7_daycare_keeps_nonpayables_and_cataract_sub_limit():
+    result = adjudicate(
+        {"admission_date": "2027-01-01", "discharge_date": "2027-01-01", "diagnosis": "Cataract", "total_billed": 41_000},
+        [{"description": "Cataract procedure", "amount": 40_000}, {"description": "Attendant charges", "amount": 1_000}],
+        {"plan": "FAMILY", "sum_insured": 500_000, "age": 45}, [],
+        network_status="network", day_care_indicated=True,
+    )
+
+    assert result["claim_type"] == "daycare"
+    assert result["payable_amount"] == 35_000
+    assert result["lines"][1]["payable_amount"] == 0
+    assert "5.1" in result["lines"][1]["policy_clauses"]
+    assert "4.3" in result["policy_clauses"]
+
+
+def test_m7_daycare_still_applies_waiting_period():
+    result = adjudicate(
+        {"admission_date": "2027-01-10", "discharge_date": "2027-01-10", "diagnosis": "Pneumonia", "total_billed": 20_000},
+        [{"description": "Medicine", "amount": 20_000}],
+        {"plan": "FAMILY", "sum_insured": 500_000, "age": 45, "first_policy_start_date": "2027-01-01"}, [],
+        network_status="network", day_care_indicated=True,
+    )
+
+    assert result["claim_type"] == "daycare"
+    assert result["decision"] == "reject"
+    assert result["payable_amount"] == 0
+
+
+def test_missing_admission_date_routes_to_officer_review():
+    result = adjudicate(
+        {"discharge_date": "2027-01-02", "diagnosis": "Pneumonia", "total_billed": 20_000},
+        [{"description": "Medicine", "amount": 20_000}],
+        {"plan": "FAMILY", "sum_insured": 500_000, "age": 45}, [], network_status="non-network",
+    )
+
+    assert result["decision"] == "query"
+    assert "applicable rule version" in result["reason"]
+

@@ -1,5 +1,6 @@
 import asyncio
 import io
+import json
 import sqlite3
 from dataclasses import replace
 
@@ -48,6 +49,49 @@ def test_eval_hook_status_url_honors_public_path_prefix(tmp_path, monkeypatch):
 
     assert response["status_url"].startswith("/starr/api/jobs/")
     assert work_queue.qsize() == 1
+
+
+def test_eval_hook_network_false_is_a_valid_non_network_claim(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    work_queue = asyncio.Queue()
+    monkeypatch.setattr(main, "database", database)
+    monkeypatch.setattr(main, "settings", replace(main.settings, eval_hook_enabled=True))
+    main.app.state.work_queue = work_queue
+
+    response = asyncio.run(main.eval_claim(main.EvalClaimRequest(
+        claim_id="CLMNONNET", policy_number="STH-TEST-3", files=["https://files.example.test/bill.pdf"], network=False,
+    )))
+    job_id = response["status_url"].rsplit("/", 1)[-1]
+    job = database.one("SELECT network_status FROM jobs WHERE job_id=?", (job_id,))
+    claim = database.one("SELECT network_status FROM claims WHERE claim_id=?", ("CLMNONNET",))
+
+    assert job["network_status"] == "non-network"
+    assert claim["network_status"] == "non-network"
+    assert work_queue.qsize() == 1
+
+
+def test_officer_network_update_recalculates_and_audits(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    monkeypatch.setattr(main, "database", database)
+    fields = {"admission_date": "2027-01-01", "discharge_date": "2027-01-02", "diagnosis": "Pneumonia", "total_billed": 50_000, "day_care_indicated": False}
+    policy = {"plan": "SENIOR", "age": 74, "sum_insured": 500_000, "rule_version": "rules-v2", "claim_type": "inpatient"}
+    lines = [{"description": "Medicine", "amount": 50_000, "payable_amount": 40_000, "reason": "Prior estimate", "policy_clauses": []}]
+    database.execute(
+        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,fields_json,lines_json,policy_json,network_status) VALUES(?,?,?,?,?,?,?,?,?)",
+        ("CLMNETUPDATE", "STH-TEST-4", "ready", "now", "now", json.dumps(fields), json.dumps(lines), json.dumps(policy), "unknown"),
+    )
+
+    result = asyncio.run(main.update_network_status("CLMNETUPDATE", main.NetworkStatusUpdate(network_status="non-network")))
+    saved = database.one("SELECT payable_amount,decision,network_status FROM claims WHERE claim_id=?", ("CLMNETUPDATE",))
+    events = database.all("SELECT event_type FROM audit_events WHERE claim_id=? ORDER BY id", ("CLMNETUPDATE",))
+
+    assert result["payable_amount"] == 35_000
+    assert saved["payable_amount"] == 35_000
+    assert saved["network_status"] == "non-network"
+    assert saved["decision"] == "partial"
+    assert [event["event_type"] for event in events] == ["network_status_updated", "automated_decision_recalculated"]
 
 
 def test_failed_multi_file_upload_cleans_partial_files(tmp_path, monkeypatch):

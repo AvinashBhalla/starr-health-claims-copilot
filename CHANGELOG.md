@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — M7 day-care and non-network rules (2026-12-24)
+
+- Added admission-date rule selection: `rules-v2` starts on 1 Jan 2027 while earlier admissions continue to use `rules-v1`, including queued work processed after the cutoff.
+- Added day-care classification from discharge-summary text or same-date admission and discharge. Eligible day-care claims skip room-rent caps and proportionate deductions while retaining waiting periods, non-payables, cataract sub-limits, and co-pay.
+- Added the 15% non-network co-pay after other deductions, combined with age-based co-pay and capped at 30%.
+- Persisted hospital network status from the evaluation hook and workbench. Officer updates recalculate the claim and create audit events.
+- Added `claim_type` to ready evaluation results and visible workbench claim details.
+- Added six M7 synthetic regression cases with before-and-after amount checks. All six pass; the full unit suite has 52 passing tests.
+
 ## 0.1.2 — SOAP session expiry handling
 
 - Parse SOAP faults from HTTP 500 responses so an expired session triggers login and a retry instead of repeating the stale token.

@@ -12,6 +12,9 @@ class Clause:
 
 COMMON_CLAUSES = {
     "1.1": Clause("1.1", "Hospitalisation", "Hospitalisation means admission for at least 24 consecutive hours, except listed day-care procedures."),
+    "M7.1": Clause("M7.1", "Day-care procedures", "For admissions on or after 1 Jan 2027, listed day-care treatment completed in under 24 hours is eligible without the usual 24-hour hospitalisation rule. The discharge summary may identify day care, or admission and discharge may be on the same date. Room-rent capping and its proportionate deduction do not apply. Non-payables, waiting periods, cataract sub-limits and co-pay still apply."),
+    "M7.2": Clause("M7.2", "Non-network hospital co-pay", "For admissions on or after 1 Jan 2027, treatment at a non-network hospital has an additional 15% co-pay after all other deductions."),
+    "M7.3": Clause("M7.3", "Total co-pay cap", "The combined age-based and non-network co-pay is capped at 30% of the amount remaining after all other deductions."),
     "1.3": Clause("1.3", "Sum insured", "The sum insured is the maximum amount payable in a policy year."),
     "3.1": Clause("3.1", "Initial waiting period", "Illness expenses within 30 days of the first policy start date are not payable. This does not apply to accidents."),
     "3.2": Clause("3.2", "Specific waiting period", "Cataract, inguinal hernia, knee replacement, hysterectomy and kidney-stone treatment is payable only after 24 months of continuous coverage."),

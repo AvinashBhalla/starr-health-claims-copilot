@@ -179,7 +179,11 @@ class ClaimProcessor:
 
             self.database.execute("UPDATE jobs SET progress=85,stage='policy calculation and clause citations',updated_at=? WHERE job_id=?", (utc_now(), job_id))
             step_start = time.perf_counter()
-            result = adjudicate(extracted["fields"], extracted["line_items"], policy, fraud_flags)
+            result = adjudicate(
+                extracted["fields"], extracted["line_items"], policy, fraud_flags,
+                network_status=job["network_status"],
+                day_care_indicated=bool(extracted.get("day_care_indicated")),
+            )
             metrics["rules_seconds"] = round(time.perf_counter() - step_start, 3)
             interpretation = None
             try:
@@ -200,9 +204,9 @@ class ClaimProcessor:
             now = utc_now()
             self.database.execute(
                 "UPDATE claims SET status='ready', updated_at=?, fields_json=?, lines_json=?, fraud_json=?, decision=?, payable_amount=?, billed_amount=?, reason=?, policy_json=?, metrics_json=? WHERE claim_id=?",
-                (now, json.dumps({**extracted["fields"], "field_sources": extracted["field_sources"], "pages": extracted["pages"]}, ensure_ascii=False),
+                (now, json.dumps({**extracted["fields"], "day_care_indicated": bool(extracted.get("day_care_indicated")), "field_sources": extracted["field_sources"], "pages": extracted["pages"]}, ensure_ascii=False),
                  json.dumps(result["lines"], ensure_ascii=False), json.dumps(fraud_flags), result["decision"], result["payable_amount"],
-                 result["billed_amount"], result["reason"], json.dumps({**policy, "rule_version": result["rule_version"], "citations": result["citations"], "policy_clauses": result["policy_clauses"], "llm_interpretation": result.get("llm_interpretation")}, ensure_ascii=False),
+                 result["billed_amount"], result["reason"], json.dumps({**policy, "rule_version": result["rule_version"], "claim_type": result["claim_type"], "claim_type_reason": result["claim_type_reason"], "network_status": result["network_status"], "citations": result["citations"], "policy_clauses": result["policy_clauses"], "llm_interpretation": result.get("llm_interpretation")}, ensure_ascii=False),
                  json.dumps(metrics, ensure_ascii=False), claim_id),
             )
             self.database.execute("DELETE FROM documents WHERE claim_id=?", (claim_id,))
@@ -214,7 +218,7 @@ class ClaimProcessor:
                 )
             self.database.audit(claim_id, "automated_decision", "claims-copilot", {
                 "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
-                "fraud_flags": fraud_flags, "policy_clauses": result["policy_clauses"], "rule_version": result["rule_version"], "metrics": metrics,
+                "fraud_flags": fraud_flags, "policy_clauses": result["policy_clauses"], "rule_version": result["rule_version"], "claim_type": result["claim_type"], "network_status": result["network_status"], "metrics": metrics,
             })
             self.database.execute("UPDATE jobs SET status='ready',progress=100,stage='ready for officer review',updated_at=? WHERE job_id=?", (utc_now(), job_id))
         except Exception as exc:

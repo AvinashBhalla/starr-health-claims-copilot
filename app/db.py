@@ -44,6 +44,7 @@ class Database:
                     policy_json TEXT NOT NULL DEFAULT '{}',
                     metrics_json TEXT NOT NULL DEFAULT '{}',
                     source TEXT NOT NULL DEFAULT 'workbench',
+                    network_status TEXT NOT NULL DEFAULT 'unknown',
                     soap_status TEXT
                 );
                 CREATE TABLE IF NOT EXISTS jobs (
@@ -53,6 +54,7 @@ class Database:
                     progress INTEGER NOT NULL DEFAULT 0,
                     stage TEXT NOT NULL DEFAULT 'queued',
                     files_json TEXT NOT NULL DEFAULT '[]',
+                    network_status TEXT NOT NULL DEFAULT 'unknown',
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
                     error TEXT,
@@ -85,6 +87,11 @@ class Database:
                 conn.execute("ALTER TABLE jobs ADD COLUMN progress INTEGER NOT NULL DEFAULT 0")
             if "stage" not in job_columns:
                 conn.execute("ALTER TABLE jobs ADD COLUMN stage TEXT NOT NULL DEFAULT 'queued'")
+            if "network_status" not in job_columns:
+                conn.execute("ALTER TABLE jobs ADD COLUMN network_status TEXT NOT NULL DEFAULT 'unknown'")
+            claim_columns = {row[1] for row in conn.execute("PRAGMA table_info(claims)")}
+            if "network_status" not in claim_columns:
+                conn.execute("ALTER TABLE claims ADD COLUMN network_status TEXT NOT NULL DEFAULT 'unknown'")
 
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> None:
         with closing(self.connect()) as conn:

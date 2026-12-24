@@ -26,8 +26,8 @@ flowchart LR
 
 | Table | Key fields | Purpose |
 | --- | --- | --- |
-| `claims` | `claim_id`, policy number, status, decision, payable amount, extracted JSON, policy JSON, metrics, SOAP status | Current claim state and latest automated or officer decision |
-| `jobs` | `job_id`, `claim_id`, status, progress, stage, input files, error | Queued work and visible processing progress |
+| `claims` | `claim_id`, policy number, status, decision, payable amount, network status, extracted JSON, policy JSON, metrics, SOAP status | Current claim state, policy version and latest automated or officer decision |
+| `jobs` | `job_id`, `claim_id`, status, progress, stage, input files, network status, error | Queued work and visible processing progress |
 | `documents` | `id`, `claim_id`, filename, local path, SHA-256, page count | Source documents and duplicate matching across claims |
 | `audit_events` | `id`, `claim_id`, event type, actor, details JSON, timestamp | Append-only record of queueing, automated decisions, officer actions, errors, and core reconciliation |
 
@@ -42,7 +42,8 @@ Extracted fields and line items retain source filename and page references in th
 - **The SOAP adapter is isolated.** It owns session refresh, bounded retry behavior, stable request IDs, and status reconciliation. Sandbox policy reads were exercised. End-to-end decision submission against the hosted sandbox remains unverified, so production integration needs a contract test with the core owner.
 - **Uncertain evidence should query.** A source conflict or material fraud signal routes the claim for review. Signals are not declarations of fraud.
 - **The current decision label threshold is provisional.** The supplied gold labels use `approve` inconsistently for small clause 5.1 deductions. `rules-v1` maps deductions no greater than 2% of billed amount to `approve` and larger deductions to `partial`. Starr must confirm this convention before production.
-- **The 23 Dec change request is pending exact input.** The portal shows the unlock time and says a new claim type and co-pay rule are released, but the visible brief and notifications do not contain the type or rule parameters. No behavior is guessed. Once supplied, add a versioned rule, boundary fixtures, changelog entry, and regression evaluation.
+- **The M7 rules are date-versioned.** `rules-v2` applies only to admissions on or after 1 Jan 2027. Day-care inference uses discharge-summary text or same-date admission and discharge. Room-rent capping and proportional deductions are skipped for day-care, while waiting periods, non-payables, cataract sub-limits, and co-pay remain active. Non-network status adds 15 percentage points after other deductions, combined with age co-pay up to 30%.
+- **Queued claims keep their admission-date rules.** Workers select the rules from the extracted admission date at processing time, not the queue date. If effective-date network status is unknown, the result goes to officer query. An officer network-status change recalculates and audits the result; it does not submit to SOAP. A decision still requires officer confirmation.
 
 ## Data residency and security
 

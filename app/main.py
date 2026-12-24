@@ -66,13 +66,17 @@ class EvalClaimRequest(BaseModel):
     network: bool = True
 
 
+class NetworkStatusUpdate(BaseModel):
+    network_status: Literal["network", "non-network", "unknown"]
+
+
 class OfficerDecision(BaseModel):
     decision: Literal["approve", "partial", "reject", "query"]
     payable_amount: float = Field(ge=0)
     reason: str = Field(min_length=5, max_length=1000)
 
 
-def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], source: str) -> str:
+def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], source: str, network_status: str = "unknown") -> str:
     try:
         _safe_claim_id(claim_id)
     except ValueError as exc:
@@ -84,15 +88,15 @@ def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], sour
     with closing(database.connect()) as connection:
         with connection:
             connection.execute(
-                "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,source) VALUES(?,?,?,?,?,?) "
-                "ON CONFLICT(claim_id) DO UPDATE SET policy_number=excluded.policy_number,status='queued',updated_at=excluded.updated_at,source=excluded.source",
-                (claim_id, policy_number, "queued", now, now, source),
+                "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,source,network_status) VALUES(?,?,?,?,?,?,?) "
+                "ON CONFLICT(claim_id) DO UPDATE SET policy_number=excluded.policy_number,status='queued',updated_at=excluded.updated_at,source=excluded.source,network_status=excluded.network_status",
+                (claim_id, policy_number, "queued", now, now, source, network_status),
             )
-            connection.execute("INSERT INTO jobs(job_id,claim_id,status,files_json,created_at,updated_at) VALUES(?,?,?,?,?,?)",
-                               (job_id, claim_id, "queued", json.dumps(files), now, now))
+            connection.execute("INSERT INTO jobs(job_id,claim_id,status,files_json,network_status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
+                               (job_id, claim_id, "queued", json.dumps(files), network_status, now, now))
             connection.execute(
                 "INSERT INTO audit_events(claim_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
-                (claim_id, "claim_queued", source, json.dumps({"job_id": job_id, "file_count": len(files)}), now),
+                (claim_id, "claim_queued", source, json.dumps({"job_id": job_id, "file_count": len(files), "network_status": network_status}), now),
             )
     return job_id
 
@@ -111,12 +115,11 @@ async def health() -> dict:
 async def eval_claim(request: EvalClaimRequest) -> dict:
     if not settings.eval_hook_enabled:
         raise HTTPException(404, "Evaluation hook is disabled")
-    if request.network is not True:
-        raise HTTPException(422, "The evaluation hook requires network=true for URL downloads")
     for file_url in request.files:
         if not re.match(r"^https?://", file_url, re.I):
             raise HTTPException(422, "Evaluation files must be HTTP or HTTPS URLs")
-    job_id = _create_claim_job(request.claim_id, request.policy_number, [{"url": url} for url in request.files], "eval-hook")
+    network_status = "network" if request.network else "non-network"
+    job_id = _create_claim_job(request.claim_id, request.policy_number, [{"url": url} for url in request.files], "eval-hook", network_status)
     app.state.work_queue.put_nowait(job_id)
     return {"status_url": f"{settings.public_path_prefix}/api/jobs/{job_id}"}
 
@@ -126,6 +129,7 @@ async def upload_claim(
     claim_id: str = Form(...),
     policy_number: str = Form(...),
     files: list[UploadFile] = File(...),
+    network_status: Literal["network", "non-network", "unknown"] = Form("unknown"),
 ) -> dict:
     if not files or len(files) > 40:
         raise HTTPException(422, "Upload between 1 and 40 claim files")
@@ -152,7 +156,7 @@ async def upload_claim(
                         raise HTTPException(413, f"File {index} exceeds {settings.max_upload_mb} MB")
                     output.write(chunk)
             sources.append({"path": str(destination.resolve()), "filename": filename})
-        job_id = _create_claim_job(claim_id, policy_number, sources, "officer-upload")
+        job_id = _create_claim_job(claim_id, policy_number, sources, "officer-upload", network_status)
     except BaseException:
         shutil.rmtree(upload_dir, ignore_errors=True)
         raise
@@ -171,6 +175,7 @@ def _job_response(job_id: str) -> dict:
         result = {
             "decision": claim["decision"],
             "payable_amount": claim["payable_amount"],
+            "claim_type": json.loads(claim["policy_json"] or "{}").get("claim_type", "inpatient"),
             "fields": {key: fields.get(key) for key in ("patient_name", "admission_date", "discharge_date", "diagnosis", "total_billed")},
             "fraud_flags": json.loads(claim["fraud_json"] or "[]"),
             "reason": claim["reason"],
@@ -192,6 +197,7 @@ async def list_claims() -> dict:
         items.append({
             "claim_id": row["claim_id"], "policy_number": row["policy_number"], "status": row["status"],
             "decision": row["decision"], "payable_amount": row["payable_amount"], "billed_amount": row["billed_amount"],
+            "claim_type": json.loads(row["policy_json"] or "{}").get("claim_type", "inpatient"),
             "created_at": row["created_at"], "updated_at": row["updated_at"], "fraud_flags": json.loads(row["fraud_json"] or "[]"),
         })
     return {"items": items}
@@ -208,6 +214,7 @@ async def claim_detail(claim_id: str) -> dict:
     return {
         "claim_id": claim["claim_id"], "policy_number": claim["policy_number"], "status": claim["status"],
         "decision": claim["decision"], "payable_amount": claim["payable_amount"], "billed_amount": claim["billed_amount"],
+        "claim_type": json.loads(claim["policy_json"] or "{}").get("claim_type", "inpatient"), "network_status": claim["network_status"],
         "reason": claim["reason"], "fields": json.loads(claim["fields_json"] or "{}"),
         "lines": json.loads(claim["lines_json"] or "[]"), "fraud_flags": json.loads(claim["fraud_json"] or "[]"),
         "policy": json.loads(claim["policy_json"] or "{}"), "metrics": json.loads(claim["metrics_json"] or "{}"),
@@ -215,6 +222,44 @@ async def claim_detail(claim_id: str) -> dict:
         "job": dict(job) if job else None,
         "audit": [{**dict(row), "details": json.loads(row["details_json"])} for row in events],
     }
+
+
+@app.post("/api/claims/{claim_id}/network")
+async def update_network_status(claim_id: str, request: NetworkStatusUpdate) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim or claim["status"] != "ready":
+        raise HTTPException(409, "Claim must finish processing before hospital network status can be set")
+    previous = claim["network_status"]
+    fields = json.loads(claim["fields_json"] or "{}")
+    lines = json.loads(claim["lines_json"] or "[]")
+    fraud_flags = json.loads(claim["fraud_json"] or "[]")
+    policy_state = json.loads(claim["policy_json"] or "{}")
+    from app.adjudication import adjudicate
+    result = adjudicate(
+        fields,
+        lines,
+        policy_state,
+        fraud_flags,
+        network_status=request.network_status,
+        day_care_indicated=bool(fields.get("day_care_indicated")),
+        rule_version_override=policy_state.get("rule_version"),
+    )
+    policy_state.update({
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"],
+        "claim_type_reason": result["claim_type_reason"], "network_status": result["network_status"],
+        "citations": result["citations"], "policy_clauses": result["policy_clauses"],
+    })
+    now = utc_now()
+    database.execute(
+        "UPDATE claims SET network_status=?,lines_json=?,decision=?,payable_amount=?,billed_amount=?,reason=?,policy_json=?,updated_at=? WHERE claim_id=?",
+        (request.network_status, json.dumps(result["lines"], ensure_ascii=False), result["decision"], result["payable_amount"], result["billed_amount"], result["reason"], json.dumps(policy_state, ensure_ascii=False), now, claim_id),
+    )
+    database.audit(claim_id, "network_status_updated", "officer", {"previous": previous, "network_status": request.network_status})
+    database.audit(claim_id, "automated_decision_recalculated", "claims-copilot", {
+        "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"], "policy_clauses": result["policy_clauses"],
+    })
+    return {"claim_id": claim_id, "network_status": request.network_status, "claim_type": result["claim_type"], "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"]}
 
 
 @app.get("/api/documents/{document_id}")

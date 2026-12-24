@@ -396,10 +396,15 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
     fields.setdefault("diagnosis", None)
     fields.setdefault("total_billed", None)
     fields["accident_related"] = bool(re.search(r"\baccident\b|\bRTA\b|road traffic|\btrauma\b|\bfall from\b", all_text, re.I))
+    day_care_indicated = any(
+        page["page_type"] == "discharge" and re.search(r"\bday[\s-]*care\b", page["text"], re.I)
+        for page in pages
+    )
     return {
         "fields": fields,
         "field_sources": field_sources,
         "line_items": lines,
+        "day_care_indicated": day_care_indicated,
         "pages": [{k: v for k, v in page.items() if k not in {"text", "source_kind"}} | {"text_excerpt": page["text"][:300]} for page in pages],
         "raw_page_text": [{"filename": page["filename"], "page": page["page"], "text": page["text"]} for page in pages],
         "ocr_warnings": ["OCR engine unavailable or returned no text for one or more scanned pages. Install Tesseract with English and Hindi language data." for page in pages if page["source_kind"] in {"pdf", "image"} and not page["text"]],

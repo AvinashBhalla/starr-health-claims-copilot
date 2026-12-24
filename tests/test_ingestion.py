@@ -1,3 +1,4 @@
+from app import ingestion
 from app.ingestion import _amount, _extract_lines, _parse_date
 
 
@@ -41,4 +42,15 @@ def test_amount_parser_rejects_non_finite_and_negative_values():
     assert _amount("NaN") is None
     assert _amount("-100.00") is None
     assert _amount("1,250.50") == 1250.5
+
+
+def test_daycare_indicator_uses_discharge_summary_text(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingestion, "document_pages", lambda path: [{
+        "page": 1, "page_type": "discharge", "text": "Discharge summary\nDay-care procedure\nAdmission date: 2027-01-01",
+        "source_kind": "pdf", "filename": path.name,
+    }])
+
+    result = ingestion.extract_claim([tmp_path / "discharge.pdf"])
+
+    assert result["day_care_indicated"] is True
 

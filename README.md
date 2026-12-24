@@ -26,7 +26,7 @@ SQLite-backed job queue ──► OCR / page classification / structured extract
 
 The payable amount is computed by explicit rules. The optional clause model can explain how supplied policy clauses relate to those calculations. Its response is citation-validated and cannot change a payable amount. With no configured India-hosted endpoint, deterministic citations still work and no claim data is sent to an LLM provider.
 
-The current deterministic rule set is tagged `rules-v1`. Its version is visible in the workbench and included in automated and officer audit events so a future change can be compared with the baseline.
+The deterministic rule set is selected from the claim's admission date. `rules-v1` stays in effect before 1 Jan 2027. `rules-v2` applies from that date and includes M7 day-care eligibility and non-network co-pay. The selected version is visible in the workbench and audit events, so claims already queued with earlier admission dates keep their prior calculation.
 
 The supplied labels use `approve` inconsistently for bills with clause 5.1 exclusions. The prototype therefore treats deductions up to 2% of the billed amount as `approve`, and larger deductions as `partial`. This threshold is inferred from the supplied gold set, not stated in the policy wording, and should be confirmed with Starr before production. The payable amount itself always reflects every line-level exclusion and policy calculation. Paise are retained through the line calculations, then the aggregate payable is rounded half-up to whole rupees at the SOAP boundary.
 
@@ -62,7 +62,7 @@ Content-Type: application/json
 {"claim_id":"CLM061","policy_number":"STH2400074","files":["https://example.test/bill.pdf"],"network":true}
 ```
 
-The API returns a relative `status_url`. Poll it until the status is `ready` or `failed`. The ready result includes `decision`, `payable_amount`, the required extracted fields, and `fraud_flags`, plus line-level reasons and supporting evidence. The hook limits URL downloads to public HTTP(S) hosts, rejects local/private addresses, and caps each file at `MAX_UPLOAD_MB`.
+The API returns a relative `status_url`. Poll it until the status is `ready` or `failed`. The ready result includes `decision`, `payable_amount`, `claim_type`, the required extracted fields, and `fraud_flags`, plus line-level reasons and supporting evidence. `network=true` marks a network hospital and `network=false` marks a non-network hospital. The hook limits URL downloads to public HTTP(S) hosts, rejects local/private addresses, and caps each file at `MAX_UPLOAD_MB`.
 
 ## Evaluation workflow
 
@@ -85,6 +85,21 @@ The local OCR plus sandbox policy-lookup run evaluated all 20 supplied gold clai
 
 A separate local OCR smoke run processed all 60 synthetic claims across 286 pages and extracted 605 line items. All five required fields were present on every claim, with no empty OCR pages or document-processing errors. Field presence is a pipeline-completion check, not an accuracy score for the 40 claims outside the gold set.
 
+### M7 change request evaluation
+
+`python scripts/evaluate_m7.py` runs six deterministic synthetic regressions without claim-pack data or external services. It compares the previous rules with the admission-date-selected rules and checks both payable amounts and claim type.
+
+| Case | Before M7 | After M7 |
+| --- | ---: | ---: |
+| Day-care room rent and related deductions | ₹39,000 | ₹48,000 |
+| Non-network family claim | ₹20,000 | ₹17,000 |
+| Senior plus non-network co-pay, capped at 30% | ₹40,000 | ₹35,000 |
+| Same-day admission on 31 Dec 2026 | ₹20,000 | ₹20,000 |
+| Day-care cataract with attendant charge | ₹35,000 | ₹35,000 |
+| Non-network co-pay after sum-insured cap | ₹100,000 | ₹85,000 |
+
+The latest M7 evaluator run passed 6/6 cases. These fixtures check the 1 Jan 2027 boundary, room-rent waiver, 15% non-network co-pay after other deductions, combined co-pay cap, and retained non-payable and cataract limits. They are rule regressions, not hidden-claim accuracy results.
+
 ## Workbench review flow
 
 1. Upload multiple PDFs or phone images, or submit a job through the evaluation hook.
@@ -99,12 +114,12 @@ A separate local OCR smoke run processed all 60 synthetic claims across 286 page
 | --- | --- |
 | M1 Discovery, architecture, five-officer rollout, risks, residency | Documented in [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/architecture.md](docs/architecture.md) |
 | M2 Queued multi-file ingestion, OCR, page classification, extraction, progress | Implemented. URL downloads retry three times. OCR and handwriting still need broader accuracy validation |
-| M3 Deterministic line-level adjudication and policy citations | Implemented as `rules-v1`. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
+| M3 Deterministic line-level adjudication and policy citations | `rules-v1` and admission-date-selected `rules-v2` are implemented. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. Production authentication and roles are absent |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
-| M7 Released claim type and co-pay change | Waiting for the exact released specification. The portal page and supplied ZIP do not show its parameters |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 42 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| M7 Released claim type and co-pay change | Implemented from the portal release. Day-care starts 1 Jan 2027, skips room-rent caps and proportional deductions, and retains other policy rules. Non-network care adds 15% co-pay after deductions, combined with age co-pay up to 30%. The hook returns `claim_type`; six synthetic evals pass |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 52 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |
@@ -125,6 +140,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the system diagram, data model, trade
 
 - OCR quality on faint scans, cursive handwriting, and handwritten Hindi needs measured review. Hindi OCR is included in the container, but OCR output is never assumed correct without source-page review.
 - A single-process SQLite queue is suitable for the synthetic pilot. Production scale should use a durable India-region queue and a worker pool while preserving idempotent job state.
-- The assignment's change request is scheduled to unlock on 23 Dec at 10:00. The new claim type and rule are not guessed in advance. Add the released specification to `CHANGELOG.md`, implement it as a versioned rule, and extend regression fixtures before submission.
+- `rules-v2` is selected from admission date, so jobs processed after the change still use `rules-v1` for admissions before 1 Jan 2027. Unknown network status routes an effective-date claim to officer review until the officer confirms the hospital status.
 - Public repository publication should contain code and docs only. The supplied claims, gold labels, OCR outputs, local database, and `.env` remain untracked.
 

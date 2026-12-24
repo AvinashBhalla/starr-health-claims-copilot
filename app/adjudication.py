@@ -9,6 +9,10 @@ from typing import Any
 from app.policies import clauses_for_plan
 
 RULE_VERSION = "rules-v1"
+RULE_VERSION_M7 = "rules-v2"
+M7_EFFECTIVE_DATE = date(2027, 1, 1)
+M7_NON_NETWORK_COPAY_PERCENT = 15
+M7_MAX_TOTAL_COPAY_PERCENT = 30
 
 NON_PAYABLE_TERMS = (
     "admission kit", "toiletr", "attendant", "documentation", "glove", "attendant diet",
@@ -63,7 +67,15 @@ def _normalized_words(value: str) -> str:
     return "".join(character for character in value.lower() if character.isalnum())
 
 
-def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], policy: dict[str, Any], fraud_flags: list[str]) -> dict[str, Any]:
+def adjudicate(
+    fields: dict[str, Any],
+    extracted_lines: list[dict[str, Any]],
+    policy: dict[str, Any],
+    fraud_flags: list[str],
+    network_status: str | bool | None = None,
+    day_care_indicated: bool = False,
+    rule_version_override: str | None = None,
+) -> dict[str, Any]:
     plan = str(policy.get("plan") or "UNKNOWN").upper()
     policy_known = plan in {"SMART", "SENIOR", "FAMILY"}
     catalog = clauses_for_plan(plan)
@@ -87,6 +99,26 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         start_date = date.fromisoformat(str(start_date_text)) if start_date_text else None
     except ValueError:
         pass
+    if rule_version_override not in {None, RULE_VERSION, RULE_VERSION_M7}:
+        raise ValueError(f"Unsupported rule version: {rule_version_override}")
+    m7_effective = bool(admission and admission >= M7_EFFECTIVE_DATE)
+    admission_date_unknown = admission is None
+    rule_version = rule_version_override or (RULE_VERSION_M7 if m7_effective else RULE_VERSION)
+    m7_active = m7_effective and rule_version == RULE_VERSION_M7
+    if network_status is True:
+        network_status = "network"
+    elif network_status is False:
+        network_status = "non-network"
+    elif network_status not in {"network", "non-network", "unknown"}:
+        network_status = "unknown"
+    same_day_stay = bool(admission and fields.get("discharge_date") and str(fields.get("discharge_date")) == admission.isoformat())
+    claim_type = "daycare" if m7_active and (day_care_indicated or same_day_stay) else "inpatient"
+    if claim_type == "daycare" and day_care_indicated:
+        claim_type_reason = "Discharge summary identifies day care"
+    elif claim_type == "daycare":
+        claim_type_reason = "Admission and discharge are on the same date"
+    else:
+        claim_type_reason = "In-patient claim under the applicable policy year"
     waiting_reason = None
     if admission and start_date:
         if admission < start_date + timedelta(days=30) and not fields.get("accident_related"):
@@ -104,7 +136,7 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         pass
     room_ratio = 1.0
     room_cap = None
-    if room_lines and policy_known:
+    if room_lines and policy_known and claim_type != "daycare":
         room_descriptions = [str(line.get("description", "")).lower() for line in room_lines]
         room_type = str(fields.get("room_type", "")).lower()
         icu = room_type == "icu" or (room_type != "normal" and all("icu" in desc or "intensive care" in desc for desc in room_descriptions))
@@ -135,6 +167,9 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
             payable = 0.0
             line_clauses.append("3.1" if "Initial" in waiting_reason else "3.2")
             reason_parts.append(waiting_reason)
+        elif claim_type == "daycare" and (line in room_lines or any(_normalized_words(term) in normalized_description for term in PROPORTIONATE_TERMS)):
+            line_clauses.append("M7.1")
+            reason_parts.append("Day-care claim, so room-rent capping and proportionate deduction do not apply under M7.1")
         elif line in room_lines and room_cap is not None and room_ratio < 1:
             payable = amount * room_ratio
             line_clauses.append("4.1")
@@ -161,21 +196,50 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
                 line["policy_clauses"] = list(dict.fromkeys(line["policy_clauses"] + ["4.3"]))
                 line["reason"] += f"; proportionally limited to INR {cataract_limit:,} under clause 4.3"
 
-    copay_percent = 0
+    if m7_active and sum_insured:
+        remaining = sum_insured
+        for line in lines:
+            before_copay = _money(line.get("payable_amount"))
+            capped_amount = min(before_copay, remaining)
+            if capped_amount < before_copay:
+                line["payable_amount"] = round(capped_amount, 2)
+                line["policy_clauses"] = list(dict.fromkeys(line["policy_clauses"] + ["1.3"]))
+                line["reason"] += "; capped at remaining sum insured before co-pay under clause 1.3"
+            remaining -= capped_amount
+
+    age_copay_percent = 0
     if plan == "SENIOR":
-        copay_percent = 20
+        age_copay_percent = 20
     elif plan == "SMART" and age_at_admission >= 61:
-        copay_percent = 10
+        age_copay_percent = 10
+    network_copay_percent = M7_NON_NETWORK_COPAY_PERCENT if m7_active and network_status == "non-network" else 0
+    uncapped_copay_percent = age_copay_percent + network_copay_percent
+    copay_percent = min(M7_MAX_TOTAL_COPAY_PERCENT, uncapped_copay_percent) if m7_active else age_copay_percent
+    network_status_unknown = m7_active and network_status == "unknown"
     if copay_percent:
         for line in lines:
             before = _money(line.get("payable_amount"))
             if before > 0:
                 line["payable_amount"] = round(before * (100 - copay_percent) / 100, 2)
-                line["policy_clauses"] = list(dict.fromkeys(line["policy_clauses"] + ["6.1"]))
-                line["reason"] += f"; {copay_percent}% co-pay under clause 6.1"
+                copay_clauses = []
+                if age_copay_percent:
+                    copay_clauses.append("6.1")
+                if network_copay_percent:
+                    copay_clauses.append("M7.2")
+                if uncapped_copay_percent > M7_MAX_TOTAL_COPAY_PERCENT:
+                    copay_clauses.append("M7.3")
+                line["policy_clauses"] = list(dict.fromkeys(line["policy_clauses"] + copay_clauses))
+                if network_copay_percent and uncapped_copay_percent > M7_MAX_TOTAL_COPAY_PERCENT:
+                    line["reason"] += f"; {age_copay_percent}% age co-pay plus {network_copay_percent}% non-network co-pay, capped at {copay_percent}% total under clauses 6.1, M7.2 and M7.3"
+                elif network_copay_percent and age_copay_percent:
+                    line["reason"] += f"; {age_copay_percent}% age co-pay plus {network_copay_percent}% non-network co-pay under clauses 6.1 and M7.2"
+                elif network_copay_percent:
+                    line["reason"] += f"; {network_copay_percent}% non-network co-pay under M7.2"
+                else:
+                    line["reason"] += f"; {copay_percent}% co-pay under clause 6.1"
 
     payable = sum(_money(line.get("payable_amount")) for line in lines)
-    if sum_insured:
+    if sum_insured and not m7_active:
         remaining = sum_insured
         for line in lines:
             amount = min(_money(line.get("payable_amount")), remaining)
@@ -194,7 +258,11 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         decision = "reject"
     elif not policy_known:
         decision = "query"
+    elif admission_date_unknown:
+        decision = "query"
     elif query_flags:
+        decision = "query"
+    elif network_status_unknown:
         decision = "query"
     elif payable <= 0:
         decision = "reject"
@@ -204,16 +272,32 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         decision = "partial"
 
     clauses_used = list(dict.fromkeys(c for line in lines for c in line.get("policy_clauses", [])))
+    if claim_type == "daycare":
+        clauses_used.append("M7.1")
     reason = "Payable as per cited policy clauses"
     if waiting_reason:
         reason = waiting_reason
     elif not policy_known:
         reason = "Policy details unavailable from core. Officer must verify plan and limits before payment."
+    elif admission_date_unknown:
+        reason = "Admission date is missing or invalid. Officer must confirm the applicable rule version before payment."
     elif query_flags:
         reason = "Documents need officer review due to " + ", ".join(flag.replace("_", " ") for flag in query_flags)
+    elif network_status_unknown:
+        reason = "Hospital network status is unknown. Officer must confirm it before the M7 non-network co-pay can be finalized."
     elif copay_percent:
-        clauses_used.append("6.1")
-        reason = f"Co-pay {copay_percent}% (clause 6.1) applied after other deductions"
+        if age_copay_percent:
+            clauses_used.append("6.1")
+        if network_copay_percent:
+            clauses_used.append("M7.2")
+        if uncapped_copay_percent > M7_MAX_TOTAL_COPAY_PERCENT:
+            clauses_used.append("M7.3")
+        if network_copay_percent and uncapped_copay_percent > M7_MAX_TOTAL_COPAY_PERCENT:
+            reason = f"{age_copay_percent}% age co-pay plus {network_copay_percent}% non-network co-pay capped at {copay_percent}% total after other deductions (clauses 6.1, M7.2 and M7.3)"
+        elif network_copay_percent:
+            reason = f"{copay_percent}% co-pay applied after other deductions, including the 15% non-network rule (M7.2)"
+        else:
+            reason = f"Co-pay {copay_percent}% (clause 6.1) applied after other deductions"
     default_cataract_limit = 40_000 if plan == "SMART" else 30_000 if plan == "SENIOR" else 35_000
     if any(term in diagnosis for term in ("both eyes", "bilateral", "two eyes")):
         default_cataract_limit *= 2
@@ -221,7 +305,10 @@ def adjudicate(fields: dict[str, Any], extracted_lines: list[dict[str, Any]], po
         clauses_used.append("4.3")
         reason = f"Cataract sub-limit applied under clause 4.3{'; ' + reason if reason != 'Payable as per cited policy clauses' else ''}"
     return {
-        "rule_version": RULE_VERSION,
+        "rule_version": rule_version,
+        "claim_type": claim_type,
+        "claim_type_reason": claim_type_reason,
+        "network_status": network_status,
         "decision": decision,
         "payable_amount": payable,
         "billed_amount": billed,
