@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — safer bill review and compact workbench (2026-12-25)
+
+- Treat inline bill-total rows as totals, not charge lines, so OCR cannot count the same bill twice.
+- Preserve the printed bill total separately from the itemized total. A material difference produces a `total_mismatch` signal and a query recommendation.
+- Reworked the officer view into a single review page with a sticky decision panel, clear exception banner, source-linked item totals, and expandable policy/audit details.
+- Added a regression proving that a mismatched printed total cannot become an automatic payment approval. The full suite now has 55 passing tests.
+- Verified a live synthetic M7 day-care/non-network claim through upload, extraction, policy lookup, rule calculation, citations, and audit. The claim remains unsubmitted to the SOAP core.
+
 ## 0.2.0 — M7 day-care and non-network rules (2026-12-24)
 
 - Added admission-date rule selection: `rules-v2` starts on 1 Jan 2027 while earlier admissions continue to use `rules-v1`, including queued work processed after the cutoff.
@@ -7,7 +15,7 @@
 - Added the 15% non-network co-pay after other deductions, combined with age-based co-pay and capped at 30%.
 - Persisted hospital network status from the evaluation hook and workbench. Officer updates recalculate the claim and create audit events.
 - Added `claim_type` to ready evaluation results and visible workbench claim details.
-- Added six M7 synthetic regression cases with before-and-after amount checks. All six pass; the full unit suite has 54 passing tests, including worker-to-rules and ready-result contract checks.
+- Added six M7 synthetic regression cases with before-and-after amount checks. All six pass; the full unit suite has 54 passing tests at that release, including worker-to-rules and ready-result contract checks.
 
 ## 0.1.2 — SOAP session expiry handling
 

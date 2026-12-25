@@ -100,6 +100,8 @@ A separate local OCR smoke run processed all 60 synthetic claims across 286 page
 
 The latest M7 evaluator run passed 6/6 cases. These fixtures check the 1 Jan 2027 boundary, room-rent waiver, 15% non-network co-pay after other deductions, combined co-pay cap, and retained non-payable and cataract limits. They are rule regressions, not hidden-claim accuracy results.
 
+The live workbench was also exercised with a separately labeled synthetic 2-page claim: same-day admission/discharge on 2 Jan 2027, day-care text in the discharge summary, and non-network status. It was classified as `daycare` under `rules-v2`, cited M7.1 and M7.2, and calculated ₹40,800 payable from ₹48,000 billed. The claim was left unsubmitted. This demonstrates the workflow; it does not add a new gold claim or measure hidden-claim accuracy.
+
 ## Workbench review flow
 
 1. Upload multiple PDFs or phone images, or submit a job through the evaluation hook.
@@ -116,10 +118,10 @@ The latest M7 evaluator run passed 6/6 cases. These fixtures check the 1 Jan 202
 | M2 Queued multi-file ingestion, OCR, page classification, extraction, progress | Implemented. URL downloads retry three times. OCR and handwriting still need broader accuracy validation |
 | M3 Deterministic line-level adjudication and policy citations | `rules-v1` and admission-date-selected `rules-v2` are implemented. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
-| M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. Production authentication and roles are absent |
+| M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. The review page keeps the officer action visible, highlights total mismatches, and opens citations/audit inline. Production authentication and roles are absent |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
 | M7 Released claim type and co-pay change | Implemented from the portal release. Day-care starts 1 Jan 2027, skips room-rent caps and proportional deductions, and retains other policy rules. Non-network care adds 15% co-pay after deductions, combined with age co-pay up to 30%. The hook returns `claim_type`; six synthetic evals pass |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 54 passing tests. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 55 passing tests, including a regression for duplicate total rows. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |

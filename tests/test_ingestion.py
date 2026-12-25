@@ -1,4 +1,7 @@
 from app import ingestion
+from app.adjudication import adjudicate
+from app.db import Database
+from app.fraud import detect_fraud
 from app.ingestion import _amount, _extract_lines, _parse_date
 
 
@@ -53,4 +56,43 @@ def test_daycare_indicator_uses_discharge_summary_text(tmp_path, monkeypatch):
     result = ingestion.extract_claim([tmp_path / "discharge.pdf"])
 
     assert result["day_care_indicated"] is True
+
+
+def test_inline_total_row_is_not_counted_twice_and_mismatch_requires_query(tmp_path, monkeypatch):
+    text = """FINAL BILL / INVOICE
+Patient: Geeta Menon
+Admitted: 2026-11-21
+Discharged: 2026-11-27
+Room rent 30000
+Nursing charges 4800
+Doctor visit charges 7200
+Pharmacy 5300
+Diagnostics 2800
+Consumables 1200
+Diet charges for attendant 400
+Gloves 250
+TOTAL 51950
+Grand total 103900
+"""
+    monkeypatch.setattr(ingestion, "document_pages", lambda path: [{
+        "page": 1, "page_type": "bill", "text": text, "source_kind": "pdf", "filename": path.name,
+    }])
+
+    extracted = ingestion.extract_claim([tmp_path / "bill.pdf"])
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    flags = detect_fraud("CLM-TOTAL-CHECK", extracted, [], database)
+    result = adjudicate(
+        extracted["fields"], extracted["line_items"],
+        {"plan": "SMART", "sum_insured": 500_000, "age": 52, "first_policy_start_date": "2024-01-20"},
+        flags, network_status="network",
+    )
+
+    assert [(line["description"], line["amount"]) for line in extracted["line_items"]][-1] == ("Gloves", 250)
+    assert sum(line["amount"] for line in extracted["line_items"]) == 51_950
+    assert extracted["fields"]["printed_bill_total"] == 103_900
+    assert extracted["fields"]["total_billed"] == 51_950
+    assert "total_mismatch" in flags
+    assert result["payable_amount"] == 51_300
+    assert result["decision"] == "query"
 

@@ -152,7 +152,14 @@ def _normalize_ocr_money_punctuation(value: str) -> str:
 
 def _is_total_label(line: str) -> bool:
     lowered = line.lower().strip(" :.-")
-    return lowered == "total" or bool(re.search(r"\bgrand\s+total\b|\btotal\s+(?:bill|amount|charges|billed)\b|\bamount\s+payable\b|\bnet\s+payable\b", lowered))
+    if lowered in {"total", "grand total", "amount payable", "net payable"}:
+        return True
+    amount_match = _amount_match(line)
+    if amount_match:
+        label = line[:amount_match.start()].strip(" :.-").lower()
+        if label in {"total", "grand total", "amount payable", "net payable"} or re.fullmatch(r"total\s+(?:bill|amount|charges|billed|payable|due)", label):
+            return True
+    return bool(re.search(r"\bgrand\s+total\b|\btotal\s+(?:bill|amount|charges|billed)\b|\bamount\s+payable\b|\bnet\s+payable\b", lowered))
 
 
 def _amount_match(line: str) -> re.Match[str] | None:
@@ -370,6 +377,9 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
 
     if total_billed is not None:
         fields["printed_bill_total"] = total_billed
+        fields["printed_bill_total_source"] = total_source
+        if total_source:
+            field_sources["printed_bill_total"] = total_source
         item_sum = round(sum(line["amount"] for line in lines), 2)
         reported_total = item_sum if item_sum > 0 and abs(total_billed - item_sum) > max(10, total_billed * 0.03) else total_billed
         fields["total_billed"] = reported_total
