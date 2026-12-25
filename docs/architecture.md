@@ -19,7 +19,7 @@
 - No claim document or extracted health data is sent to an external LLM by default. If clause interpretation is enabled, the endpoint must be an approved India-hosted OpenAI-compatible service. Only policy text and a minimized deterministic result are sent to the explainer.
 - Keep SOAP credentials, model keys, and operator secrets in a secret manager or untracked environment file. Do not put credentials or claim files in Git.
 - Store source files and SQLite on encrypted volumes, restrict host and officer access, and set retention/deletion periods with the insurer's legal and records teams. Back up using India-resident encrypted storage.
-- This prototype omits production SSO/RBAC and tenant isolation. Place it behind the insurer's authenticated gateway before any real-claim use. Add role separation for reviewers, approvers, and audit readers.
+- The app has optional local sessions and reviewer/approver/auditor/admin roles, but it does not integrate with Starr SSO/MFA or provide tenant isolation. Place it behind the insurer's authenticated gateway and obtain security approval before real-claim use.
 - URL ingestion validates public DNS targets and redirects to reduce server-side request forgery risk. Add a deployment egress allowlist for approved storage hosts.
 
 ## Five-officer pilot

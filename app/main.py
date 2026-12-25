@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import json
 import re
+import secrets
+import threading
+import time
 import shutil
 import uuid
 from contextlib import asynccontextmanager, closing
@@ -10,14 +14,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from app.config import load_settings
 from app.db import Database, utc_now
 from app.processor import ClaimProcessor, _safe_claim_id
 from app.soap import CoreClient, SoapError
+from app.security import CSRF_COOKIE, SESSION_COOKIE, issue_session, parse_users, password_hash, read_session, verify_password
 
 settings = load_settings()
 database = Database(settings.database_path)
@@ -57,6 +62,57 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Starr Health Claims Copilot", version="0.1.0", lifespan=lifespan)
 WEB_DIR = Path(__file__).parent / "web"
+try:
+    auth_users = parse_users(settings.auth_users_json)
+except ValueError as exc:
+    raise RuntimeError(str(exc)) from exc
+if settings.auth_enabled and (not settings.session_signing_key or len(settings.session_signing_key) < 64 or not auth_users):
+    raise RuntimeError("AUTH_ENABLED requires a 64-character SESSION_SIGNING_KEY and at least one AUTH_USERS_JSON account")
+_DUMMY_PASSWORD_HASH = password_hash("unusable-dummy-account-password")
+_LOGIN_FAILURES: dict[str, tuple[float, int]] = {}
+_LOGIN_FAILURES_LOCK = threading.Lock()
+
+
+@app.middleware("http")
+async def security_and_auth(request: Request, call_next):
+    path = request.url.path
+    method = request.method.upper()
+    response = None
+    eval_route = settings.eval_hook_enabled and (path == "/api/eval/claims" or path.startswith("/api/jobs/"))
+    public_route = path in {"/health", "/auth/login"} or eval_route
+    if settings.auth_enabled and not public_route:
+        session = read_session(request.cookies.get(SESSION_COOKIE), settings.session_signing_key)
+        if not session:
+            if path == "/" and "text/html" in request.headers.get("accept", ""):
+                response = RedirectResponse(f"{settings.public_path_prefix}/auth/login", status_code=303)
+            else:
+                response = JSONResponse({"detail": "Authentication required"}, status_code=401)
+        else:
+            role = session["role"]
+            allowed_roles = {"reviewer", "approver", "auditor", "admin"}
+            if method == "POST" and path == "/api/claims":
+                allowed_roles = {"reviewer", "admin"}
+            elif method == "POST" and path.endswith("/decision"):
+                allowed_roles = {"approver", "admin"}
+            elif method == "POST" and path.endswith("/reconcile"):
+                allowed_roles = {"approver", "admin"}
+            elif method == "POST" and path.endswith("/network"):
+                allowed_roles = {"reviewer", "approver", "admin"}
+            if role not in allowed_roles:
+                response = JSONResponse({"detail": "Your role cannot perform this action"}, status_code=403)
+            elif method in {"POST", "PUT", "PATCH", "DELETE"}:
+                supplied = request.headers.get("x-csrf-token", "")
+                if not supplied or not hmac.compare_digest(supplied, str(session["csrf"])) or request.cookies.get(CSRF_COOKIE) != supplied:
+                    response = JSONResponse({"detail": "CSRF token missing or invalid"}, status_code=403)
+            request.state.user = session
+    if response is None:
+        response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 class EvalClaimRequest(BaseModel):
@@ -74,6 +130,61 @@ class OfficerDecision(BaseModel):
     decision: Literal["approve", "partial", "reject", "query"]
     payable_amount: float = Field(ge=0)
     reason: str = Field(min_length=5, max_length=1000)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=1, max_length=1024)
+
+
+@app.get("/auth/login", response_class=HTMLResponse)
+async def login_page() -> HTMLResponse:
+    prefix = settings.public_path_prefix
+    return HTMLResponse(f"""<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Officer sign in</title><style>body{{font:16px system-ui;background:#f3f6f9;color:#17293a;display:grid;place-items:center;min-height:100vh;margin:0}}.card{{width:min(390px,calc(100% - 40px));background:white;padding:28px;border:1px solid #dce4ec;border-radius:16px;box-shadow:0 10px 35px #18304712}}h1{{margin:0 0 8px;font-size:24px}}p{{color:#5e7182}}label{{display:block;margin:14px 0 6px;font-weight:600}}input,button{{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bccbd7;border-radius:8px;font:inherit}}button{{margin-top:18px;background:#126f67;color:white;border:0;font-weight:700;cursor:pointer}}#error{{color:#9d2e2e;min-height:1.2em}}</style><main class='card'><h1>Officer sign in</h1><p>Use your Starr claims workbench account.</p><form id='login'><label for='username'>Username</label><input id='username' autocomplete='username' required><label for='password'>Password</label><input id='password' type='password' autocomplete='current-password' required><button>Sign in</button><p id='error' role='alert'></p></form></main><script>document.querySelector('#login').addEventListener('submit',async e=>{{e.preventDefault();const error=document.querySelector('#error');error.textContent='';try{{const r=await fetch('{prefix}/auth/login',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{username:document.querySelector('#username').value,password:document.querySelector('#password').value}})}});if(!r.ok)throw new Error('Sign in failed. Check your account and try again.');location.assign('{prefix}/')}}catch(x){{error.textContent=x.message}}}})</script></html>""")
+
+
+@app.post("/auth/login")
+async def login(request: Request, payload: LoginRequest) -> JSONResponse:
+    client_key = (request.client.host if request.client else "unknown") + ":" + payload.username.strip().casefold()
+    now = time.monotonic()
+    with _LOGIN_FAILURES_LOCK:
+        start, count = _LOGIN_FAILURES.get(client_key, (now, 0))
+        if now - start >= 900:
+            start, count = now, 0
+        if count >= 10:
+            response = JSONResponse({"detail": "Too many sign-in attempts. Try again in 15 minutes."}, status_code=429)
+            response.headers["Retry-After"] = str(max(1, int(900 - (now - start))))
+            return response
+    user = auth_users.get(payload.username.strip().casefold())
+    valid = await asyncio.to_thread(verify_password, payload.password, user.password_hash if user else _DUMMY_PASSWORD_HASH)
+    if not user or not valid:
+        with _LOGIN_FAILURES_LOCK:
+            _LOGIN_FAILURES[client_key] = (start, count + 1)
+        return JSONResponse({"detail": "Invalid username or password"}, status_code=401)
+    with _LOGIN_FAILURES_LOCK:
+        _LOGIN_FAILURES.pop(client_key, None)
+    csrf = secrets.token_urlsafe(32)
+    token = issue_session(user.username, user.role, csrf, settings.session_signing_key or "")
+    response = JSONResponse({"username": user.username, "role": user.role})
+    response.set_cookie(SESSION_COOKIE, token, httponly=True, secure=settings.secure_cookies, samesite="strict", max_age=8 * 60 * 60, path="/")
+    response.set_cookie(CSRF_COOKIE, csrf, httponly=False, secure=settings.secure_cookies, samesite="strict", max_age=8 * 60 * 60, path="/")
+    return response
+
+
+@app.post("/auth/logout")
+async def logout() -> JSONResponse:
+    response = JSONResponse({"status": "signed out"})
+    response.delete_cookie(SESSION_COOKIE, path="/")
+    response.delete_cookie(CSRF_COOKIE, path="/")
+    return response
+
+
+@app.get("/auth/me")
+async def auth_me(request: Request) -> dict:
+    user = getattr(request.state, "user", None)
+    if not user:
+        return {"authenticated": not settings.auth_enabled, "role": "admin" if not settings.auth_enabled else None}
+    return {"authenticated": True, "username": user["sub"], "role": user["role"]}
 
 
 def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], source: str, network_status: str = "unknown") -> str:

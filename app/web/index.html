@@ -56,7 +56,7 @@
   </style>
 </head>
 <body>
-  <header><div><strong>STARR HEALTH</strong> <span>Claims Copilot · Officer Workbench</span></div><span id="health">Connecting…</span></header>
+  <header><div><strong>STARR HEALTH</strong> <span>Claims Copilot · Officer Workbench</span></div><div style="display:flex;align-items:center;gap:14px"><span id="health">Connecting…</span><button id="signout" class="secondary" type="button" hidden>Sign out</button></div></header>
   <main>
     <aside class="card queue">
       <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><button class="secondary" id="refresh">Refresh</button></div>
@@ -78,12 +78,14 @@
   <div class="toast" id="toast"></div>
   <script>
     let selectedClaim = null;
+    let currentRole = 'admin';
     const basePath = window.location.pathname.startsWith('/starr/') ? '/starr' : '';
     const pathFor = path => `${basePath}${path}`;
     const esc = (value) => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const money = value => value == null ? "—" : "₹" + Number(value).toLocaleString("en-IN", {maximumFractionDigits:2});
     const toast = message => { const el=document.querySelector('#toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2600); };
-    async function api(url, options) { const response=await fetch(pathFor(url),options); if(!response.ok) { let text=await response.text(); try { text=JSON.parse(text).detail || text } catch {} throw new Error(text) } return response.json(); }
+    async function api(url, options = {}) { const request={...options,headers:new Headers(options.headers||{})}; if(request.method&&['POST','PUT','PATCH','DELETE'].includes(request.method.toUpperCase())) { const csrf=document.cookie.split('; ').find(item=>item.startsWith('starr_csrf='))?.split('=').slice(1).join('='); if(csrf) request.headers.set('X-CSRF-Token',decodeURIComponent(csrf)); } const response=await fetch(pathFor(url),request); if(response.status===401) { location.assign(pathFor('/auth/login')); throw new Error('Please sign in again.'); } if(!response.ok) { let text=await response.text(); try { text=JSON.parse(text).detail || text } catch {} throw new Error(text) } return response.json(); }
+    async function setupAuth() { const state=await api('/auth/me'); currentRole=state.role||'admin'; if(state.username) { document.querySelector('#health').textContent=`Signed in · ${state.role}`; const button=document.querySelector('#signout'); button.hidden=false; button.onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.assign(pathFor('/auth/login'))}catch(error){toast(error.message)}}; } if(!['reviewer','admin'].includes(currentRole)) document.querySelector('#upload-form').style.display='none'; }
     async function refresh() {
       const [queue, metrics, health] = await Promise.all([api('/api/claims'),api('/api/metrics'),api('/health')]);
       document.querySelector('#health').textContent = health.soap_configured ? 'Core connected · officer confirmation required' : 'Local mode · SOAP credentials not configured';
@@ -128,12 +130,14 @@
         </div><aside class="review-side"><section class="decision-card"><h2>Officer review</h2>${allAlerts||'<div class="review-alert review-ok"><strong>No automatic quality flags</strong>Still confirm the fields and bill against the source documents.</div>'}<div class="summary-row"><span class="subtle">Copilot suggestion</span><span class="badge decision-pill ${esc(c.decision)}">${esc(c.decision)}</span></div><div class="summary-row" style="margin-top:5px"><span class="subtle">Calculated payable</span><b>${money(c.payable_amount)}</b></div><form id="network-form" style="margin-top:12px"><div class="network-form-grid"><div class="control"><label>Hospital network</label><select name="network_status"><option value="unknown">Needs confirmation</option><option value="network">Network</option><option value="non-network">Non-network</option></select></div><button class="secondary" type="submit">Update</button></div><div class="notice">For M7 claims, this recalculates the co-pay and records the change.</div></form><form id="decision-form" style="margin-top:13px"><div class="decision-form-grid"><div class="control"><label>Officer decision</label><select name="decision"><option value="approve">Approve</option><option value="partial">Partial</option><option value="reject">Reject</option><option value="query">Query / return for review</option></select></div><div class="control"><label>Payable amount (INR)</label><input name="payable_amount" type="number" min="0" step="0.01" value="${esc(c.payable_amount??0)}" required></div><div class="control"><label>Officer reason</label><input name="reason" minLength="5" value="${esc(c.reason||'Reviewed suggested calculation')}" required></div><button type="submit">Confirm and submit</button></div><div class="notice">The decision and reason are audit logged. Core status: ${esc(c.soap_status||'not submitted')}${c.soap_status?` · <button class="secondary" id="reconcile" type="button">Check core status</button>`:''}</div></form></section><section class="review-box"><h3>Quick review checklist</h3><ul class="checklist"><li>Patient and policy match</li><li>Dates and diagnosis match the documents</li><li>Line total matches the bill</li><li>Network status is confirmed</li><li>Every deduction has a rule citation</li></ul></section></aside></div></div>`;
       const decisionForm=document.querySelector('#decision-form');
       const networkForm=document.querySelector('#network-form');
+      if(!['reviewer','approver','admin'].includes(currentRole)) networkForm.querySelectorAll('select,button').forEach(control=>control.disabled=true);
+      if(!['approver','admin'].includes(currentRole)) { decisionForm.querySelectorAll('select,input,button').forEach(control=>control.disabled=true); decisionForm.querySelector('.notice').textContent='Read-only access. An approver must record and submit the final decision.'; }
       networkForm.elements.network_status.value=c.network_status||'unknown';
       networkForm.onsubmit=async event=>{event.preventDefault();try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/network`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({network_status:networkForm.elements.network_status.value})});toast(`Status updated · ${money(result.payable_amount)} payable`);await refresh()}catch(error){toast(error.message)}};
       decisionForm.elements.decision.value=issuePresent?'query':(c.decision||'query');
       const submitButton=decisionForm.querySelector('button[type="submit"]');
       if(issuePresent && decisionForm.elements.decision.value==='query') decisionForm.elements.reason.value=amountMismatch?'Hold for officer review: printed total does not match itemized charges.':'Hold for officer review: quality signal needs resolution.';
-      const syncDecisionAction=()=>{ const query=decisionForm.elements.decision.value==='query'; submitButton.textContent=query?'Send query to core':'Confirm and submit'; submitButton.disabled=issuePresent&&!query; };
+      const syncDecisionAction=()=>{ const query=decisionForm.elements.decision.value==='query'; submitButton.textContent=query?'Send query to core':'Confirm and submit'; submitButton.disabled=!['approver','admin'].includes(currentRole)||(issuePresent&&!query); };
       decisionForm.elements.decision.onchange=()=>{ if(decisionForm.elements.decision.value==='reject') decisionForm.elements.payable_amount.value=0; syncDecisionAction(); };
       syncDecisionAction();
       decisionForm.onsubmit=async event=>{event.preventDefault();const payload=Object.fromEntries(new FormData(decisionForm));payload.payable_amount=Number(payload.payable_amount);try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/decision`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});toast(result.soap.status==='error'?'Saved locally; core submission needs retry':'Officer decision saved');await refresh()}catch(error){toast(error.message)}};
@@ -141,7 +145,7 @@
     }
     document.querySelector('#refresh').onclick=()=>refresh().catch(error=>toast(error.message));
     document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;uploadForm.reset();await refresh()}catch(error){toast(error.message)}};
-    refresh().catch(error=>toast(error.message));
+    setupAuth().then(()=>refresh()).catch(error=>toast(error.message));
     setInterval(()=>refresh().catch(()=>{}),4000);
   </script>
 </body>

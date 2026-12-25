@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — officer access and production gates
+
+- Added optional signed officer login with role checks for reviewers, approvers, auditors and administrators; PBKDF2 password hashes; CSRF checks; secure cookie settings; sign-out; and basic failed-login throttling.
+- Kept the required evaluation hook available only when `EVAL_HOOK_ENABLED=true`, independently of officer sessions.
+- Added `docs/production-readiness.md` to state the concrete rollout evidence still needed, including the missing day-care Annexure II procedure list and policy-owner review.
+- Added four authentication/security regression tests; the full suite now has 59 passing tests.
+
 ## 0.3.0 — safer bill review and compact workbench (2026-12-25)
 
 - Treat inline bill-total rows as totals, not charge lines, so OCR cannot count the same bill twice.

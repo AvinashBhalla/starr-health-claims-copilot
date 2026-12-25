@@ -47,7 +47,7 @@ Extracted fields and line items retain source filename and page references in th
 
 ## Data residency and security
 
-Run the application, database, source documents, logs, backups, OCR, and any clause model endpoint in the insurer's India-controlled environment. The default path sends no claim documents to an external model. If clause reasoning is enabled, configure an approved India-hosted OpenAI-compatible endpoint and confirm its logging and retention behavior with the client. Store secrets outside Git using a secret manager or a local untracked environment file. Protect the VM with encrypted storage, network controls, backups, and an authenticated gateway. The prototype has no SSO/RBAC and must not be exposed publicly with real claims.
+Run the application, database, source documents, logs, backups, OCR, and any clause model endpoint in the insurer's India-controlled environment. The default path sends no claim documents to an external model. If clause reasoning is enabled, configure an approved India-hosted OpenAI-compatible endpoint and confirm its logging and retention behavior with the client. Store secrets outside Git using a secret manager or a local untracked environment file. The app has optional local accounts and role checks but no Starr SSO/MFA or tenant isolation. The current single-worker SQLite topology is not validated for 40,000 claims a month. Protect the VM with encrypted storage, network controls, backups, and an authenticated gateway before real-claim use.
 
 ## Oracle VM deployment
 

@@ -41,9 +41,13 @@ docker compose up --build
 
 Open [http://localhost:8000](http://localhost:8000). To run without Docker, use `python -m pip install -r requirements.txt` and `uvicorn app.main:app --reload --env-file .env`. Set `OCR_ENGINE=rapidocr` to choose RapidOCR, `tesseract` to require Tesseract, or `auto` to prefer Tesseract and fall back to RapidOCR.
 
-### Test access
+### Officer access and deployment security
 
-The prototype does not configure a workbench login. Run it on localhost for a single-user demo. Do not expose it to the internet or use real claim data until it is behind Starr's authenticated gateway with role-based access. For SOAP sandbox calls, enter the credentials from the assignment brief in the local `.env`; credentials are intentionally absent from this public source tree.
+The workbench supports signed, eight-hour officer sessions and role checks (`reviewer`, `approver`, `auditor`, `admin`). Passwords are stored as PBKDF2 hashes, the session cookie is HTTP-only and SameSite strict, and state-changing requests require a CSRF token. `AUTH_ENABLED=true` fails startup unless a signing key and at least one account are configured. Keep the signing key and user JSON in a secret manager or an untracked `.env`; never commit them. Use `python scripts/create_auth_user.py` to create one password-hash record without printing the password. Set `SECURE_COOKIES=true` only when the app is reached over HTTPS.
+
+The assignment evaluation hook is a deliberate exception: it is available without an officer session only when `EVAL_HOOK_ENABLED=true`, as required by the test contract. Keep it enabled only on an isolated synthetic evaluation deployment. The production officer deployment should set it to `false`.
+
+Authentication and role checks in this app are a baseline, not a full insurer identity program. Production rollout still needs Starr SSO/MFA integration or formal acceptance of local account management, gateway rate limits, monitoring, encryption and key rotation, retention/deletion controls, backup restore tests, and a security assessment. Do not use real claimant data until those are approved.
 
 Compose binds port 8000 to VM loopback by default. For a VM demo, use an SSH local port forward and open localhost on your workstation. Expose it on an officer network only behind the insurer's authenticated gateway.
 
@@ -77,7 +81,7 @@ python scripts/evaluate.py --gold (Join-Path $claimData 'reference\gold_set_20.j
 
 `run_local_eval.py` processes the first 20 claims in the gold set with the same local OCR and deterministic adjudication path used by the workbench. Prediction records are JSON objects keyed by `claim_id`. The evaluator reports decision accuracy, field-level F1, payable amount MAE and relative error, and average per-step latency from `metrics` when present. It makes no calls to external model services. Without SOAP sandbox credentials, policy lookups return `UNKNOWN` and the results will be officer queries, so configure `.env` first.
 
-Run unit tests with `pytest -q`.
+Install the development dependencies and run unit tests with `python -m pip install -r requirements-dev.txt` and `pytest -q`. The production image installs only `requirements.txt`.
 
 ### Local gold-set baseline
 
@@ -118,12 +122,12 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 | M2 Queued multi-file ingestion, OCR, page classification, extraction, progress | Implemented. URL downloads retry three times. OCR and handwriting still need broader accuracy validation |
 | M3 Deterministic line-level adjudication and policy citations | `rules-v1` and admission-date-selected `rules-v2` are implemented. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
-| M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented for the local prototype. The review page keeps the officer action visible, highlights total mismatches, and opens citations/audit inline. Production authentication and roles are absent |
+| M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented. The review page keeps officer actions visible, highlights total mismatches, and opens citations/audit inline. Session login and reviewer/approver/auditor/admin role checks are available when enabled |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
 | M7 Released claim type and co-pay change | Implemented from the portal release. Day-care starts 1 Jan 2027, skips room-rent caps and proportional deductions, and retains other policy rules. Non-network care adds 15% co-pay after deductions, combined with age co-pay up to 30%. The hook returns `claim_type`; six synthetic evals pass |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit and edge suite has 55 passing tests, including a regression for duplicate total rows. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit, API and security suite has 59 passing tests, including a regression for duplicate total rows and login/role/CSRF checks. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
-| Bonus: Hindi OCR | Hindi Tesseract language data is supported in the container. Handwritten Hindi performance is unverified |
+| Bonus: Hindi OCR | Hindi Tesseract language data is installed in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |
 | Bonus: on-prem Docker Compose | Compose configuration is included. The container has not been built on this workstation |
 
@@ -137,11 +141,14 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 ## Pilot and deployment notes
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the system diagram, data model, trade-offs, and Oracle VM notes. See [docs/architecture.md](docs/architecture.md) for the five-officer pilot, success criteria, risks, data-residency controls, scaling path, and decisions kept outside the LLM.
+See [docs/production-readiness.md](docs/production-readiness.md) for the concrete gates that remain before real-claim use.
 
-## Known prototype boundaries
+## Known rollout boundaries
 
 - OCR quality on faint scans, cursive handwriting, and handwritten Hindi needs measured review. Hindi OCR is included in the container, but OCR output is never assumed correct without source-page review.
 - A single-process SQLite queue is suitable for the synthetic pilot. Production scale should use a durable India-region queue and a worker pool while preserving idempotent job state.
 - `rules-v2` is selected from admission date, so jobs processed after the change still use `rules-v1` for admissions before 1 Jan 2027. Unknown network status routes an effective-date claim to officer review until the officer confirms the hospital status.
 - Public repository publication should contain code and docs only. The supplied claims, gold labels, OCR outputs, local database, and `.env` remain untracked.
+- The built-in accounts are not connected to Starr's identity provider, MFA, or staff lifecycle. These need client-side configuration and security approval.
+- Some policy interpretation points need policy-owner sign-off: the 30-day wording refers to when an illness was contracted while the available claim pack mostly provides admission dates, and general exclusions in clause 5.2 do not yet have complete structured evidence extraction. Do not use automated amounts as final decisions for these unresolved cases.
 
