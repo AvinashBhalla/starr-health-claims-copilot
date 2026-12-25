@@ -15,8 +15,8 @@ This is a deployment checklist for the Starr claims copilot. A passing synthetic
 
 | Gate | Current state | Required evidence or action |
 |---|---|---|
-| Officer identity | Local account support is implemented; not enabled on the public demo | Starr chooses SSO/MFA or accepts local account operations; provision named accounts and test reviewer/approver separation |
-| Transport and perimeter | Public route exists; TLS and perimeter controls were not independently verified, and no penetration test was performed | Confirm TLS, trusted proxy configuration, network allowlists, gateway throttling, vulnerability scan and CERT-In-empanelled assessment as required by Starr |
+| Officer identity | Local login is enabled on the demo with one bootstrap administrator; Starr staff identities and MFA are not integrated | Starr chooses SSO/MFA or accepts local account operations; provision named accounts and test reviewer/approver separation |
+| Transport and perimeter | Public HTTPS route and certificate validation work; proxy trust, network allowlists, and independent penetration testing remain unverified | Confirm trusted proxy configuration, network allowlists, gateway throttling, vulnerability scan and CERT-In-empanelled assessment as required by Starr |
 | Storage and recovery | Application data is stored on the Mumbai VM volume | Confirm OCI volume encryption/key ownership, backup residency, retention/deletion schedule, restore test, access monitoring and key rotation |
 | Policy approval | Rule arithmetic is coded and synthetic/gold-tested | Policy owner signs off rule order, labels, exclusions, claim timing and inferred approve/partial threshold |
 | Day-care list | Supplied wording refers to Annexure II, but the supplied PDFs contain only one page and omit the list | Obtain the actual Annexure II or portal release list; validate procedure matching and add regression cases before automated day-care approval |
