@@ -110,13 +110,13 @@ def test_worker_applies_network_and_daycare_inputs_to_adjudication(tmp_path, mon
     source.write_bytes(b"synthetic source")
     database.execute(
         "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,network_status) VALUES(?,?,?,?,?,?)",
-        ("CLMWORKM7", "STH-TEST-6", "queued", "now", "now", "non-network"),
+        ("CLMWORKM7", "", "queued", "now", "now", "non-network"),
     )
     database.execute(
         "INSERT INTO jobs(job_id,claim_id,status,files_json,network_status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
         ("job-worker-m7", "CLMWORKM7", "queued", json.dumps([{"path": str(source), "filename": "bill.pdf"}]), "non-network", "now", "now"),
     )
-    fields = {"admission_date": "2027-01-01", "discharge_date": "2027-01-01", "diagnosis": "Pneumonia", "total_billed": 50_000}
+    fields = {"policy_number": "STH-EXTRACTED-6", "admission_date": "2027-01-01", "discharge_date": "2027-01-01", "diagnosis": "Pneumonia", "total_billed": 50_000}
     extracted = {
         "fields": fields,
         "field_sources": {},
@@ -131,10 +131,13 @@ def test_worker_applies_network_and_daycare_inputs_to_adjudication(tmp_path, mon
     }
 
     class MockCore:
+        looked_up = []
+
         def configured(self):
             return True
 
         async def get_policy(self, policy_number):
+            self.looked_up.append(policy_number)
             return {"policy_number": policy_number, "plan": "SENIOR", "age": 74, "sum_insured": 500_000}
 
     settings = Settings(
@@ -146,8 +149,9 @@ def test_worker_applies_network_and_daycare_inputs_to_adjudication(tmp_path, mon
     monkeypatch.setattr(processor, "extract_claim", lambda paths: extracted)
     monkeypatch.setattr(processor, "detect_fraud", lambda *args: [])
 
-    asyncio.run(processor.ClaimProcessor(settings, database, MockCore()).process("job-worker-m7"))
-    saved = database.one("SELECT status,decision,payable_amount,network_status,policy_json FROM claims WHERE claim_id=?", ("CLMWORKM7",))
+    mock_core = MockCore()
+    asyncio.run(processor.ClaimProcessor(settings, database, mock_core).process("job-worker-m7"))
+    saved = database.one("SELECT status,decision,payable_amount,network_status,policy_json,policy_number FROM claims WHERE claim_id=?", ("CLMWORKM7",))
     policy_state = json.loads(saved["policy_json"])
     job = database.one("SELECT status FROM jobs WHERE job_id=?", ("job-worker-m7",))
 
@@ -155,6 +159,9 @@ def test_worker_applies_network_and_daycare_inputs_to_adjudication(tmp_path, mon
     assert saved["decision"] == "partial"
     assert saved["payable_amount"] == 35_000
     assert saved["network_status"] == "non-network"
+    assert saved["policy_number"] == "STH-EXTRACTED-6"
+    assert mock_core.looked_up == ["STH-EXTRACTED-6"]
     assert policy_state["claim_type"] == "daycare"
     assert policy_state["rule_version"] == "rules-v2"
     assert job["status"] == "ready"
+
