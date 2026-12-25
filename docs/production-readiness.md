@@ -6,7 +6,7 @@ This is a deployment checklist for the Starr claims copilot. A passing synthetic
 
 - Officer sign-in with signed, time-limited sessions, PBKDF2 password hashes, reviewer/approver/auditor/admin roles, CSRF checks, logout, and basic per-account/IP login throttling.
 - Security response headers and fail-closed startup when authentication is enabled without a signing key and user records.
-- Docker process drops root after data-volume ownership setup, uses a minimal Linux capability set, and enables `no-new-privileges`.
+- Docker process runs directly as an unprivileged UID, drops all Linux capabilities, and enables `no-new-privileges`.
 - The required evaluation hook is separate and remains disabled unless `EVAL_HOOK_ENABLED=true`.
 - OCR and deterministic rules run locally. The checked Oracle instance metadata reports `ap-mumbai-1` (Mumbai, India). No external LLM is configured.
 - The queue, source-page evidence, officer decision/override audit and SOAP reconciliation remain available.
