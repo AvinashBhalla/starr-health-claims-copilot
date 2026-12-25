@@ -147,11 +147,22 @@ class ClaimProcessor:
 
             self.database.execute("UPDATE jobs SET progress=65,stage='policy lookup and quality checks',updated_at=? WHERE job_id=?", (utc_now(), job_id))
             step_start = time.perf_counter()
-            policy: dict = {"policy_number": job["policy_number"], "plan": "UNKNOWN"}
+            policy_number = (job["policy_number"] or extracted.get("fields", {}).get("policy_number") or "").strip()
+            extracted_policy_number = (extracted.get("fields", {}).get("policy_number") or "").strip()
+            if policy_number and not job["policy_number"]:
+                self.database.execute(
+                    "UPDATE claims SET policy_number=?,updated_at=? WHERE claim_id=?",
+                    (policy_number, utc_now(), claim_id),
+                )
+            policy: dict = {"policy_number": policy_number or None, "plan": "UNKNOWN"}
             warnings = list(extracted.get("ocr_warnings", []))
-            if self.core.configured():
+            if job["policy_number"] and extracted_policy_number and job["policy_number"].casefold() != extracted_policy_number.casefold():
+                warnings.append("The entered policy number does not match the number read from the documents. Officer verification is required.")
+            if not policy_number:
+                warnings.append("Policy number was not found in the uploaded documents. Officer verification is required.")
+            elif self.core.configured():
                 try:
-                    policy = await self.core.get_policy(job["policy_number"])
+                    policy = await self.core.get_policy(policy_number)
                 except Exception as exc:
                     warnings.append(f"Core policy lookup unavailable ({type(exc).__name__}). Officer verification is required.")
             extracted["fields"].setdefault("patient_name", None)
@@ -226,4 +237,5 @@ class ClaimProcessor:
             self.database.execute("UPDATE jobs SET status='failed',stage='processing failed',error=?,updated_at=? WHERE job_id=?", (message, utc_now(), job_id))
             self.database.execute("UPDATE claims SET status='failed', updated_at=? WHERE claim_id=?", (utc_now(), claim_id))
             self.database.audit(claim_id, "processing_failed", "claims-copilot", {"error": message})
+
 

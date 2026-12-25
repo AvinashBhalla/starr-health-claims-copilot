@@ -2,6 +2,8 @@
 
 ## Unreleased — officer access and production gates
 
+- Made officer intake attachment-first: claim ID and policy number are optional, an internal tracking ID is generated when needed, and policy/claim references extracted from documents retain source-page links. A missing policy number or a conflict with manually entered data is surfaced for officer review; the evaluation hook contract is unchanged.
+- Added API and extraction regressions for attachment-only intake and source-linked policy/claim references; the full suite now has 61 passing tests.
 - Added optional signed officer login with role checks for reviewers, approvers, auditors and administrators; PBKDF2 password hashes; CSRF checks; secure cookie settings; sign-out; and basic failed-login throttling.
 - Kept the required evaluation hook available only when `EVAL_HOOK_ENABLED=true`, independently of officer sessions.
 - Added `docs/production-readiness.md` to state the concrete rollout evidence still needed, including the missing day-care Annexure II procedure list and policy-owner review.
@@ -47,3 +49,4 @@
 - Added deterministic line-level adjudication and clause citations, fraud and quality signals, officer overrides, audit history, and a SOAP adapter with sessions, retries, request IDs, and reconciliation.
 - Added the opt-in evaluation hook, local evaluation utility, container setup, and pilot/data-residency documentation.
 - The scheduled 23 Dec claim-type and co-pay change is pending release of its exact specification. No rule has been inferred ahead of that release.
+

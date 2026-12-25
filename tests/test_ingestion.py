@@ -58,6 +58,23 @@ def test_daycare_indicator_uses_discharge_summary_text(tmp_path, monkeypatch):
     assert result["day_care_indicated"] is True
 
 
+def test_policy_and_claim_references_are_extracted_with_page_sources(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingestion, "document_pages", lambda path: [{
+        "page": 2,
+        "page_type": "id",
+        "text": "Member ID: STH-ABC-2027\nClaim Reference: CLM-7742\nPatient Name: Anita Sharma",
+        "source_kind": "pdf",
+        "filename": path.name,
+    }])
+
+    result = ingestion.extract_claim([tmp_path / "member-card.pdf"])
+
+    assert result["fields"]["policy_number"] == "STH-ABC-2027"
+    assert result["fields"]["claim_reference"] == "CLM-7742"
+    assert result["field_sources"]["policy_number"] == {"filename": "member-card.pdf", "page": 2}
+    assert result["field_sources"]["claim_reference"] == {"filename": "member-card.pdf", "page": 2}
+
+
 def test_inline_total_row_is_not_counted_twice_and_mismatch_requires_query(tmp_path, monkeypatch):
     text = """FINAL BILL / INVOICE
 Patient: Geeta Menon
@@ -95,4 +112,5 @@ Grand total 103900
     assert "total_mismatch" in flags
     assert result["payable_amount"] == 51_300
     assert result["decision"] == "query"
+
 

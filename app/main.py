@@ -192,8 +192,7 @@ def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], sour
         _safe_claim_id(claim_id)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    if not policy_number.strip():
-        raise HTTPException(422, "policy_number is required")
+    policy_number = (policy_number or "").strip()
     now = utc_now()
     job_id = str(uuid.uuid4())
     with closing(database.connect()) as connection:
@@ -237,13 +236,15 @@ async def eval_claim(request: EvalClaimRequest) -> dict:
 
 @app.post("/api/claims", status_code=202)
 async def upload_claim(
-    claim_id: str = Form(...),
-    policy_number: str = Form(...),
+    claim_id: str = Form(""),
+    policy_number: str = Form(""),
     files: list[UploadFile] = File(...),
     network_status: Literal["network", "non-network", "unknown"] = Form("unknown"),
 ) -> dict:
     if not files or len(files) > 40:
         raise HTTPException(422, "Upload between 1 and 40 claim files")
+    claim_id = (claim_id or "").strip() or f"STARR-{uuid.uuid4().hex[:10].upper()}"
+    policy_number = (policy_number or "").strip()
     try:
         _safe_claim_id(claim_id)
     except ValueError as exc:
@@ -440,4 +441,5 @@ async def metrics() -> dict:
         "failed": sum(row["status"] == "failed" for row in rows),
         "average_turnaround_seconds": round(sum(durations) / len(durations), 1) if durations else None,
     }
+
 

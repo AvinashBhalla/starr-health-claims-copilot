@@ -347,6 +347,22 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
 
     for page in pages:
         text = re.sub(r"(?<=:)\s*\n\s*", " ", page["text"])
+        policy_match = re.search(
+            r"\b(?:policy\s*(?:number|no\.?|#)|member\s*(?:id|number|no\.?))\s*[:#-]?\s*([A-Z0-9][A-Z0-9/-]{3,39})\b",
+            text,
+            re.I,
+        )
+        if policy_match:
+            save_field("policy_number", policy_match.group(1).strip("-/."), page)
+
+        claim_match = re.search(
+            r"\b(?:claim\s*(?:id|number|no\.?|ref(?:erence)?))\s*[:#-]?\s*([A-Z0-9][A-Z0-9/-]{2,39})\b",
+            text,
+            re.I,
+        )
+        if claim_match:
+            save_field("claim_reference", claim_match.group(1).strip("-/."), page)
+
         name_match = re.search(r"(?:patient\s*(?:name)?|name\s*of\s*patient|insured\s*name|member\s*(?:name)?)\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,80})|\bname\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{2,80})", text, re.I)
         if name_match:
             name = _clean_name(next(value for value in name_match.groups() if value))
@@ -401,6 +417,8 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
     if all_dates:
         fields["document_dates"] = all_dates
     fields.setdefault("patient_name", None)
+    fields.setdefault("policy_number", None)
+    fields.setdefault("claim_reference", None)
     fields.setdefault("admission_date", None)
     fields.setdefault("discharge_date", None)
     fields.setdefault("diagnosis", None)
@@ -419,4 +437,5 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
         "raw_page_text": [{"filename": page["filename"], "page": page["page"], "text": page["text"]} for page in pages],
         "ocr_warnings": ["OCR engine unavailable or returned no text for one or more scanned pages. Install Tesseract with English and Hindi language data." for page in pages if page["source_kind"] in {"pdf", "image"} and not page["text"]],
     }
+
 

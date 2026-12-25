@@ -108,7 +108,7 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 
 ## Workbench review flow
 
-1. Upload multiple PDFs or phone images, or submit a job through the evaluation hook.
+1. Upload multiple PDFs or phone images. The workbench creates a tracking ID automatically and reads a policy number from the documents when possible; officers can still enter known values. The evaluation hook keeps its required claim ID and policy number fields unchanged.
 2. Review OCR fields, page types, detected line items, fraud/quality signals, and each amount's explanation.
 3. Open a field's linked source page and check the cited clause text.
 4. Select an officer decision, enter a reason, and confirm. The override is recorded in the audit log.
@@ -119,13 +119,13 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 | Requirement | Status in this prototype |
 | --- | --- |
 | M1 Discovery, architecture, five-officer rollout, risks, residency | Documented in [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/architecture.md](docs/architecture.md) |
-| M2 Queued multi-file ingestion, OCR, page classification, extraction, progress | Implemented. URL downloads retry three times. OCR and handwriting still need broader accuracy validation |
+| M2 Queued multi-file ingestion, OCR, page classification, extraction, progress | Implemented. Workbench intake can start from attachments alone, creates a tracking ID, extracts policy and claim references with source pages, and asks for officer verification when policy lookup data is missing or conflicts. The evaluation hook contract is unchanged. URL downloads retry three times. OCR and handwriting still need broader accuracy validation |
 | M3 Deterministic line-level adjudication and policy citations | `rules-v1` and admission-date-selected `rules-v2` are implemented. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented. The review page keeps officer actions visible, highlights total mismatches, and opens citations/audit inline. Session login and reviewer/approver/auditor/admin role checks are available when enabled |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
 | M7 Released claim type and co-pay change | Implemented from the portal release. Day-care starts 1 Jan 2027, skips room-rent caps and proportional deductions, and retains other policy rules. Non-network care adds 15% co-pay after deductions, combined with age co-pay up to 30%. The hook returns `claim_type`; six synthetic evals pass |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit, API and security suite has 59 passing tests, including a regression for duplicate total rows and login/role/CSRF checks. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit, API and security suite has 61 passing tests, including attachment-only intake, source-page extraction, duplicate total, and login/role/CSRF regressions. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | Hindi Tesseract language data is installed in the container. Handwritten Hindi performance is unverified |
 | Bonus: claim-grounded officer chat | Not implemented |
@@ -151,4 +151,5 @@ See [docs/production-readiness.md](docs/production-readiness.md) for the concret
 - Public repository publication should contain code and docs only. The supplied claims, gold labels, OCR outputs, local database, and `.env` remain untracked.
 - The built-in accounts are not connected to Starr's identity provider, MFA, or staff lifecycle. These need client-side configuration and security approval.
 - Some policy interpretation points need policy-owner sign-off: the 30-day wording refers to when an illness was contracted while the available claim pack mostly provides admission dates, and general exclusions in clause 5.2 do not yet have complete structured evidence extraction. Do not use automated amounts as final decisions for these unresolved cases.
+
 

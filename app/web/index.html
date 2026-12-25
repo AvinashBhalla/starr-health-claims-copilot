@@ -63,13 +63,14 @@
       <div class="metrics" id="metrics"></div>
       <div id="queue-list"></div>
       <div style="padding:13px 15px;border-top:1px solid var(--line)">
-        <h3 style="margin-bottom:9px">Add claim documents</h3>
+        <h3 style="margin-bottom:5px">Start a claim with documents</h3>
+        <div class="subtle" style="margin-bottom:9px">Claim ID and policy number are optional. We will create a tracking ID and look for the policy number in the files.</div>
         <form id="upload-form">
-          <input name="claim_id" placeholder="Claim ID, for example CLM061" required style="margin-bottom:7px">
-          <input name="policy_number" placeholder="Policy number" required style="margin-bottom:7px">
+          <input name="claim_id" placeholder="Existing claim ID (optional)" style="margin-bottom:7px">
+          <input name="policy_number" placeholder="Policy number (optional; read from files)" style="margin-bottom:7px">
           <select name="network_status" aria-label="Hospital network status" style="margin-bottom:7px"><option value="unknown">Network status unknown</option><option value="network">Network hospital</option><option value="non-network">Non-network hospital</option></select>
           <input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp" required style="margin-bottom:8px">
-          <button type="submit">Queue claim</button>
+          <button type="submit">Upload and start review</button>
         </form>
       </div>
     </aside>
@@ -91,7 +92,7 @@
       document.querySelector('#health').textContent = health.soap_configured ? 'Core connected · officer confirmation required' : 'Local mode · SOAP credentials not configured';
       document.querySelector('#queue-count').textContent = `${queue.items.length} claims`;
       document.querySelector('#metrics').innerHTML = `<div class="metric"><b>${metrics.queued+metrics.processing}</b><small>In flight</small></div><div class="metric"><b>${metrics.ready}</b><small>Ready</small></div><div class="metric"><b>${metrics.failed}</b><small>Failed</small></div>`;
-      document.querySelector('#queue-list').innerHTML = queue.items.map(item => `<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(item.status)}</span></div><div class="rowbottom"><span>${esc(item.policy_number)} · ${esc(item.claim_type||'inpatient')}</span><span>${item.decision ? `${esc(item.decision)} · ${money(item.payable_amount)}` : (item.fraud_flags?.length ? '⚠ Review signal' : '')}</span></div></div>`).join('') || '<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
+      document.querySelector('#queue-list').innerHTML = queue.items.map(item => `<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(item.status)}</span></div><div class="rowbottom"><span>${esc(item.policy_number||'Policy number needs review')} · ${esc(item.claim_type||'inpatient')}</span><span>${item.decision ? `${esc(item.decision)} · ${money(item.payable_amount)}` : (item.fraud_flags?.length ? '⚠ Review signal' : '')}</span></div></div>`).join('') || '<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
       document.querySelectorAll('.claim-row').forEach(el => el.onclick=()=>openClaim(el.dataset.id));
       if(selectedClaim) { const present=queue.items.some(item=>item.claim_id===selectedClaim); if(present) await renderDetail(selectedClaim); }
     }
@@ -105,6 +106,8 @@
       const c=await api(`/api/claims/${encodeURIComponent(id)}`); const detail=document.querySelector('#detail');
       if(c.status!=='ready') { const job=c.job; detail.innerHTML=`<div class="detail-head"><div><h1>${esc(c.claim_id)}</h1><p class="subtle">${esc(c.policy_number)}</p></div><span class="badge ${esc(c.status)}">${esc(c.status)}</span></div><div class="detail-empty"><div><h2>${esc(job?.stage||'Processing documents')}</h2><progress max="100" value="${Number(job?.progress||0)}" style="width:min(360px,80vw);margin:15px 0"></progress><p class="subtle">${Number(job?.progress||0)}% · OCR, policy lookup, checks and pricing run asynchronously.</p>${job?.error?`<p style="color:var(--red);margin-top:9px">${esc(job.error)}</p>`:''}</div></div>`; return; }
       const sourceFields=[['patient_name','Patient'],['admission_date','Admission'],['discharge_date','Discharge'],['diagnosis','Diagnosis'],['total_billed','Itemized total']];
+      if(c.fields?.policy_number) sourceFields.push(['policy_number','Policy number found in file']);
+      if(c.fields?.claim_reference) sourceFields.push(['claim_reference','Claim reference found in file']);
       if(c.fields?.printed_bill_total!=null && Number(c.fields.printed_bill_total)!==Number(c.fields.total_billed)) sourceFields.push(['printed_bill_total','Printed bill total']);
       const itemLines=(c.lines||[]).filter(line=>! /^(?:grand\s+)?total(?:\b|$)/i.test(String(line.description||'').trim()));
       const itemizedTotal=itemLines.reduce((sum,line)=>sum+Number(line.amount||0),0);
@@ -150,3 +153,4 @@
   </script>
 </body>
 </html>
+

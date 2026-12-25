@@ -138,6 +138,24 @@ def test_failed_multi_file_upload_cleans_partial_files(tmp_path, monkeypatch):
     assert database.one("SELECT claim_id FROM claims WHERE claim_id=?", ("CLMUPLOAD",)) is None
 
 
+def test_officer_can_upload_files_without_entering_claim_or_policy_number(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    work_queue = asyncio.Queue()
+    monkeypatch.setattr(main, "database", database)
+    monkeypatch.setattr(main, "settings", replace(main.settings, data_dir=tmp_path / "files", max_upload_mb=1))
+    main.app.state.work_queue = work_queue
+    files = [UploadFile(filename="member-card.pdf", file=io.BytesIO(b"synthetic pdf"))]
+
+    response = asyncio.run(main.upload_claim(claim_id="", policy_number="", files=files, network_status="unknown"))
+
+    assert response["claim_id"].startswith("STARR-")
+    saved = database.one("SELECT policy_number,status FROM claims WHERE claim_id=?", (response["claim_id"],))
+    assert saved["policy_number"] == ""
+    assert saved["status"] == "queued"
+    assert not work_queue.empty()
+
+
 def test_claim_and_job_creation_roll_back_together_when_audit_write_fails(tmp_path, monkeypatch):
     database = Database(tmp_path / "claims.sqlite3")
     database.initialize()
@@ -156,3 +174,4 @@ def test_claim_and_job_creation_roll_back_together_when_audit_write_fails(tmp_pa
 
     assert database.one("SELECT claim_id FROM claims WHERE claim_id=?", ("CLMROLLBACK",)) is None
     assert database.one("SELECT job_id FROM jobs WHERE claim_id=?", ("CLMROLLBACK",)) is None
+
