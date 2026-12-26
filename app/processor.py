@@ -197,6 +197,7 @@ class ClaimProcessor:
             )
             metrics["rules_seconds"] = round(time.perf_counter() - step_start, 3)
             interpretation = None
+            reasoning_started = time.perf_counter()
             try:
                 interpretation = await interpret_clause_rationale(
                     base_url=self.settings.clause_llm_base_url,
@@ -204,9 +205,12 @@ class ClaimProcessor:
                     model=self.settings.clause_llm_model,
                     decision=result,
                     plan=str(policy.get("plan") or "UNKNOWN"),
+                    provider=self.settings.clause_llm_provider,
+                    sarvam_api_key=self.settings.sarvam_api_key,
                 )
             except Exception as exc:
                 warnings.append(f"Optional clause reasoning unavailable ({type(exc).__name__}); deterministic policy citations are retained.")
+            metrics["clause_reasoning_seconds"] = round(time.perf_counter() - reasoning_started, 3)
             if interpretation:
                 result["llm_interpretation"] = interpretation
             metrics["total_seconds"] = round(time.perf_counter() - started, 3)
@@ -229,7 +233,7 @@ class ClaimProcessor:
                 )
             self.database.audit(claim_id, "automated_decision", "claims-copilot", {
                 "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
-                "fraud_flags": fraud_flags, "policy_clauses": result["policy_clauses"], "rule_version": result["rule_version"], "claim_type": result["claim_type"], "network_status": result["network_status"], "metrics": metrics,
+                "fraud_flags": fraud_flags, "policy_clauses": result["policy_clauses"], "rule_version": result["rule_version"], "claim_type": result["claim_type"], "network_status": result["network_status"], "llm_interpretation": result.get("llm_interpretation"), "metrics": metrics,
             })
             self.database.execute("UPDATE jobs SET status='ready',progress=100,stage='ready for officer review',updated_at=? WHERE job_id=?", (utc_now(), job_id))
         except Exception as exc:
