@@ -1,3 +1,6 @@
+import sys
+from types import SimpleNamespace
+
 from app import ingestion
 from app.adjudication import adjudicate
 from app.db import Database
@@ -75,6 +78,51 @@ def test_policy_and_claim_references_are_extracted_with_page_sources(tmp_path, m
     assert result["field_sources"]["claim_reference"] == {"filename": "member-card.pdf", "page": 2}
 
 
+def test_sarvam_ocr_pages_keep_page_numbers_confidence_and_classification(tmp_path, monkeypatch):
+    image_block = {"text": "Discharge summary\nPatient Name: Demo Member", "reading_order": 1, "confidence": 0.91}
+    page = {"page_num": 1, "blocks": [image_block]}
+    result = {"documents": [{"pages": [page]}]}
+
+    class FakeDocAI:
+        def parse(self, **kwargs):
+            return SimpleNamespace(job_id="job-1", status="completed")
+
+        def get_results(self, job_id):
+            assert job_id == "job-1"
+            return result
+
+    class FakeSarvam:
+        def __init__(self, api_subscription_key):
+            assert api_subscription_key == "synthetic-test-key"
+            self.doc_ai = FakeDocAI()
+
+    monkeypatch.setitem(sys.modules, "sarvamai", SimpleNamespace(SarvamAI=FakeSarvam))
+    monkeypatch.setenv("OCR_ENGINE", "sarvam")
+    monkeypatch.setenv("SARVAM_API_KEY", "synthetic-test-key")
+    path = tmp_path / "handwritten.pdf"
+    document = ingestion.fitz.open()
+    document.new_page()
+    document.save(path)
+    document.close()
+
+    pages = ingestion.document_pages(path)
+
+    assert pages[0]["page_type"] == "discharge"
+    assert pages[0]["text"] == "Discharge summary\nPatient Name: Demo Member"
+    assert pages[0]["ocr_engine"] == "sarvam-document-ai"
+    assert pages[0]["ocr_confidence"] == 0.91
+    assert pages[0]["page"] == 1
+
+
+def test_explicit_sarvam_mode_without_key_returns_warning_instead_of_silent_ocr(tmp_path, monkeypatch):
+    monkeypatch.setenv("OCR_ENGINE", "sarvam")
+    monkeypatch.delenv("SARVAM_API_KEY", raising=False)
+
+    result = ingestion.extract_claim([tmp_path / "handwritten.jpg"])
+
+    assert any("SARVAM_API_KEY is not configured" in warning for warning in result["ocr_warnings"])
+
+
 def test_inline_total_row_is_not_counted_twice_and_mismatch_requires_query(tmp_path, monkeypatch):
     text = """FINAL BILL / INVOICE
 Patient: Geeta Menon
@@ -112,5 +160,4 @@ Grand total 103900
     assert "total_mismatch" in flags
     assert result["payable_amount"] == 51_300
     assert result["decision"] == "query"
-
 
