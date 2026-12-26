@@ -20,6 +20,19 @@ def test_room_cap_prorates_related_charges_but_not_pharmacy():
     assert "4.2" in result["lines"][1]["policy_clauses"]
 
 
+def test_unverified_policy_has_no_payable_estimate():
+    result = adjudicate(
+        {"admission_date": "2026-10-01", "discharge_date": "2026-10-02", "diagnosis": "Pneumonia", "total_billed": 1000},
+        [{"description": "Medicine", "amount": 1000}],
+        {"plan": "UNKNOWN"},
+        [],
+    )
+    assert result["decision"] == "query"
+    assert result["payable_amount"] == 0
+    assert result["lines"][0]["payable_amount"] == 0
+    assert "could not be verified" in result["lines"][0]["reason"]
+
+
 def test_senior_copay_is_applied_after_deduction():
     result = adjudicate(
         {"admission_date": "2026-10-01", "discharge_date": "2026-10-02", "diagnosis": "Pneumonia", "total_billed": 1000},

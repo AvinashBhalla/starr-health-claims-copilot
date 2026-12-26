@@ -94,6 +94,24 @@ def test_officer_network_update_recalculates_and_audits(tmp_path, monkeypatch):
     assert [event["event_type"] for event in events] == ["network_status_updated", "automated_decision_recalculated"]
 
 
+def test_unverified_policy_cannot_be_approved(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    monkeypatch.setattr(main, "database", database)
+    database.execute(
+        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,policy_json,metrics_json,billed_amount) VALUES(?,?,?,?,?,?,?,?)",
+        ("CLMUNVERIFIED", "", "ready", "now", "now", json.dumps({"plan": "UNKNOWN"}), json.dumps({"warnings": ["Policy number was not found in the uploaded documents. Officer verification is required."]}), 1000),
+    )
+
+    try:
+        asyncio.run(main.officer_decision("CLMUNVERIFIED", main.OfficerDecision(decision="approve", payable_amount=1000, reason="Approve claim")))
+    except HTTPException as exc:
+        assert exc.status_code == 409
+        assert "Policy identity or coverage is not verified" in exc.detail
+    else:
+        raise AssertionError("unverified policy must not reach a payment decision")
+
+
 def test_ready_job_result_includes_claim_type_and_required_fields(tmp_path, monkeypatch):
     database = Database(tmp_path / "claims.sqlite3")
     database.initialize()

@@ -156,8 +156,13 @@ class ClaimProcessor:
                 )
             policy: dict = {"policy_number": policy_number or None, "plan": "UNKNOWN"}
             warnings = list(extracted.get("ocr_warnings", []))
-            if job["policy_number"] and extracted_policy_number and job["policy_number"].casefold() != extracted_policy_number.casefold():
+            policy_number_mismatch = bool(
+                job["policy_number"] and extracted_policy_number
+                and job["policy_number"].casefold() != extracted_policy_number.casefold()
+            )
+            if policy_number_mismatch:
                 warnings.append("The entered policy number does not match the number read from the documents. Officer verification is required.")
+                policy = {"policy_number": None, "plan": "UNKNOWN"}
             if not policy_number:
                 warnings.append("Policy number was not found in the uploaded documents. Officer verification is required.")
             elif self.core.configured():

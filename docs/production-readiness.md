@@ -30,7 +30,7 @@ This is a deployment checklist for the Starr claims copilot. A passing synthetic
 
 ## Verified test evidence
 
-- 73 unit/API/security tests passed locally.
+- 75 unit/API/security tests passed locally, including missing-policy amount hold and API decision-gate regressions.
 - Six M7 synthetic rule regressions passed.
 - All 60 supplied claims, 286 files/pages, and 604 bill lines were exercised with local OCR and SOAP policy lookup. Page classes were 72 bill, 60 discharge, 60 prescription, 60 ID, and 34 other. All five required fields and their source links were present for 60/60; there were no OCR or policy lookup warnings. Only the 20 gold cases are scored for accuracy.
 - The 60-claim pass produced 6 total-mismatch, 1 impossible-date, and 2 name/age signals. No byte-identical duplicate was present in the pack; the duplicate detector has a positive synthetic unit test, but no labelled duplicate cases to calculate precision/recall.

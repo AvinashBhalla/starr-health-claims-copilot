@@ -2,6 +2,7 @@
 
 ## Unreleased — officer access and production gates
 
+- Hardened attachment-only intake: the workbench claim reference remains optional and is extracted with a source page when present. Missing, conflicting, or unresolved policy identity now sets every payable line to ₹0, displays a hold in review, and the decision API allows only a query until policy coverage is verified.
 - Simplified the workbench header, title-cased queue status pills, moved native select arrows inward, and clarified that the workbench generates its own tracking number while policy identity must be resolved before payment. Added an explicit day-care procedure-list verification notice because Annexure II was missing from the supplied policies.
 - Added text signals for explicit clause 5.2 exclusions. A possible cosmetic-treatment, self-inflicted-injury, or outside-India treatment mention now sets the suggested payable to ₹0 and routes the case to officer query; it does not auto-reject on OCR text alone.
 - Added `scripts/run_local_eval.py --all-claims` for full 60-claim pipeline coverage and `scripts/smoke_soap_sandbox.py` for a synthetic no-payment submit, reconciliation, and idempotency check.
@@ -14,6 +15,7 @@
 - Kept the required evaluation hook available only when `EVAL_HOOK_ENABLED=true`, independently of officer sessions.
 - Added `docs/production-readiness.md` to state the concrete rollout evidence still needed, including the missing day-care Annexure II procedure list and policy-owner review.
 - Added four authentication/security regression tests; the full suite now has 59 passing tests.
+- Added regressions for the unverified-policy zero-pay hold and server-side decision gate; the current suite passes 75 tests.
 
 ## 0.3.0 — safer bill review and compact workbench (2026-12-25)
 

@@ -126,8 +126,12 @@
       const exclusionFlags=c.fields?.policy_exclusion_flags||[];
       const m3ExclusionAlert=exclusionFlags.length?`<div class="review-alert"><strong>Check possible policy exclusion</strong>The documents mention ${exclusionFlags.map(flag=>esc(flag.replaceAll('_',' '))).join(', ')}. The suggested amount is held at zero until an officer checks clause 5.2.</div>`:'';
       const m7DaycareAlert=c.policy.rule_version==='rules-v2'&&c.claim_type==='daycare'?'<div class="review-alert"><strong>Confirm day-care eligibility</strong>The supplied policy refers to an Annexure II procedure list that was not included. Check the treatment against the current list before approving.</div>':'';
-      const allAlerts=amountAlert+(!amountMismatch?flagAlert:'')+m3ExclusionAlert+m7DaycareAlert;
-      const issuePresent=qualityFlags.size>0||exclusionFlags.length>0;
+      const knownPlan=['SMART','FAMILY','SENIOR'].includes(String(c.policy?.plan||'').toUpperCase());
+      const identityWarning=(c.metrics?.warnings||[]).some(w=>/policy number was not found|does not match the number read|core policy lookup unavailable/i.test(w));
+      const policyVerified=Boolean(String(c.policy_number||'').trim())&&knownPlan&&!identityWarning;
+      const policyAlert=policyVerified?'':'<div class="review-alert"><strong>Hold: policy not verified</strong>Confirm the policy number and coverage before deciding. No payable estimate is available until this is resolved.</div>';
+      const allAlerts=amountAlert+(!amountMismatch?flagAlert:'')+m3ExclusionAlert+m7DaycareAlert+policyAlert;
+      const issuePresent=qualityFlags.size>0||exclusionFlags.length>0||!policyVerified;
       detail.innerHTML=`<div class="detail-head"><div><h1>${esc(c.claim_id)}</h1><div class="subtle">${esc(c.policy.member_name||'Member not confirmed')} · Policy ${esc(c.policy_number)} · ${esc(c.policy.plan||'Plan lookup unavailable')}</div><div style="margin-top:6px"><span class="badge">${esc(c.claim_type||'inpatient')}</span> <span class="subtle">${esc(c.policy.claim_type_reason||'')}</span>${c.policy.rule_version==='rules-v2'?'<span class="rule-tag">M7 rules active</span>':''}</div></div><div style="text-align:right"><span class="badge decision-pill ${esc(c.decision)}">Suggested: ${esc(c.decision)}</span><div class="summary-amount">${money(c.payable_amount)}</div><div class="subtle">Suggested payable · billed ${money(c.billed_amount)}</div></div></div>
         <div class="detail-body"><div class="review-layout"><div class="review-main">
         <section class="section"><h2>Claim details</h2><div class="fields">${sourceFields.map(([key,label])=>`<div class="field"><label>${label}</label><div>${sourceLink(key,c)}</div></div>`).join('')}</div>${allAlerts}${c.metrics?.warnings?.map(w=>`<div class="review-alert"><strong>Processing note</strong>${esc(w)}</div>`).join('')||''}</section>

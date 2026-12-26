@@ -246,6 +246,11 @@ def adjudicate(
                 else:
                     line["reason"] += f"; {copay_percent}% co-pay under clause 6.1"
 
+    if not policy_known:
+        for line in lines:
+            line["payable_amount"] = 0
+            line["reason"] = "Policy details could not be verified; no payment estimate is available."
+            line["policy_clauses"] = []
     payable = sum(_money(line.get("payable_amount")) for line in lines)
     if sum_insured and not m7_active:
         remaining = sum_insured

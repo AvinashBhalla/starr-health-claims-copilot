@@ -404,13 +404,27 @@ async def officer_decision(claim_id: str, request: OfficerDecision) -> dict:
     claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
     if not claim or claim["status"] != "ready":
         raise HTTPException(409, "Claim must finish ingestion before an officer can decide")
+    policy_state = json.loads(claim["policy_json"] or "{}")
+    metrics = json.loads(claim["metrics_json"] or "{}")
+    known_plan = str(policy_state.get("plan") or "UNKNOWN").upper() in {"SMART", "FAMILY", "SENIOR"}
+    identity_warnings = tuple(metrics.get("warnings", []))
+    policy_identity_blocked = (
+        not str(claim["policy_number"] or "").strip()
+        or not known_plan
+        or any(warning.startswith((
+            "The entered policy number does not match",
+            "Core policy lookup unavailable",
+            "Policy number was not found",
+        )) for warning in identity_warnings)
+    )
+    if policy_identity_blocked and request.decision != "query":
+        raise HTTPException(409, "Policy identity or coverage is not verified. Send this claim back for review before making a payment decision.")
     amount = 0.0 if request.decision == "reject" else round(request.payable_amount, 2)
     if claim["billed_amount"] is not None and amount > float(claim["billed_amount"]) + 0.01:
         raise HTTPException(422, "Payable amount cannot exceed total billed")
     old_decision = {"decision": claim["decision"], "payable_amount": claim["payable_amount"]}
     database.execute("UPDATE claims SET decision=?,payable_amount=?,reason=?,updated_at=? WHERE claim_id=?",
                      (request.decision, amount, request.reason, utc_now(), claim_id))
-    policy_state = json.loads(claim["policy_json"] or "{}")
     database.audit(claim_id, "officer_decision", "officer", {"previous": old_decision, "decision": request.decision, "payable_amount": amount, "reason": request.reason, "rule_version": policy_state.get("rule_version")})
     soap = {"status": "not-configured"}
     if core.configured():
