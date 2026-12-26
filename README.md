@@ -24,7 +24,7 @@ SQLite-backed job queue ──► OCR / page classification / structured extract
                              Status reconciliation
 ```
 
-The payable amount is computed by explicit rules. The optional clause model can explain how supplied policy clauses relate to those calculations. Its response is citation-validated and cannot change a payable amount. With no configured India-hosted endpoint, deterministic citations still work and no claim data is sent to an LLM provider.
+The payable amount is computed by explicit rules. An optional clause model can explain how supplied policy clauses relate to those calculations. Its response is citation-validated and cannot change a payable amount or decision. For Sarvam Chat, set `CLAUSE_LLM_PROVIDER=sarvam`, keep `SARVAM_API_KEY` in the untracked `.env` or a secret manager, and optionally set `CLAUSE_LLM_MODEL=sarvam-105b`. The integration uses the Sarvam Python SDK and Chat Completions V2. It sends only the plan name, rule outcome, line amounts/reasons, and retrieved policy clauses; it omits patient fields, diagnosis, raw OCR descriptions, and source documents. The provider is disabled by default and is not enabled on the public demo until an API key and data handling are approved. If the call fails, the officer still sees deterministic amounts and citations.
 
 The deterministic rule set is selected from the claim's admission date. `rules-v1` stays in effect before 1 Jan 2027. `rules-v2` applies from that date and includes M7 day-care eligibility and non-network co-pay. The selected version is visible in the workbench and audit events, so claims already queued with earlier admission dates keep their prior calculation.
 
@@ -122,7 +122,7 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 | --- | --- |
 | M1 Discovery, architecture, five-officer rollout, risks, residency | Documented in [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/architecture.md](docs/architecture.md) |
 | M2 Queued multi-file ingestion, OCR, page classification, extraction, progress | Implemented. Workbench intake can start from attachments alone, creates a tracking ID, extracts policy and claim references with source pages, and asks for officer verification when policy lookup data is missing or conflicts. The evaluation hook contract is unchanged. URL downloads retry three times. OCR and handwriting still need broader accuracy validation |
-| M3 Deterministic line-level adjudication and policy citations | `rules-v1` and admission-date-selected `rules-v2` are implemented. Optional clause explainer is disabled unless configured. Gold-set approve/partial mapping remains a provisional inferred threshold |
+| M3 Deterministic line-level adjudication and policy citations | `rules-v1` and admission-date-selected `rules-v2` are implemented. Optional Sarvam Chat clause explanation is wired through the Python SDK, validates returned citations, and cannot change payable amounts. It stays disabled unless `CLAUSE_LLM_PROVIDER=sarvam` and `SARVAM_API_KEY` are set. Gold-set approve/partial mapping remains a provisional inferred threshold |
 | M4 Duplicate, date, total, and identity quality signals | Implemented as review signals |
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented. The review page keeps officer actions visible, highlights total mismatches, and opens citations/audit inline. Session login and reviewer/approver/auditor/admin role checks are available when enabled |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
@@ -130,14 +130,14 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 | G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit, API and security suite has 65 passing tests, including the local handwriting benchmark helper. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
 | Bonus: Hindi OCR | On 11 public IIIT training-gallery word crops, Sarvam got 7/11 exact and CER 0.115; local OCR got 0/11 exact. These are not held-out test images or full claim-page evidence; Sarvam is not enabled on the public demo |
-| Bonus: claim-grounded officer chat | Not implemented |
+| Bonus: claim-grounded officer chat | Not implemented; the Sarvam integration explains supplied policy clauses only and is not a conversational claim assistant |
 | Bonus: on-prem Docker Compose | Compose configuration is included. The container has not been built on this workstation |
 
 ## AI usage log
 
 - OpenAI Codex was used during development for implementation assistance, test debugging, and documentation review.
 - The claim-processing default uses local OCR and deterministic policy calculations. It does not send documents or claim data to an external LLM.
-- An optional OpenAI-compatible clause explainer can be enabled with an approved India-hosted endpoint. It receives relevant policy clauses and a minimized rule result. It cannot set payable amounts or final decisions.
+- An optional Sarvam Chat clause explainer can be enabled explicitly. It receives relevant policy clauses and a minimized rule result, and cannot set payable amounts or final decisions. Provider use still requires the deployment owner to approve the provider terms and data handling.
 - No generated model output is treated as a fraud conclusion or submitted to the SOAP core without officer action.
 
 ## Pilot and deployment notes
@@ -153,4 +153,5 @@ See [docs/production-readiness.md](docs/production-readiness.md) for the concret
 - Public repository publication should contain code and docs only. The supplied claims, gold labels, OCR outputs, local database, and `.env` remain untracked.
 - The built-in accounts are not connected to Starr's identity provider, MFA, or staff lifecycle. These need client-side configuration and security approval.
 - Some policy interpretation points need policy-owner sign-off: the 30-day wording refers to when an illness was contracted while the available claim pack mostly provides admission dates, and general exclusions in clause 5.2 do not yet have complete structured evidence extraction. Do not use automated amounts as final decisions for these unresolved cases.
+
 
