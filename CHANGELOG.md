@@ -56,5 +56,6 @@
 - Added an opt-in Sarvam Chat V2 clause explainer through the Python SDK. It sends a minimized rule result and retrieved clause text, validates citations against known policy clauses, and cannot alter deterministic payable amounts or decisions. The public deployment stays disabled until its secret and data handling are approved.
 - Added unit coverage for provider-off behavior, missing secrets, SDK request shape, privacy minimization, citation allowlisting, and private environment setup. The full local suite passes 71 tests.
 - Added a hidden-input VM configuration script that updates only the Sarvam environment entries, keeps `.env` ignored with private file permissions, and can restart/check the claims service.
+- Normalized model citation labels such as “Clause 5.1” back to the exact allowlisted policy clause ID.
 
 
