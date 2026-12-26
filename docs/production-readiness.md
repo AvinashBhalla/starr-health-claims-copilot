@@ -30,7 +30,7 @@ This is a deployment checklist for the Starr claims copilot. A passing synthetic
 
 ## Verified test evidence
 
-- 65 unit/API/security tests passed locally.
+- 70 unit/API/security tests passed locally.
 - Six M7 synthetic rule regressions passed.
 - All 20 supplied gold decisions matched in the final synthetic-data run; payable mean absolute error was ₹0.10. Discharge-date F1 was 0.95.
 - The user ran the local Sarvam benchmark on 11 public IIIT handwritten Hindi word crops from the training-sample gallery. Exact word match was 7/11 and CER was 0.115 over 78 reference characters; local OCR exact match was 0/11. No claim-pack files were sent. These crops are not a held-out test set and do not measure full-page claim extraction.
