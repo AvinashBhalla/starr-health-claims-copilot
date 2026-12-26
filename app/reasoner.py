@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 
 
-def _sarvam_completion(*, api_key: str, model: str, messages: list[dict[str, str]]) -> dict[str, Any]:
+def _sarvam_completion(*, api_key: str, model: str, messages: list[dict[str, str]], allowed_citations: list[str]) -> dict[str, Any]:
     """Make one synchronous Sarvam SDK call; the async caller runs it off-loop."""
     from sarvamai import SarvamAI
 
@@ -18,7 +18,26 @@ def _sarvam_completion(*, api_key: str, model: str, messages: list[dict[str, str
         messages=messages,
         temperature=0,
         max_tokens=512,
-        response_format={"type": "json_object"},
+        response_format={
+            "type": "json_schema",
+            "json_schema": {
+                "name": "starr_clause_explanation",
+                "strict": True,
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "summary": {"type": "string"},
+                        "citations": {
+                            "type": "array",
+                            "items": {"type": "string", "enum": allowed_citations},
+                            "minItems": 1,
+                        },
+                    },
+                    "required": ["summary", "citations"],
+                    "additionalProperties": False,
+                },
+            },
+        },
     )
     content = response.choices[0].message.content
     if not isinstance(content, str):
@@ -90,6 +109,7 @@ async def interpret_clause_rationale(
             api_key=sarvam_api_key or "",
             model=model or "sarvam-105b",
             messages=messages,
+            allowed_citations=list(allowed),
         )
     else:
         headers = {"Content-Type": "application/json"}
