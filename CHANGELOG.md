@@ -2,6 +2,9 @@
 
 ## Unreleased — officer access and production gates
 
+- Increased the workbench’s base and form text sizes, raised table and queue readability, and changed intake wording to plain claim/policy/document labels. Fixed the public-sample benchmark so direct `python scripts/...` execution finds the app package from the project root.
+- Added a local, cost-confirmed Hindi handwriting benchmark over 11 public IIIT training-gallery word crops (not a held-out test set). User-reported Sarvam result: 7/11 exact words and CER 0.115; local OCR was 0/11 exact. The script asks before sending samples, reads the key through a hidden prompt, and does not store it. This does not establish full claim-page accuracy. The complete local suite now has 65 passing tests.
+- Added an optional India-hosted Sarvam Document AI OCR path for handwritten/mixed Hindi documents. It sends up to 20 pages per async parse job, reads page blocks back with source page numbers, and surfaces provider failures as warnings; local OCR remains the no-key fallback. A provider key is not configured on the live demo, so handwriting gains are not yet measured there.
 - Made officer intake attachment-first: claim ID and policy number are optional, an internal tracking ID is generated when needed, and policy/claim references extracted from documents retain source-page links. A missing policy number or a conflict with manually entered data is surfaced for officer review; the evaluation hook contract is unchanged.
 - Added API and extraction regressions for attachment-only intake and source-linked policy/claim references; the full suite now has 61 passing tests.
 - Added optional signed officer login with role checks for reviewers, approvers, auditors and administrators; PBKDF2 password hashes; CSRF checks; secure cookie settings; sign-out; and basic failed-login throttling.
@@ -49,4 +52,3 @@
 - Added deterministic line-level adjudication and clause citations, fraud and quality signals, officer overrides, audit history, and a SOAP adapter with sessions, retries, request IDs, and reconciliation.
 - Added the opt-in evaluation hook, local evaluation utility, container setup, and pilot/data-residency documentation.
 - The scheduled 23 Dec claim-type and co-pay change is pending release of its exact specification. No rule has been inferred ahead of that release.
-
