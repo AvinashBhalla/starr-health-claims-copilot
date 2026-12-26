@@ -519,6 +519,12 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
     fields.setdefault("diagnosis", None)
     fields.setdefault("total_billed", None)
     fields["accident_related"] = bool(re.search(r"\baccident\b|\bRTA\b|road traffic|\btrauma\b|\bfall from\b", all_text, re.I))
+    exclusion_patterns = {
+        "cosmetic_treatment": r"\bcosmetic\s+(?:treatment|surgery|procedure)\b",
+        "self_inflicted_injury": r"\bself[\s-]?inflicted\b",
+        "treatment_outside_india": r"\b(?:treatment|treated|hospitali[sz]ed|admitted)\b.{0,60}\boutside\s+(?:of\s+)?india\b|\boutside\s+(?:of\s+)?india\b.{0,60}\b(?:treatment|hospital|claim)\b",
+    }
+    fields["policy_exclusion_flags"] = [key for key, pattern in exclusion_patterns.items() if re.search(pattern, all_text, re.I | re.S)]
     day_care_indicated = any(
         page["page_type"] == "discharge" and re.search(r"\bday[\s-]*care\b", page["text"], re.I)
         for page in pages
@@ -532,4 +538,5 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
         "raw_page_text": [{"filename": page["filename"], "page": page["page"], "text": page["text"]} for page in pages],
         "ocr_warnings": [page["ocr_warning"] for page in pages if page.get("ocr_warning")] + ["OCR engine unavailable or returned no text for one or more scanned pages. Install Tesseract with English and Hindi language data." for page in pages if page["source_kind"] in {"pdf", "image"} and not page["text"]],
     }
+
 
