@@ -84,6 +84,10 @@ def adjudicate(
     start_date_text = policy.get("first_policy_start_date")
     admission_text = fields.get("admission_date")
     diagnosis = str(fields.get("diagnosis") or "").lower()
+    raw_exclusion_flags = fields.get("policy_exclusion_flags")
+    if not isinstance(raw_exclusion_flags, (list, tuple, set)):
+        raw_exclusion_flags = []
+    explicit_exclusion_flags = [flag for flag in raw_exclusion_flags if flag in {"cosmetic_treatment", "self_inflicted_injury", "treatment_outside_india"}]
     lines = [dict(item) for item in extracted_lines if _money(item.get("amount")) > 0]
     if not lines and _money(fields.get("total_billed")) > 0:
         lines = [{"description": "Hospital bill total (aggregate)", "amount": _money(fields["total_billed"]), "source": fields.get("total_billed_source", {})}]
@@ -159,7 +163,11 @@ def adjudicate(
         reason_parts: list[str] = []
         normalized_description = _normalized_words(description)
         excluded_term = next((term for term in NON_PAYABLE_TERMS if _normalized_words(term) in normalized_description), None)
-        if excluded_term:
+        if explicit_exclusion_flags:
+            payable = 0.0
+            line_clauses.append("5.2")
+            reason_parts.append("Possible general exclusion is named in the documents; confirm with an officer under clause 5.2")
+        elif excluded_term:
             payable = 0.0
             line_clauses.append("5.1")
             reason_parts.append("Non-payable item under clause 5.1")
@@ -254,7 +262,9 @@ def adjudicate(
     billed = int(Decimal(str(_money(fields.get("total_billed")) or sum(_money(line.get("amount")) for line in lines))).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     serious_flags = {"duplicate_bill", "impossible_dates", "total_mismatch", "name_age_mismatch"}
     query_flags = [flag for flag in fraud_flags if flag in serious_flags]
-    if waiting_reason:
+    if explicit_exclusion_flags:
+        decision = "query"
+    elif waiting_reason:
         decision = "reject"
     elif not policy_known:
         decision = "query"
@@ -275,7 +285,9 @@ def adjudicate(
     if claim_type == "daycare":
         clauses_used.append("M7.1")
     reason = "Payable as per cited policy clauses"
-    if waiting_reason:
+    if explicit_exclusion_flags:
+        reason = "A possible clause 5.2 exclusion is named in the documents. Confirm the facts before deciding the claim."
+    elif waiting_reason:
         reason = waiting_reason
     elif not policy_known:
         reason = "Policy details unavailable from core. Officer must verify plan and limits before payment."
@@ -317,4 +329,5 @@ def adjudicate(
         "policy_clauses": list(dict.fromkeys(clauses_used)),
         "citations": [{"number": n, "title": catalog[n].title, "text": catalog[n].text} for n in dict.fromkeys(clauses_used) if n in catalog],
     }
+
 
