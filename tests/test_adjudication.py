@@ -269,3 +269,20 @@ def test_missing_admission_date_routes_to_officer_review():
     assert result["decision"] == "query"
     assert "applicable rule version" in result["reason"]
 
+
+def test_explicit_clause_5_2_exclusion_holds_amount_for_officer_review():
+    result = adjudicate(
+        {"admission_date": "2026-10-01", "discharge_date": "2026-10-02", "diagnosis": "Injury", "total_billed": 10_000,
+         "policy_exclusion_flags": ["self_inflicted_injury"]},
+        [{"description": "Hospital treatment", "amount": 10_000}],
+        {"plan": "FAMILY", "sum_insured": 500_000, "age": 45},
+        [],
+    )
+
+    assert result["decision"] == "query"
+    assert result["payable_amount"] == 0
+    assert result["lines"][0]["payable_amount"] == 0
+    assert result["lines"][0]["policy_clauses"] == ["5.2"]
+    assert "clause 5.2" in result["reason"]
+
+
