@@ -2,6 +2,9 @@
 
 ## Unreleased — officer access and production gates
 
+- Added a visible “Ask about this claim” chat to the review page, backed by the configured Sarvam Chat provider. It receives minimized structured claim facts, line calculations, and the cited clauses; it does not receive raw uploads or direct patient/policy identifiers, cannot change calculations, and keeps the chat transcript out of the audit database. Added bounded, claim-grounded API responses and citation allow-listing.
+- Fixed review controls being replaced during four-second polling: active controls pause polling and open policy/audit panels stay open across refreshes. Reworked audit details into readable labels and values, allowed policy text to expand further, separated the M7 badge from the claim title, and title-cased claim-type/decision labels. Clarified the claim-reference placeholder.
+- Added claim-chat provider, citation, data-minimization, and ready-claim regressions; the full suite now has 83 passing tests.
 - Hardened attachment-only intake: the workbench claim reference remains optional and is extracted with a source page when present. Missing, conflicting, or unresolved policy identity now sets every payable line to ₹0. Officers can verify the policy from the review screen against SOAP, with a reason and audit event; document conflicts require explicit confirmation. The decision API allows only a query until policy coverage is verified.
 - Added privacy-minimized OCR text fingerprints for bill pages, so high-similarity rescans or lightly changed copies can raise the existing duplicate review signal alongside exact file hashes. It does not change a decision by itself. Altered-copy positive and distinct-bill negative regressions pass.
 - Simplified the workbench header, title-cased queue status pills, moved native select arrows inward, and clarified that the workbench generates its own tracking number while policy identity must be resolved before payment. Added an explicit day-care procedure-list verification notice because Annexure II was missing from the supplied policies.
@@ -63,5 +66,4 @@
 - Added unit coverage for provider-off behavior, missing secrets, SDK request shape, privacy minimization, citation allowlisting, and private environment setup. The full local suite passes 71 tests.
 - Added a hidden-input VM configuration script that updates only the Sarvam environment entries, keeps `.env` ignored with private file permissions, and can restart/check the claims service.
 - Normalized model citation labels such as “Clause 5.1” back to the exact allowlisted policy clause ID and constrained Sarvam output with a strict JSON schema containing only supplied clause IDs.
-
 
