@@ -99,6 +99,8 @@ async def security_and_auth(request: Request, call_next):
                 allowed_roles = {"approver", "admin"}
             elif method == "POST" and path.endswith("/network"):
                 allowed_roles = {"reviewer", "approver", "admin"}
+            elif method == "POST" and path.endswith("/policy"):
+                allowed_roles = {"reviewer", "approver", "admin"}
             if role not in allowed_roles:
                 response = JSONResponse({"detail": "Your role cannot perform this action"}, status_code=403)
             elif method in {"POST", "PUT", "PATCH", "DELETE"}:
@@ -125,6 +127,12 @@ class EvalClaimRequest(BaseModel):
 
 class NetworkStatusUpdate(BaseModel):
     network_status: Literal["network", "non-network", "unknown"]
+
+
+class PolicyVerification(BaseModel):
+    policy_number: str = Field(min_length=1, max_length=64)
+    reason: str = Field(min_length=5, max_length=1000)
+    confirm_document_mismatch: bool = False
 
 
 class OfficerDecision(BaseModel):
@@ -452,6 +460,69 @@ async def reconcile_claim(claim_id: str) -> dict:
     database.execute("UPDATE claims SET soap_status=?,updated_at=? WHERE claim_id=?", (status.get("Status"), utc_now(), claim_id))
     database.audit(claim_id, "core_reconciled", "soap-adapter", status)
     return {"claim_id": claim_id, "core": status}
+
+
+@app.post("/api/claims/{claim_id}/policy")
+async def verify_policy(claim_id: str, request: PolicyVerification) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim or claim["status"] != "ready":
+        raise HTTPException(409, "Claim must finish document review before policy verification")
+    policy_number = request.policy_number.strip()
+    if not policy_number:
+        raise HTTPException(422, "Enter a policy number to verify")
+    if not core.configured():
+        raise HTTPException(503, "Policy lookup is unavailable; keep the claim in query")
+    fields = json.loads(claim["fields_json"] or "{}")
+    extracted_policy_number = str(fields.get("policy_number") or "").strip()
+    document_mismatch = bool(
+        extracted_policy_number
+        and extracted_policy_number.casefold() != policy_number.casefold()
+    )
+    if document_mismatch and not request.confirm_document_mismatch:
+        raise HTTPException(409, "The entered number differs from the document. Check the policy card and confirm the correct number before continuing.")
+    try:
+        policy = await core.get_policy(policy_number)
+    except SoapError as exc:
+        raise HTTPException(502, f"Policy lookup failed ({type(exc).__name__}); claim remains in query") from exc
+    plan = str(policy.get("plan") or "UNKNOWN").upper()
+    if plan not in {"SMART", "FAMILY", "SENIOR"}:
+        raise HTTPException(404, "The core did not find a covered policy; claim remains in query")
+    lines = json.loads(claim["lines_json"] or "[]")
+    fraud_flags = json.loads(claim["fraud_json"] or "[]")
+    from app.adjudication import adjudicate
+    result = adjudicate(
+        fields, lines, policy, fraud_flags,
+        network_status=claim["network_status"],
+        day_care_indicated=bool(fields.get("day_care_indicated")),
+    )
+    policy.update({
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"],
+        "claim_type_reason": result["claim_type_reason"], "network_status": result["network_status"],
+        "citations": result["citations"], "policy_clauses": result["policy_clauses"],
+    })
+    metrics = json.loads(claim["metrics_json"] or "{}")
+    metrics["warnings"] = [
+        warning for warning in metrics.get("warnings", [])
+        if not warning.startswith((
+            "The entered policy number does not match",
+            "Core policy lookup unavailable",
+            "Policy number was not found",
+        ))
+    ]
+    now = utc_now()
+    database.execute(
+        "UPDATE claims SET policy_number=?,decision=?,payable_amount=?,billed_amount=?,reason=?,policy_json=?,metrics_json=?,updated_at=? WHERE claim_id=?",
+        (policy_number, result["decision"], result["payable_amount"], result["billed_amount"], result["reason"], json.dumps(policy, ensure_ascii=False), json.dumps(metrics, ensure_ascii=False), now, claim_id),
+    )
+    database.audit(claim_id, "policy_identity_verified", "officer", {
+        "policy_number": policy_number, "plan": plan, "document_mismatch_confirmed": document_mismatch,
+        "reason": request.reason,
+    })
+    database.audit(claim_id, "automated_decision_recalculated", "claims-copilot", {
+        "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"], "policy_clauses": result["policy_clauses"],
+    })
+    return {"claim_id": claim_id, "policy_number": policy_number, "plan": plan, "decision": result["decision"], "payable_amount": result["payable_amount"]}
 
 
 @app.get("/api/metrics")

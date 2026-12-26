@@ -112,6 +112,64 @@ def test_unverified_policy_cannot_be_approved(tmp_path, monkeypatch):
         raise AssertionError("unverified policy must not reach a payment decision")
 
 
+def test_officer_can_verify_missing_policy_and_recalculate(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    monkeypatch.setattr(main, "database", database)
+
+    class Core:
+        def configured(self):
+            return True
+
+        async def get_policy(self, policy_number):
+            return {"policy_number": policy_number, "plan": "FAMILY", "sum_insured": 500_000, "age": 45}
+
+    monkeypatch.setattr(main, "core", Core())
+    fields = {"patient_name": "Synthetic Member", "admission_date": "2026-10-01", "discharge_date": "2026-10-02", "diagnosis": "Pneumonia", "total_billed": 1000}
+    lines = [{"description": "Medicine", "amount": 1000, "payable_amount": 0, "reason": "Policy details could not be verified", "policy_clauses": []}]
+    database.execute(
+        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,fields_json,lines_json,fraud_json,policy_json,metrics_json,network_status) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+        ("CLMVERIFY", "", "ready", "now", "now", json.dumps(fields), json.dumps(lines), "[]", json.dumps({"plan": "UNKNOWN"}), json.dumps({"warnings": ["Policy number was not found in the uploaded documents. Officer verification is required."]}), "network"),
+    )
+
+    result = asyncio.run(main.verify_policy("CLMVERIFY", main.PolicyVerification(policy_number="STH-VERIFIED-1", reason="Checked health card")))
+    saved = database.one("SELECT policy_number,decision,payable_amount FROM claims WHERE claim_id=?", ("CLMVERIFY",))
+    events = database.all("SELECT event_type FROM audit_events WHERE claim_id=? ORDER BY id", ("CLMVERIFY",))
+
+    assert result["plan"] == "FAMILY"
+    assert saved["policy_number"] == "STH-VERIFIED-1"
+    assert saved["decision"] == "approve"
+    assert saved["payable_amount"] == 1000
+    assert [event["event_type"] for event in events] == ["policy_identity_verified", "automated_decision_recalculated"]
+
+
+def test_document_policy_mismatch_requires_explicit_confirmation(tmp_path, monkeypatch):
+    database = Database(tmp_path / "claims.sqlite3")
+    database.initialize()
+    monkeypatch.setattr(main, "database", database)
+
+    class Core:
+        def configured(self):
+            return True
+
+        async def get_policy(self, policy_number):
+            return {"policy_number": policy_number, "plan": "FAMILY", "sum_insured": 500_000, "age": 45}
+
+    monkeypatch.setattr(main, "core", Core())
+    database.execute(
+        "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,fields_json,lines_json,fraud_json,policy_json,metrics_json,network_status) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+        ("CLMMISMATCH", "", "ready", "now", "now", json.dumps({"policy_number": "DOCUMENT-1"}), "[]", "[]", json.dumps({"plan": "UNKNOWN"}), json.dumps({}), "network"),
+    )
+
+    try:
+        asyncio.run(main.verify_policy("CLMMISMATCH", main.PolicyVerification(policy_number="STH-VERIFIED-1", reason="Checked health card")))
+    except HTTPException as exc:
+        assert exc.status_code == 409
+        assert "differs from the document" in exc.detail
+    else:
+        raise AssertionError("document conflict must require explicit officer confirmation")
+
+
 def test_ready_job_result_includes_claim_type_and_required_fields(tmp_path, monkeypatch):
     database = Database(tmp_path / "claims.sqlite3")
     database.initialize()
