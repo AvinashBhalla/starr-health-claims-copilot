@@ -5,6 +5,7 @@ import difflib
 import asyncio
 import json
 import time
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -19,17 +20,17 @@ from app.reasoner import interpret_clause_rationale
 from app.soap import CoreClient, SoapError
 
 
-async def run(data_dir: Path, count: int, output: Path) -> None:
+async def run(data_dir: Path, count: int, output: Path, all_claims: bool = False) -> None:
     index = json.loads((data_dir / "reference" / "claims_index.json").read_text(encoding="utf-8"))
     gold = json.loads((data_dir / "reference" / "gold_set_20.json").read_text(encoding="utf-8"))
-    wanted = {item["claim_id"] for item in gold[:count]}
+    wanted = None if all_claims else {item["claim_id"] for item in gold[:count]}
     settings = load_settings()
     database = Database(data_dir / "local-eval.sqlite3")
     database.initialize()
     core = CoreClient(settings.soap_base_url, settings.soap_username, settings.soap_password)
     predictions = []
     try:
-        selected = [claim for claim in index if claim["claim_id"] in wanted]
+        selected = index if wanted is None else [claim for claim in index if claim["claim_id"] in wanted]
         for position, claim in enumerate(selected, 1):
             started = time.perf_counter()
             claim_dir = data_dir / "claims" / claim["claim_id"]
@@ -37,7 +38,7 @@ async def run(data_dir: Path, count: int, output: Path) -> None:
             ingestion_started = time.perf_counter()
             extracted = await asyncio.to_thread(extract_claim, files)
             ingestion_seconds = round(time.perf_counter() - ingestion_started, 3)
-            warnings = []
+            warnings = list(extracted.get("ocr_warnings", []))
             policy_started = time.perf_counter()
             try:
                 policy = await core.get_policy(claim["policy_number"]) if core.configured() else {"policy_number": claim["policy_number"], "plan": "UNKNOWN"}
@@ -67,6 +68,10 @@ async def run(data_dir: Path, count: int, output: Path) -> None:
                 "fields": {key: extracted["fields"].get(key) for key in ("patient_name", "admission_date", "discharge_date", "diagnosis", "total_billed")},
                 "policy_plan": policy.get("plan"), "sum_insured": policy.get("sum_insured"),
                 "fraud_flags": flags, "metrics": metrics, "lines": result["lines"], "policy_clauses": result["policy_clauses"],
+                "claim_type": result["claim_type"], "rule_version": result["rule_version"],
+                "document_count": len(files), "page_count": len(extracted["pages"]),
+                "page_types": dict(Counter(page.get("page_type", "other") for page in extracted["pages"])),
+                "field_sources": extracted["field_sources"],
             }
             if warnings:
                 prediction["warnings"] = warnings
@@ -87,16 +92,18 @@ async def run(data_dir: Path, count: int, output: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the local OCR and deterministic claim pipeline against the gold sample")
+    parser = argparse.ArgumentParser(description="Run local OCR and deterministic claims processing against the gold sample or all supplied claims")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--count", type=int, default=20)
+    parser.add_argument("--all-claims", action="store_true", help="process all 60 indexed claims instead of only gold claims")
     parser.add_argument("--output", type=Path, default=Path("data/predictions.json"))
     args = parser.parse_args()
     if args.count < 1 or args.count > 20:
         parser.error("--count must be between 1 and 20")
-    asyncio.run(run(args.data_dir, args.count, args.output))
+    asyncio.run(run(args.data_dir, args.count, args.output, args.all_claims))
 
 
 if __name__ == "__main__":
     main()
+
 
