@@ -52,3 +52,8 @@
 - Added deterministic line-level adjudication and clause citations, fraud and quality signals, officer overrides, audit history, and a SOAP adapter with sessions, retries, request IDs, and reconciliation.
 - Added the opt-in evaluation hook, local evaluation utility, container setup, and pilot/data-residency documentation.
 - The scheduled 23 Dec claim-type and co-pay change is pending release of its exact specification. No rule has been inferred ahead of that release.
+## Unreleased
+- Added an opt-in Sarvam Chat V2 clause explainer through the Python SDK. It sends a minimized rule result and retrieved clause text, validates citations against known policy clauses, and cannot alter deterministic payable amounts or decisions. The public deployment stays disabled until its secret and data handling are approved.
+- Added unit coverage for provider-off behavior, missing secrets, SDK request shape, privacy minimization, and citation allowlisting.
+
+
