@@ -29,6 +29,8 @@ class Settings:
     session_signing_key: str | None = None
     auth_users_json: str | None = None
     secure_cookies: bool = True
+    clause_llm_provider: str = "none"
+    sarvam_api_key: str | None = None
 
 
 def load_settings() -> Settings:
@@ -45,9 +47,12 @@ def load_settings() -> Settings:
         clause_llm_base_url=os.getenv("CLAUSE_LLM_BASE_URL") or None,
         clause_llm_api_key=os.getenv("CLAUSE_LLM_API_KEY") or None,
         clause_llm_model=os.getenv("CLAUSE_LLM_MODEL") or None,
+        clause_llm_provider=os.getenv("CLAUSE_LLM_PROVIDER", "none").strip().lower(),
+        sarvam_api_key=os.getenv("SARVAM_API_KEY") or None,
         auth_enabled=os.getenv("AUTH_ENABLED", "false").lower() in {"1", "true", "yes"},
         session_signing_key=os.getenv("SESSION_SIGNING_KEY") or None,
         auth_users_json=os.getenv("AUTH_USERS_JSON") or None,
         secure_cookies=os.getenv("SECURE_COOKIES", "true").lower() in {"1", "true", "yes"},
     )
+
 
