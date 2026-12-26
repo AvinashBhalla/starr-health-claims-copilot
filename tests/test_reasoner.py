@@ -4,10 +4,12 @@ import asyncio
 import json
 import sys
 from types import SimpleNamespace
+from pathlib import Path
 
 import pytest
 
 from app import reasoner
+from scripts.enable_sarvam_chat import write_private_config
 
 
 DECISION = {
@@ -74,4 +76,19 @@ def test_invalid_provider_fails_closed():
 
 def test_uncited_model_summary_is_not_returned():
     assert reasoner._validated_interpretation({"summary": "Unsupported explanation", "citations": ["made-up"]}, {"5.1": "text"}) is None
+
+
+def test_sarvam_private_config_preserves_other_settings_and_replaces_only_managed_keys(tmp_path: Path):
+    env_file = tmp_path / ".env"
+    gitignore = tmp_path / ".gitignore"
+    gitignore.write_text("data/\n", encoding="utf-8")
+    env_file.write_text("SOAP_USERNAME=sandbox\nSARVAM_API_KEY=old-key\n", encoding="utf-8")
+    write_private_config(env_file, "new-test-key")
+    config = env_file.read_text(encoding="utf-8")
+    assert "SOAP_USERNAME=sandbox" in config
+    assert "SARVAM_API_KEY=old-key" not in config
+    assert "SARVAM_API_KEY=new-test-key" in config
+    assert "CLAUSE_LLM_PROVIDER=sarvam" in config
+    assert "CLAUSE_LLM_MODEL=sarvam-105b" in config
+    assert ".env" in gitignore.read_text(encoding="utf-8").splitlines()
 
