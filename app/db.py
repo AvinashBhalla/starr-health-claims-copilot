@@ -67,6 +67,7 @@ class Database:
                     path TEXT NOT NULL,
                     sha256 TEXT NOT NULL,
                     page_count INTEGER NOT NULL DEFAULT 0,
+                    content_fingerprint TEXT,
                     created_at TEXT NOT NULL,
                     FOREIGN KEY(claim_id) REFERENCES claims(claim_id)
                 );
@@ -92,6 +93,10 @@ class Database:
             claim_columns = {row[1] for row in conn.execute("PRAGMA table_info(claims)")}
             if "network_status" not in claim_columns:
                 conn.execute("ALTER TABLE claims ADD COLUMN network_status TEXT NOT NULL DEFAULT 'unknown'")
+            document_columns = {row[1] for row in conn.execute("PRAGMA table_info(documents)")}
+            if "content_fingerprint" not in document_columns:
+                conn.execute("ALTER TABLE documents ADD COLUMN content_fingerprint TEXT")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_documents_content_fingerprint ON documents(content_fingerprint)")
 
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> None:
         with closing(self.connect()) as conn:
@@ -111,4 +116,5 @@ class Database:
             "INSERT INTO audit_events(claim_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
             (claim_id, event_type, actor, json.dumps(details, ensure_ascii=False), utc_now()),
         )
+
 

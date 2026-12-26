@@ -30,10 +30,10 @@ This is a deployment checklist for the Starr claims copilot. A passing synthetic
 
 ## Verified test evidence
 
-- 77 unit/API/security tests passed locally, including missing-policy amount hold, same-page officer verification, document-conflict confirmation, and API decision-gate regressions.
+- 79 unit/API/security tests passed locally, including missing-policy amount hold, same-page officer verification, document-conflict confirmation, API decision-gate, and OCR near-duplicate regressions.
 - Six M7 synthetic rule regressions passed.
 - All 60 supplied claims, 286 files/pages, and 604 bill lines were exercised with local OCR and SOAP policy lookup. Page classes were 72 bill, 60 discharge, 60 prescription, 60 ID, and 34 other. All five required fields and their source links were present for 60/60; there were no OCR or policy lookup warnings. Only the 20 gold cases are scored for accuracy.
-- The 60-claim pass produced 6 total-mismatch, 1 impossible-date, and 2 name/age signals. No byte-identical duplicate was present in the pack; the duplicate detector has a positive synthetic unit test, but no labelled duplicate cases to calculate precision/recall.
+- The 60-claim pass produced 6 total-mismatch, 1 impossible-date, and 2 name/age signals. No exact or high-similarity duplicate was flagged in the pack. Exact and lightly altered bill-copy synthetic tests pass, but the pack has no labelled fraud answers to calculate precision/recall.
 - All 60 supplied claims predate M7, so the pack run exercises only `rules-v1`. M7 amount/decision behavior is covered by six synthetic regressions and a separately labelled live synthetic claim.
 - All 20 supplied gold decisions matched in the final synthetic-data run; payable mean absolute error was ₹0.10. Discharge-date F1 was 0.95.
 - The user ran the local Sarvam benchmark on 11 public IIIT handwritten Hindi word crops from the training-sample gallery. Exact word match was 7/11 and CER was 0.115 over 78 reference characters; local OCR exact match was 0/11. No claim-pack files were sent. These crops are not a held-out test set and do not measure full-page claim extraction.

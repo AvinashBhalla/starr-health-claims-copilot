@@ -14,7 +14,7 @@ import httpx
 from app.adjudication import adjudicate
 from app.config import Settings
 from app.db import Database, utc_now
-from app.fraud import detect_fraud
+from app.fraud import bill_content_fingerprints, detect_fraud
 from app.ingestion import extract_claim, sha256_file
 from app.reasoner import interpret_clause_rationale
 from app.soap import CoreClient
@@ -142,6 +142,7 @@ class ClaimProcessor:
             self.database.execute("UPDATE jobs SET progress=25,stage='OCR and page classification',updated_at=? WHERE job_id=?", (utc_now(), job_id))
             step_start = time.perf_counter()
             extracted = await asyncio.to_thread(extract_claim, paths)
+            content_fingerprints = bill_content_fingerprints(extracted)
             metrics["ingestion_seconds"] = round(time.perf_counter() - step_start, 3)
             file_hashes = [(sha256_file(path), path.name) for path in paths]
 
@@ -233,8 +234,8 @@ class ClaimProcessor:
             for path, (digest, _) in zip(paths, file_hashes):
                 page_count = sum(1 for page in extracted["pages"] if page["filename"] == path.name)
                 self.database.execute(
-                    "INSERT INTO documents(claim_id,filename,path,sha256,page_count,created_at) VALUES(?,?,?,?,?,?)",
-                    (claim_id, path.name, str(path.resolve()), digest, page_count, now),
+                    "INSERT INTO documents(claim_id,filename,path,sha256,page_count,content_fingerprint,created_at) VALUES(?,?,?,?,?,?,?)",
+                    (claim_id, path.name, str(path.resolve()), digest, page_count, content_fingerprints.get(path.name), now),
                 )
             self.database.audit(claim_id, "automated_decision", "claims-copilot", {
                 "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],

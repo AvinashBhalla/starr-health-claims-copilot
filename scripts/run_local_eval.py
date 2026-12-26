@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.adjudication import adjudicate
 from app.config import load_settings
 from app.db import Database, utc_now
-from app.fraud import detect_fraud
+from app.fraud import bill_content_fingerprints, detect_fraud
 from app.ingestion import extract_claim, sha256_file
 from app.reasoner import interpret_clause_rationale
 from app.soap import CoreClient, SoapError
@@ -37,6 +37,7 @@ async def run(data_dir: Path, count: int, output: Path, all_claims: bool = False
             files = [claim_dir / filename for filename in claim["files"]]
             ingestion_started = time.perf_counter()
             extracted = await asyncio.to_thread(extract_claim, files)
+            content_fingerprints = bill_content_fingerprints(extracted)
             ingestion_seconds = round(time.perf_counter() - ingestion_started, 3)
             warnings = list(extracted.get("ocr_warnings", []))
             policy_started = time.perf_counter()
@@ -80,8 +81,8 @@ async def run(data_dir: Path, count: int, output: Path, all_claims: bool = False
             predictions.append(prediction)
             for path, (digest, _) in zip(files, file_hashes):
                 database.execute(
-                    "INSERT INTO documents(claim_id,filename,path,sha256,created_at) VALUES(?,?,?,?,?)",
-                    (claim["claim_id"], path.name, str(path), digest, now),
+                    "INSERT INTO documents(claim_id,filename,path,sha256,content_fingerprint,created_at) VALUES(?,?,?,?,?,?)",
+                    (claim["claim_id"], path.name, str(path), digest, content_fingerprints.get(path.name), now),
                 )
             print(f"Processed {position}/{len(selected)} {claim['claim_id']} · {result['decision']} · INR {result['payable_amount']}", flush=True)
     finally:
