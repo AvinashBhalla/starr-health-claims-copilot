@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 from app.config import load_settings
 from app.db import Database, utc_now
 from app.processor import ClaimProcessor, _safe_claim_id
+from app.reasoner import interpret_clause_rationale
 from app.soap import CoreClient, SoapError
 from app.security import CSRF_COOKIE, SESSION_COOKIE, issue_session, parse_users, password_hash, read_session, verify_password
 
@@ -361,6 +362,21 @@ async def update_network_status(claim_id: str, request: NetworkStatusUpdate) -> 
         "claim_type_reason": result["claim_type_reason"], "network_status": result["network_status"],
         "citations": result["citations"], "policy_clauses": result["policy_clauses"],
     })
+    interpretation = None
+    interpretation_error = None
+    try:
+        interpretation = await interpret_clause_rationale(
+            base_url=settings.clause_llm_base_url,
+            api_key=settings.clause_llm_api_key,
+            model=settings.clause_llm_model,
+            decision=result,
+            plan=str(policy_state.get("plan") or "UNKNOWN"),
+            provider=settings.clause_llm_provider,
+            sarvam_api_key=settings.sarvam_api_key,
+        )
+    except Exception as exc:
+        interpretation_error = type(exc).__name__
+    policy_state["llm_interpretation"] = interpretation
     now = utc_now()
     database.execute(
         "UPDATE claims SET network_status=?,lines_json=?,decision=?,payable_amount=?,billed_amount=?,reason=?,policy_json=?,updated_at=? WHERE claim_id=?",
@@ -370,6 +386,7 @@ async def update_network_status(claim_id: str, request: NetworkStatusUpdate) -> 
     database.audit(claim_id, "automated_decision_recalculated", "claims-copilot", {
         "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
         "rule_version": result["rule_version"], "claim_type": result["claim_type"], "policy_clauses": result["policy_clauses"],
+        "llm_interpretation": interpretation, "llm_error": interpretation_error,
     })
     return {"claim_id": claim_id, "network_status": request.network_status, "claim_type": result["claim_type"], "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"]}
 
