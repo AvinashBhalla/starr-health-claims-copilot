@@ -39,7 +39,9 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
-Open [http://localhost:8000](http://localhost:8000). To run without Docker, use `python -m pip install -r requirements.txt` and `uvicorn app.main:app --reload --env-file .env`. Set `OCR_ENGINE=rapidocr` to choose RapidOCR, `tesseract` to require Tesseract, or `auto` to prefer Tesseract and fall back to RapidOCR.
+Open [http://localhost:8000](http://localhost:8000). To run without Docker, use `python -m pip install -r requirements.txt` and `uvicorn app.main:app --reload --env-file .env`. `OCR_ENGINE=auto` uses Sarvam Document AI when `SARVAM_API_KEY` is configured; otherwise it uses local Tesseract and falls back to RapidOCR. Set `OCR_ENGINE=sarvam` to require the handwriting-capable provider, `rapidocr` to choose RapidOCR, or `tesseract` to require Tesseract. Sarvam processes document pages through its India-hosted Document AI API and charges per page; configure it only after reviewing the provider terms and data handling for your deployment.
+
+To compare Sarvam with the local OCR on 11 public IIIT Hindi handwritten word samples, run `python scripts/benchmark_public_hindi_handwriting.py`. These images are from the public training-sample gallery, not a held-out test split. If `SARVAM_API_KEY` is not set, the script asks for it without echoing or saving it. Before sending anything, it shows estimated credit usage and requires you to type `RUN`; it sends only these public sample crops and reports exact-word accuracy and character error rate. This is a small word-crop check, not a full claim-form accuracy measurement.
 
 ### Officer access and deployment security
 
@@ -125,9 +127,9 @@ The live workbench was also exercised with a separately labeled synthetic 2-page
 | M5 Officer queue, source-page links, reasoned decisions, audit, turnaround data | Implemented. The review page keeps officer actions visible, highlights total mismatches, and opens citations/audit inline. Session login and reviewer/approver/auditor/admin role checks are available when enabled |
 | M6 SOAP sessions, retries, idempotency, and reconciliation | Adapter and tests implemented. Read-only policy lookup, a synthetic submit/reconcile, an identical idempotent retry, and expired-session refresh were exercised against the SOAP sandbox |
 | M7 Released claim type and co-pay change | Implemented from the portal release. Day-care starts 1 Jan 2027, skips room-rent caps and proportional deductions, and retains other policy rules. Non-network care adds 15% co-pay after deductions, combined with age co-pay up to 30%. The hook returns `claim_type`; six synthetic evals pass |
-| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit, API and security suite has 61 passing tests, including attachment-only intake, source-page extraction, duplicate total, and login/role/CSRF regressions. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
+| G1 Reproducible evaluation | Local evaluator reports decision accuracy, amount error, field F1, and stage latency. The unit, API and security suite has 65 passing tests, including the local handwriting benchmark helper. Per-claim model cost is zero in the default no-LLM path. No production cost benchmark is claimed |
 | G2 Audit trail | Automated, officer, failure, and SOAP reconciliation events are recorded |
-| Bonus: Hindi OCR | Hindi Tesseract language data is installed in the container. Handwritten Hindi performance is unverified |
+| Bonus: Hindi OCR | On 11 public IIIT training-gallery word crops, Sarvam got 7/11 exact and CER 0.115; local OCR got 0/11 exact. These are not held-out test images or full claim-page evidence; Sarvam is not enabled on the public demo |
 | Bonus: claim-grounded officer chat | Not implemented |
 | Bonus: on-prem Docker Compose | Compose configuration is included. The container has not been built on this workstation |
 
@@ -145,11 +147,10 @@ See [docs/production-readiness.md](docs/production-readiness.md) for the concret
 
 ## Known rollout boundaries
 
-- OCR quality on faint scans, cursive handwriting, and handwritten Hindi needs measured review. Hindi OCR is included in the container, but OCR output is never assumed correct without source-page review.
+- OCR quality on faint scans and cursive handwriting needs measured review. The 11-word Hindi benchmark is too small and too unlike full claim pages to treat extracted values as reliable; an officer must verify handwriting-based fields against the source page.
 - A single-process SQLite queue is suitable for the synthetic pilot. Production scale should use a durable India-region queue and a worker pool while preserving idempotent job state.
 - `rules-v2` is selected from admission date, so jobs processed after the change still use `rules-v1` for admissions before 1 Jan 2027. Unknown network status routes an effective-date claim to officer review until the officer confirms the hospital status.
 - Public repository publication should contain code and docs only. The supplied claims, gold labels, OCR outputs, local database, and `.env` remain untracked.
 - The built-in accounts are not connected to Starr's identity provider, MFA, or staff lifecycle. These need client-side configuration and security approval.
 - Some policy interpretation points need policy-owner sign-off: the 30-day wording refers to when an illness was contracted while the available claim pack mostly provides admission dates, and general exclusions in clause 5.2 do not yet have complete structured evidence extraction. Do not use automated amounts as final decisions for these unresolved cases.
-
 
