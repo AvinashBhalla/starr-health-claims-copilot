@@ -47,7 +47,7 @@ def test_sarvam_sdk_call_uses_v2_and_returns_only_allowed_citations(monkeypatch)
             calls["request"] = kwargs
             return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps({
                 "summary": "Clause 5.1 excludes this line item.",
-                "citations": ["5.1", "invented-clause"],
+                "citations": ["Clause 5.1", "invented-clause"],
                 "payable_amount": 999999,
             })) )])
 
