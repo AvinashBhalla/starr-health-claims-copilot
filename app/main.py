@@ -1,147 +1,635 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ◊^8’:-jZ.∂õ≠ñ)ﬁ≥Vg&ˆ“ıˆgWGW&UıÚñ◊˜'BÊÊ˜FFñˆÁ0†¶ñ◊˜'B7ñÊ6ñ¶ñ◊˜'BÜ÷0¶ñ◊˜'Bß6ˆ‡¶ñ◊˜'B&P¶ñ◊˜'B6V7&WG0¶ñ◊˜'BFá&VFñÊp¶ñ◊˜'BFñ÷P¶ñ◊˜'B6áWFñ¿¶ñ◊˜'BWVñ@¶g&ˆ“6ˆÁFWáF∆ñ"ñ◊˜'B7ñÊ66ˆÁFWáF÷ÊvW"¬6∆˜6ñÊp¶g&ˆ“FFWFñ÷Rñ◊˜'BFFWFñ÷R¬Fñ÷W¶ˆÊP¶g&ˆ“FÜ∆ñ"ñ◊˜'BFÄ¶g&ˆ“GóñÊrñ◊˜'B∆óFW&¿†¶g&ˆ“f7Fíñ◊˜'Bf7Dí¬fñ∆R¬f˜&“¬ÖEEWÜ6WFñˆ‚¬&WVW7B¬W∆ˆDfñ∆P¶g&ˆ“f7FíÁ&W7ˆÁ6W2ñ◊˜'Bfñ∆U&W7ˆÁ6R¬ÖD‘≈&W7ˆÁ6R¬•4ÙÂ&W7ˆÁ6R¬&VFó&V7E&W7ˆÁ6P¶g&ˆ“ñFÁFñ2ñ◊˜'B&6T÷ˆFV¬¬fñV∆@†¶g&ˆ“Ê6ˆÊfñrñ◊˜'B∆ˆE˜6WGFñÊw0¶g&ˆ“ÊF"ñ◊˜'BFF&6R¬WF5ˆÊ˜p¶g&ˆ“Á&ˆ6W76˜"ñ◊˜'B6∆ñ’&ˆ6W76˜"¬˜6fUˆ6∆ñ’ˆñ@¶g&ˆ“Á&V6ˆÊW"ñ◊˜'BÁ7vW%ˆ6∆ñ’˜VW7Fñˆ‚¬ñÁFW'&WEˆ6∆W6U˜&FñˆÊ∆P¶g&ˆ“Á6ˆñ◊˜'B6˜&T6∆ñVÁB¬6ˆW'&˜ ¶g&ˆ“Á6V7W&óGíñ◊˜'B55$eÙ4ÙÙ¥îR¬4U54îÙÂÙ4ÙÙ¥îR¬ó77VU˜6W76ñˆ‚¬'6U˜W6W'2¬77v˜&EˆÜ6Ç¬&VE˜6W76ñˆ‚¬fW&ñgï˜77v˜&@†ß6WGFñÊw2“∆ˆE˜6WGFñÊw2Çê¶FF&6R“FF&6Rá6WGFñÊw2ÊFF&6U˜FÇê¶6˜&R“6˜&T6∆ñVÁBá6WGFñÊw2Á6ˆˆ&6U˜W&¬¬6WGFñÊw2Á6ˆ˜W6W&Ê÷R¬6WGFñÊw2Á6ˆ˜77v˜&Bêß&ˆ6W76˜"“6∆ñ’&ˆ6W76˜"á6WGFñÊw2¬FF&6R¬6˜&Rê††§7ñÊ66ˆÁFWáF÷ÊvW ¶7ñÊ2FVb∆ñfW7‚Ü¢f7Díì†¢FF&6RÊñÊóFñ∆ó¶RÇê¢v˜&µ˜VWVS¢7ñÊ6ñÚÂVWVU∑7G%““7ñÊ6ñÚÂVWVRÇê¢Á7FFRÁv˜&µ˜VWVR“v˜&µ˜VWVP¢f˜"¶ˆ"ñ‚FF&6RÊ∆¬Ç%4TƒT5B¶ˆ%ˆñBe$Ù“¶ˆ'2tÑU$R7FGW2î‚ÇwVWVVBr¬w&ˆ6W76ñÊrríı$DU"%í7&VFVEˆB"ì†¢FF&6RÊWÜV7WFRÇ%UDDR¶ˆ'24UB7FGW3“wVWVVBr«&ˆw&W73”«7FvS“wVWVVBr«WFFVEˆC”ÚtÑU$R¶ˆ%ˆñC”Ú"¬áWF5ˆÊ˜rÇí¬¶ˆ%≤&¶ˆ%ˆñB%“íê¢FF&6RÊWÜV7WFRÇ%UDDR6∆ñ◊24UB7FGW3“wVWVVBr«WFFVEˆC”ÚtÑU$R6∆ñ’ˆñC“Ö4TƒT5B6∆ñ’ˆñBe$Ù“¶ˆ'2tÑU$R¶ˆ%ˆñC”Úí"¬áWF5ˆÊ˜rÇí¬¶ˆ%≤&¶ˆ%ˆñB%“íê¢v˜&µ˜VWVRÁWEˆÊ˜vóBÜ¶ˆ%≤&¶ˆ%ˆñB%“ê†¢7ñÊ2FVbv˜&∂W"Çí”‚ÊˆÊS†¢vÜñ∆RG'VS†¢¶ˆ%ˆñB“vóBv˜&µ˜VWVRÊvWBÇê¢G'ì†¢vóB&ˆ6W76˜"Á&ˆ6W72Ü¶ˆ%ˆñBê¢fñÊ∆«ì†¢v˜&µ˜VWVRÁF6µˆFˆÊRÇê†¢v˜&∂W%˜F6≤“7ñÊ6ñÚÊ7&VFU˜F6≤áv˜&∂W"Çí¬Ê÷S“&6∆ñ“◊v˜&∂W""ê¢G'ì†¢ññV∆@¢fñÊ∆«ì†¢v˜&∂W%˜F6≤Ê6Ê6V¬Çê¢G'ì†¢vóBv˜&∂W%˜F6∞¢WÜ6WB7ñÊ6ñÚ‰6Ê6V∆∆VDW'&˜#†¢70¢vóB6˜&RÊ6∆˜6RÇê††¶“f7DíáFóF∆S“%7F'"ÜV«FÇ6∆ñ◊26˜ñ∆˜B"¬fW'6ñˆ„“#„„"¬∆ñfW7„÷∆ñfW7‚ê•tT%ÙDï"“FÇÖıˆfñ∆UıÚíÁ&VÁBÚ'vV" ßG'ì†¢WFÖ˜W6W'2“'6U˜W6W'2á6WGFñÊw2ÊWFÖ˜W6W'5ˆß6ˆ‚ê¶WÜ6WBf«VTW'&˜"2WÜ3†¢&ó6R'VÁFñ÷TW'&˜"á7G"ÜWÜ2ííg&ˆ“WÜ0¶ñb6WGFñÊw2ÊWFÖˆVÊ&∆VBÊBÜÊ˜B6WGFñÊw2Á6W76ñˆÂ˜6ñvÊñÊuˆ∂Wí˜"∆V‚á6WGFñÊw2Á6W76ñˆÂ˜6ñvÊñÊuˆ∂Wíí¬cB˜"Ê˜BWFÖ˜W6W'2ì†¢&ó6R'VÁFñ÷TW'&˜"Ç$UDÖÙT‰$ƒTB&WVó&W2cB÷6Ü&7FW"4U54îÙÂı4ît‰î‰uÙ¥UíÊBB∆V7BˆÊRUDÖıU4U%5Ù•4Ù‚66˜VÁB"ê•ÙET‘’ïı55tı$EÙÑ4Ç“77v˜&EˆÜ6ÇÇ'VÁW6&∆R÷GV÷◊í÷66˜VÁB◊77v˜&B"ê•ÙƒÙtîÂÙdî≈U$U3¢Fñ7E∑7G"¬GW∆U∂f∆ˆB¬ñÁE’““∑–•ÙƒÙtîÂÙdî≈U$U5ÙƒÙ4≤“Fá&VFñÊr‰∆ˆ6≤Çê††§Ê÷ñFF∆Wv&RÇ&áGG"ê¶7ñÊ2FVb6V7W&óGïˆÊEˆWFÇá&WVW7C¢&WVW7B¬6∆≈ˆÊWáBì†¢FÇ“&WVW7BÁW&¬ÁFÄ¢÷WFÜˆB“&WVW7BÊ÷WFÜˆBÁWW"Çê¢&W7ˆÁ6R“ÊˆÊP¢Wf≈˜&˜WFR“6WGFñÊw2ÊWf≈ˆÜˆˆµˆVÊ&∆VBÊBáFÇ”“"ˆíˆWf¬ˆ6∆ñ◊2"˜"FÇÁ7F'G7vóFÇÇ"ˆíˆ¶ˆ'2Ú"íê¢V&∆ñ5˜&˜WFR“FÇñ‚≤"ˆÜV«FÇ"¬"ˆWFÇˆ∆ˆvñ‚'“˜"Wf≈˜&˜WFP¢ñb6WGFñÊw2ÊWFÖˆVÊ&∆VBÊBÊ˜BV&∆ñ5˜&˜WFS†¢6W76ñˆ‚“&VE˜6W76ñˆ‚á&WVW7BÊ6ˆˆ∂ñW2ÊvWBÖ4U54îÙÂÙ4ÙÙ¥îRí¬6WGFñÊw2Á6W76ñˆÂ˜6ñvÊñÊuˆ∂Wíê¢ñbÊ˜B6W76ñˆ„†¢ñbFÇ”“"Ú"ÊB'FWáBˆáF÷¬"ñ‚&WVW7BÊÜVFW'2ÊvWBÇ&66WB"¬""ì†¢&W7ˆÁ6R“&VFó&V7E&W7ˆÁ6RÜb'∑6WGFñÊw2ÁV&∆ñ5˜FÖ˜&Vfóá“ˆWFÇˆ∆ˆvñ‚"¬7FGW5ˆ6ˆFS”32ê¢V«6S†¢&W7ˆÁ6R“•4ÙÂ&W7ˆÁ6Rá≤&FWFñ¬#¢$WFÜVÁFñ6Fñˆ‚&WVó&VB'“¬7FGW5ˆ6ˆFS”Cê¢V«6S†¢&ˆ∆R“6W76ñˆÂ≤'&ˆ∆R%–¢∆∆˜vVE˜&ˆ∆W2“≤'&WfñWvW""¬&&˜fW""¬&VFóF˜""¬&F÷ñ‚'–¢ñb÷WFÜˆB”“%ı5B"ÊBFÇ”“"ˆíˆ6∆ñ◊2#†¢∆∆˜vVE˜&ˆ∆W2“≤'&WfñWvW""¬&F÷ñ‚'–¢V∆ñb÷WFÜˆB”“%ı5B"ÊBFÇÊVÊG7vóFÇÇ"ˆFV6ó6ñˆ‚"ì†¢∆∆˜vVE˜&ˆ∆W2“≤&&˜fW""¬&F÷ñ‚'–¢V∆ñb÷WFÜˆB”“%ı5B"ÊBFÇÊVÊG7vóFÇÇ"˜&V6ˆÊ6ñ∆R"ì†¢∆∆˜vVE˜&ˆ∆W2“≤&&˜fW""¬&F÷ñ‚'–¢V∆ñb÷WFÜˆB”“%ı5B"ÊBFÇÊVÊG7vóFÇÇ"ˆÊWGv˜&≤"ì†¢∆∆˜vVE˜&ˆ∆W2“≤'&WfñWvW""¬&&˜fW""¬&F÷ñ‚'–¢V∆ñb÷WFÜˆB”“%ı5B"ÊBFÇÊVÊG7vóFÇÇ"˜ˆ∆ñ7í"ì†¢∆∆˜vVE˜&ˆ∆W2“≤'&WfñWvW""¬&&˜fW""¬&F÷ñ‚'–¢ñb&ˆ∆RÊ˜Bñ‚∆∆˜vVE˜&ˆ∆W3†¢&W7ˆÁ6R“•4ÙÂ&W7ˆÁ6Rá≤&FWFñ¬#¢%ñ˜W"&ˆ∆R6ÊÊ˜BW&f˜&“FÜó27Fñˆ‚'“¬7FGW5ˆ6ˆFS”C2ê¢V∆ñb÷WFÜˆBñ‚≤%ı5B"¬%UB"¬%D4Ç"¬$DTƒUDR'”†¢7W∆ñVB“&WVW7BÊÜVFW'2ÊvWBÇ'Ç÷77&b◊Fˆ∂V‚"¬""ê¢ñbÊ˜B7W∆ñVB˜"Ê˜BÜ÷2Ê6ˆ◊&UˆFñvW7Bá7W∆ñVB¬7G"á6W76ñˆÂ≤&77&b%“íí˜"&WVW7BÊ6ˆˆ∂ñW2ÊvWBÑ55$eÙ4ÙÙ¥îRí“7W∆ñVC†¢&W7ˆÁ6R“•4ÙÂ&W7ˆÁ6Rá≤&FWFñ¬#¢$55$bFˆ∂V‚÷ó76ñÊr˜"ñÁf∆ñB'“¬7FGW5ˆ6ˆFS”C2ê¢&WVW7BÁ7FFRÁW6W"“6W76ñˆ‡¢ñb&W7ˆÁ6Ró2ÊˆÊS†¢&W7ˆÁ6R“vóB6∆≈ˆÊWáBá&WVW7Bê¢&W7ˆÁ6RÊÜVFW'5≤%Ç‘6ˆÁFVÁB’GóR‘˜FñˆÁ2%““&Ê˜6Êñfb ¢&W7ˆÁ6RÊÜVFW'5≤%Ç‘g&÷R‘˜FñˆÁ2%““$DTÂí ¢&W7ˆÁ6RÊÜVFW'5≤%&VfW'&W"’ˆ∆ñ7í%““'6÷R÷˜&ñvñ‚ ¢&W7ˆÁ6RÊÜVFW'5≤%W&÷ó76ñˆÁ2’ˆ∆ñ7í%““&6÷W&“Çí¬÷ñ7&˜ÜˆÊS“Çí¬vVˆ∆ˆ6Fñˆ„“Çí ¢&W7ˆÁ6RÊÜVFW'5≤$66ÜR‘6ˆÁG&ˆ¬%““&ÊÚ◊7F˜&R ¢&WGW&‚&W7ˆÁ6P††¶6∆72Wfƒ6∆ñ’&WVW7BÑ&6T÷ˆFV¬ì†¢6∆ñ’ˆñC¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”cBê¢ˆ∆ñ7ïˆÁV÷&W#¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”cBê¢fñ∆W3¢∆ó7E∑7G%““fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”Cê¢ÊWGv˜&≥¢&ˆˆ¬“G'VP††¶6∆72ÊWGv˜&µ7FGW5WFFRÑ&6T÷ˆFV¬ì†¢ÊWGv˜&µ˜7FGW3¢∆óFW&≈≤&ÊWGv˜&≤"¬&Êˆ‚÷ÊWGv˜&≤"¬'VÊ∂Ê˜v‚%–††¶6∆72ˆ∆ñ7ïfW&ñfñ6Fñˆ‚Ñ&6T÷ˆFV¬ì†¢ˆ∆ñ7ïˆÁV÷&W#¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”cBê¢&V6ˆ„¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”R¬÷Öˆ∆VÊwFÉ”ê¢6ˆÊfó&’ˆFˆ7V÷VÁEˆ÷ó6÷F6É¢&ˆˆ¬“f«6P††¶6∆726∆ñ‘6ÜD÷W76vRÑ&6T÷ˆFV¬ì†¢&ˆ∆S¢∆óFW&≈≤'W6W""¬&76ó7FÁB%–¢6ˆÁFVÁC¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”#ê††¶6∆726∆ñ‘6ÜE&WVW7BÑ&6T÷ˆFV¬ì†¢VW7Fñˆ„¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”ê¢Üó7F˜'ì¢∆ó7E¥6∆ñ‘6ÜD÷W76vU““fñV∆BÜFVfV«Eˆf7F˜'ì÷∆ó7Bê††¶6∆72ˆffñ6W$FV6ó6ñˆ‚Ñ&6T÷ˆFV¬ì†¢FV6ó6ñˆ„¢∆óFW&≈≤&&˜fR"¬''Fñ¬"¬'&V¶V7B"¬'VW'í%–¢ñ&∆Uˆ÷˜VÁC¢f∆ˆB“fñV∆BÜvS”ê¢&V6ˆ„¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”R¬÷Öˆ∆VÊwFÉ”ê††¶6∆72∆ˆvñÂ&WVW7BÑ&6T÷ˆFV¬ì†¢W6W&Ê÷S¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”ê¢77v˜&C¢7G"“fñV∆BÜ÷ñÂˆ∆VÊwFÉ”¬÷Öˆ∆VÊwFÉ”#Bê††§ÊvWBÇ"ˆWFÇˆ∆ˆvñ‚"¬&W7ˆÁ6Uˆ6∆73‘ÖD‘≈&W7ˆÁ6Rê¶7ñÊ2FVb∆ˆvñÂ˜vRÇí”‚ÖD‘≈&W7ˆÁ6S†¢&VfóÇ“6WGFñÊw2ÁV&∆ñ5˜FÖ˜&VfóÄ¢&WGW&‚ÖD‘≈&W7ˆÁ6RÜb""#¬Fˆ7GóRáF÷√„∆áF÷¬∆Ês“vV‚s„∆÷WF6Ü'6WC“wWFb”Çs„∆÷WFÊ÷S“wfñWw˜'Br6ˆÁFVÁC“wvñGFÉ÷FWfñ6R◊vñGFÇ∆ñÊóFñ¬◊66∆S”s„«FóF∆S‰ˆffñ6W"6ñv‚ñ„¬˜FóF∆S„«7Gñ∆SÊ&ˆGó∑∂fˆÁC£gÇ7ó7FV“◊Vì∂&6∂w&˜VÊC¢6c6cfcì∂6ˆ∆˜#¢3s#ì6∂Fó7∆ì¶w&ñC∑∆6R÷óFV◊3¶6VÁFW#∂÷ñ‚÷ÜVñváC£fÉ∂÷&vñ„£◊“Ê6&G∑∑vñGFÉ¶÷ñ‚É3ìÇ∆6∆2ÉR“CÇíì∂&6∂w&˜VÊCßvÜóFS∑FFñÊs£#áÉ∂&˜&FW#£Ç6ˆ∆ñB6F6SFV3∂&˜&FW"◊&FóW3£gÉ∂&˜Ç◊6ÜF˜s£Ç3WÇ3É3Cs'◊÷É∑∂÷&vñ„£áÉ∂fˆÁB◊6ó¶S£#Gá◊◊∑∂6ˆ∆˜#¢3VSsÉ'◊÷∆&V«∑∂Fó7∆ì¶&∆ˆ6≥∂÷&vñ„£GÇgÉ∂fˆÁB◊vVñváC£c◊÷ñÁWB∆'WGFˆÁ∑∑vñGFÉ£S∂&˜Ç◊6ó¶ñÊs¶&˜&FW"÷&˜É∑FFñÊs£'É∂&˜&FW#£Ç6ˆ∆ñB6&66&Cs∂&˜&FW"◊&FóW3£áÉ∂fˆÁC¶ñÊÜW&óG◊÷'WGFˆÁ∑∂÷&vñ‚◊F˜£áÉ∂&6∂w&˜VÊC¢3#fccs∂6ˆ∆˜#ßvÜóFS∂&˜&FW#£∂fˆÁB◊vVñváC£s∂7W'6˜#ßˆñÁFW'◊“6W'&˜'∑∂6ˆ∆˜#¢3ñC&S&S∂÷ñ‚÷ÜVñváC£„&V◊◊”¬˜7Gñ∆S„∆÷ñ‚6∆73“v6&Bs„∆É‰ˆffñ6W"6ñv‚ñ„¬ˆÉ„«ÂW6Rñ˜W"7F'"6∆ñ◊2v˜&∂&VÊ6Ç66˜VÁB„¬˜„∆f˜&“ñC“v∆ˆvñ‚s„∆∆&V¬f˜#“wW6W&Ê÷RsÂW6W&Ê÷S¬ˆ∆&V√„∆ñÁWBñC“wW6W&Ê÷RrWFˆ6ˆ◊∆WFS“wW6W&Ê÷Rr&WVó&VC„∆∆&V¬f˜#“w77v˜&BsÂ77v˜&C¬ˆ∆&V√„∆ñÁWBñC“w77v˜&BrGóS“w77v˜&BrWFˆ6ˆ◊∆WFS“v7W'&VÁB◊77v˜&Br&WVó&VC„∆'WGFˆ„Â6ñv‚ñ„¬ˆ'WGFˆ„„«ñC“vW'&˜"r&ˆ∆S“v∆W'Bs„¬˜„¬ˆf˜&”„¬ˆ÷ñ„„«67&óCÊFˆ7V÷VÁBÁVW'ï6V∆V7F˜"Çr6∆ˆvñ‚ríÊFDWfVÁD∆ó7FVÊW"Çw7V&÷óBr∆7ñÊ2S”Á∑∂RÁ&WfVÁDFVfV«BÇì∂6ˆÁ7BW'&˜#÷Fˆ7V÷VÁBÁVW'ï6V∆V7F˜"Çr6W'&˜"rì∂W'&˜"ÁFWáD6ˆÁFVÁC“rs∑G'ó∑∂6ˆÁ7B#÷vóBfWF6ÇÇw∑&Vfóá“ˆWFÇˆ∆ˆvñ‚r«∑∂÷WFÜˆC¢uı5Br∆ÜVFW'3ß∑≤t6ˆÁFVÁB’GóRs¢v∆ñ6Fñˆ‚ˆß6ˆ‚w◊“∆&ˆGì§•4Ù‚Á7G&ñÊvñgíá∑∑W6W&Ê÷S¶Fˆ7V÷VÁBÁVW'ï6V∆V7F˜"Çr7W6W&Ê÷RríÁf«VR«77v˜&C¶Fˆ7V÷VÁBÁVW'ï6V∆V7F˜"Çr777v˜&BríÁf«VW◊“ó◊“ì∂ñbÇ"Êˆ≤óFá&˜rÊWrW'&˜"Çu6ñv‚ñ‚fñ∆VB‚6ÜV6≤ñ˜W"66˜VÁBÊBG'ívñ‚‚rì∂∆ˆ6Fñˆ‚Ê76ñv‚Çw∑&Vfóá“Úró◊÷6F6ÇáÇó∑∂W'&˜"ÁFWáD6ˆÁFVÁC◊ÇÊ÷W76vW◊◊◊“ì¬˜67&óC„¬ˆáF÷√‚"""ê††§Á˜7BÇ"ˆWFÇˆ∆ˆvñ‚"ê¶7ñÊ2FVb∆ˆvñ‚á&WVW7C¢&WVW7B¬ñ∆ˆC¢∆ˆvñÂ&WVW7Bí”‚•4ÙÂ&W7ˆÁ6S†¢6∆ñVÁEˆ∂Wí“á&WVW7BÊ6∆ñVÁBÊÜ˜7Bñb&WVW7BÊ6∆ñVÁBV«6R'VÊ∂Ê˜v‚"í≤#¢"≤ñ∆ˆBÁW6W&Ê÷RÁ7G&óÇíÊ66Vfˆ∆BÇê¢Ê˜r“Fñ÷RÊ÷ˆÊ˜FˆÊñ2Çê¢vóFÇÙƒÙtîÂÙdî≈U$U5ÙƒÙ4≥†¢7F'B¬6˜VÁB“ÙƒÙtîÂÙdî≈U$U2ÊvWBÜ6∆ñVÁEˆ∂Wí¬ÜÊ˜r¬íê¢ñbÊ˜r“7F'B„“ì†¢7F'B¬6˜VÁB“Ê˜r¬ ¢ñb6˜VÁB„“†¢&W7ˆÁ6R“•4ÙÂ&W7ˆÁ6Rá≤&FWFñ¬#¢%FˆÚ÷Áí6ñv‚÷ñ‚GFV◊G2‚G'ívñ‚ñ‚R÷ñÁWFW2‚'“¬7FGW5ˆ6ˆFS”C#íê¢&W7ˆÁ6RÊÜVFW'5≤%&WG'í‘gFW"%““7G"Ü÷ÇÉ¬ñÁBÉì“ÜÊ˜r“7F'Bíííê¢&WGW&‚&W7ˆÁ6P¢W6W"“WFÖ˜W6W'2ÊvWBáñ∆ˆBÁW6W&Ê÷RÁ7G&óÇíÊ66Vfˆ∆BÇíê¢f∆ñB“vóB7ñÊ6ñÚÁFı˜Fá&VBáfW&ñgï˜77v˜&B¬ñ∆ˆBÁ77v˜&B¬W6W"Á77v˜&EˆÜ6ÇñbW6W"V«6RÙET‘’ïı55tı$EÙÑ4Çê¢ñbÊ˜BW6W"˜"Ê˜Bf∆ñC†¢vóFÇÙƒÙtîÂÙdî≈U$U5ÙƒÙ4≥†¢ÙƒÙtîÂÙdî≈U$U5∂6∆ñVÁEˆ∂Wï““á7F'B¬6˜VÁB≤ê¢&WGW&‚•4ÙÂ&W7ˆÁ6Rá≤&FWFñ¬#¢$ñÁf∆ñBW6W&Ê÷R˜"77v˜&B'“¬7FGW5ˆ6ˆFS”Cê¢vóFÇÙƒÙtîÂÙdî≈U$U5ÙƒÙ4≥†¢ÙƒÙtîÂÙdî≈U$U2Á˜Ü6∆ñVÁEˆ∂Wí¬ÊˆÊRê¢77&b“6V7&WG2ÁFˆ∂VÂ˜W&«6fRÉ3"ê¢Fˆ∂V‚“ó77VU˜6W76ñˆ‚áW6W"ÁW6W&Ê÷R¬W6W"Á&ˆ∆R¬77&b¬6WGFñÊw2Á6W76ñˆÂ˜6ñvÊñÊuˆ∂Wí˜"""ê¢&W7ˆÁ6R“•4ÙÂ&W7ˆÁ6Rá≤'W6W&Ê÷R#¢W6W"ÁW6W&Ê÷R¬'&ˆ∆R#¢W6W"Á&ˆ∆W“ê¢&W7ˆÁ6RÁ6WEˆ6ˆˆ∂ñRÖ4U54îÙÂÙ4ÙÙ¥îR¬Fˆ∂V‚¬áGGˆÊ«ì’G'VR¬6V7W&S◊6WGFñÊw2Á6V7W&Uˆ6ˆˆ∂ñW2¬6÷W6óFS“'7G&ñ7B"¬÷ÖˆvS”Ç¢c¢c¬FÉ“"Ú"ê¢&W7ˆÁ6RÁ6WEˆ6ˆˆ∂ñRÑ55$eÙ4ÙÙ¥îR¬77&b¬áGGˆÊ«ì‘f«6R¬6V7W&S◊6WGFñÊw2Á6V7W&Uˆ6ˆˆ∂ñW2¬6÷W6óFS“'7G&ñ7B"¬÷ÖˆvS”Ç¢c¢c¬FÉ“"Ú"ê¢&WGW&‚&W7ˆÁ6P††§Á˜7BÇ"ˆWFÇˆ∆ˆv˜WB"ê¶7ñÊ2FVb∆ˆv˜WBÇí”‚•4ÙÂ&W7ˆÁ6S†¢&W7ˆÁ6R“•4ÙÂ&W7ˆÁ6Rá≤'7FGW2#¢'6ñvÊVB˜WB'“ê¢&W7ˆÁ6RÊFV∆WFUˆ6ˆˆ∂ñRÖ4U54îÙÂÙ4ÙÙ¥îR¬FÉ“"Ú"ê¢&W7ˆÁ6RÊFV∆WFUˆ6ˆˆ∂ñRÑ55$eÙ4ÙÙ¥îR¬FÉ“"Ú"ê¢&WGW&‚&W7ˆÁ6P††§ÊvWBÇ"ˆWFÇˆ÷R"ê¶7ñÊ2FVbWFÖˆ÷Rá&WVW7C¢&WVW7Bí”‚Fñ7C†¢W6W"“vWFGG"á&WVW7BÁ7FFR¬'W6W""¬ÊˆÊRê¢ñbÊ˜BW6W#†¢&WGW&‚≤&WFÜVÁFñ6FVB#¢Ê˜B6WGFñÊw2ÊWFÖˆVÊ&∆VB¬'&ˆ∆R#¢&F÷ñ‚"ñbÊ˜B6WGFñÊw2ÊWFÖˆVÊ&∆VBV«6RÊˆÊW–¢&WGW&‚≤&WFÜVÁFñ6FVB#¢G'VR¬'W6W&Ê÷R#¢W6W%≤'7V"%“¬'&ˆ∆R#¢W6W%≤'&ˆ∆R%◊–††¶FVbˆ7&VFUˆ6∆ñ’ˆ¶ˆ"Ü6∆ñ’ˆñC¢7G"¬ˆ∆ñ7ïˆÁV÷&W#¢7G"¬fñ∆W3¢∆ó7E∂Fñ7E“¬6˜W&6S¢7G"¬ÊWGv˜&µ˜7FGW3¢7G"“'VÊ∂Ê˜v‚"í”‚7G#†¢G'ì†¢˜6fUˆ6∆ñ’ˆñBÜ6∆ñ’ˆñBê¢WÜ6WBf«VTW'&˜"2WÜ3†¢&ó6RÖEEWÜ6WFñˆ‚ÉC#"¬7G"ÜWÜ2ííg&ˆ“WÜ0¢ˆ∆ñ7ïˆÁV÷&W"“áˆ∆ñ7ïˆÁV÷&W"˜"""íÁ7G&óÇê¢Ê˜r“WF5ˆÊ˜rÇê¢¶ˆ%ˆñB“7G"áWVñBÁWVñCBÇíê¢vóFÇ6∆˜6ñÊrÜFF&6RÊ6ˆÊÊV7BÇíí26ˆÊÊV7Fñˆ„†¢vóFÇ6ˆÊÊV7Fñˆ„†¢6ˆÊÊV7Fñˆ‚ÊWÜV7WFRÄ¢$îÂ4U%BîÂDÚ6∆ñ◊2Ü6∆ñ’ˆñB«ˆ∆ñ7ïˆÁV÷&W"«7FGW2∆7&VFVEˆB«WFFVEˆB«6˜W&6R∆ÊWGv˜&µ˜7FGW2íd≈TU2ÉÚ√Ú√Ú√Ú√Ú√Ú√Úí ¢$Ù‚4Ù‰dƒî5BÜ6∆ñ’ˆñBíDÚUDDR4UBˆ∆ñ7ïˆÁV÷&W#÷WÜ6«VFVBÁˆ∆ñ7ïˆÁV÷&W"«7FGW3“wVWVVBr«WFFVEˆC÷WÜ6«VFVBÁWFFVEˆB«6˜W&6S÷WÜ6«VFVBÁ6˜W&6R∆ÊWGv˜&µ˜7FGW3÷WÜ6«VFVBÊÊWGv˜&µ˜7FGW2"¿¢Ü6∆ñ’ˆñB¬ˆ∆ñ7ïˆÁV÷&W"¬'VWVVB"¬Ê˜r¬Ê˜r¬6˜W&6R¬ÊWGv˜&µ˜7FGW2í¿¢ê¢6ˆÊÊV7Fñˆ‚ÊWÜV7WFRÇ$îÂ4U%BîÂDÚ¶ˆ'2Ü¶ˆ%ˆñB∆6∆ñ’ˆñB«7FGW2∆fñ∆W5ˆß6ˆ‚∆ÊWGv˜&µ˜7FGW2∆7&VFVEˆB«WFFVEˆBíd≈TU2ÉÚ√Ú√Ú√Ú√Ú√Ú√Úí"¿¢Ü¶ˆ%ˆñB¬6∆ñ’ˆñB¬'VWVVB"¬ß6ˆ‚ÊGV◊2Üfñ∆W2í¬ÊWGv˜&µ˜7FGW2¬Ê˜r¬Ê˜ríê¢6ˆÊÊV7Fñˆ‚ÊWÜV7WFRÄ¢$îÂ4U%BîÂDÚVFóEˆWfVÁG2Ü6∆ñ’ˆñB∆WfVÁE˜GóR∆7F˜"∆FWFñ«5ˆß6ˆ‚∆7&VFVEˆBíd≈TU2ÉÚ√Ú√Ú√Ú√Úí"¿¢Ü6∆ñ’ˆñB¬&6∆ñ’˜VWVVB"¬6˜W&6R¬ß6ˆ‚ÊGV◊2á≤&¶ˆ%ˆñB#¢¶ˆ%ˆñB¬&fñ∆Uˆ6˜VÁB#¢∆V‚Üfñ∆W2í¬&ÊWGv˜&µ˜7FGW2#¢ÊWGv˜&µ˜7FGW7“í¬Ê˜rí¿¢ê¢&WGW&‚¶ˆ%ˆñ@††§ÊvWBÇ"Ú"¬&W7ˆÁ6Uˆ6∆73‘ÖD‘≈&W7ˆÁ6Rê¶7ñÊ2FVbv˜&∂&VÊ6ÇÇí”‚ÖD‘≈&W7ˆÁ6S†¢&WGW&‚ÖD‘≈&W7ˆÁ6RÇÖtT%ÙDï"Ú&ñÊFWÇÊáF÷¬"íÁ&VE˜FWáBÜVÊ6ˆFñÊs“'WFb”Ç"íê††§ÊvWBÇ"ˆÜV«FÇ"ê¶7ñÊ2FVbÜV«FÇÇí”‚Fñ7C†¢&WGW&‚≤'7FGW2#¢&ˆ≤"¬'6W'fñ6R#¢'7F'"÷6∆ñ◊2÷6˜ñ∆˜B"¬'6ˆˆ6ˆÊfñwW&VB#¢6˜&RÊ6ˆÊfñwW&VBÇí¬&Wf≈ˆÜˆˆµˆVÊ&∆VB#¢6WGFñÊw2ÊWf≈ˆÜˆˆµˆVÊ&∆VG–††§Á˜7BÇ"ˆíˆWf¬ˆ6∆ñ◊2"¬7FGW5ˆ6ˆFS”#"ê¶7ñÊ2FVbWf≈ˆ6∆ñ“á&WVW7C¢Wfƒ6∆ñ’&WVW7Bí”‚Fñ7C†¢ñbÊ˜B6WGFñÊw2ÊWf≈ˆÜˆˆµˆVÊ&∆VC†¢&ó6RÖEEWÜ6WFñˆ‚ÉCB¬$Wf«VFñˆ‚Üˆˆ≤ó2Fó6&∆VB"ê¢f˜"fñ∆U˜W&¬ñ‚&WVW7BÊfñ∆W3†¢ñbÊ˜B&RÊ÷F6Çá"%ÊáGG3Û¢ÚÚ"¬fñ∆U˜W&¬¬&R‰íì†¢&ó6RÖEEWÜ6WFñˆ‚ÉC#"¬$Wf«VFñˆ‚fñ∆W2◊W7B&RÖEE˜"ÖEE2U$«2"ê¢ÊWGv˜&µ˜7FGW2“&ÊWGv˜&≤"ñb&WVW7BÊÊWGv˜&≤V«6R&Êˆ‚÷ÊWGv˜&≤ ¢¶ˆ%ˆñB“ˆ7&VFUˆ6∆ñ’ˆ¶ˆ"á&WVW7BÊ6∆ñ’ˆñB¬&WVW7BÁˆ∆ñ7ïˆÁV÷&W"¬∑≤'W&¬#¢W&«“f˜"W&¬ñ‚&WVW7BÊfñ∆W5“¬&Wf¬÷Üˆˆ≤"¬ÊWGv˜&µ˜7FGW2ê¢Á7FFRÁv˜&µ˜VWVRÁWEˆÊ˜vóBÜ¶ˆ%ˆñBê¢&WGW&‚≤'7FGW5˜W&¬#¢b'∑6WGFñÊw2ÁV&∆ñ5˜FÖ˜&Vfóá“ˆíˆ¶ˆ'2˜∂¶ˆ%ˆñG“'–††§Á˜7BÇ"ˆíˆ6∆ñ◊2"¬7FGW5ˆ6ˆFS”#"ê¶7ñÊ2FVbW∆ˆEˆ6∆ñ“Ä¢6∆ñ’ˆñC¢7G"“f˜&“Ç""í¿¢ˆ∆ñ7ïˆÁV÷&W#¢7G"“f˜&“Ç""í¿¢fñ∆W3¢∆ó7EµW∆ˆDfñ∆U““fñ∆RÇ‚‚‚í¿¢ÊWGv˜&µ˜7FGW3¢∆óFW&≈≤&ÊWGv˜&≤"¬&Êˆ‚÷ÊWGv˜&≤"¬'VÊ∂Ê˜v‚%““f˜&“Ç'VÊ∂Ê˜v‚"í¿¢í”‚Fñ7C†¢ñbÊ˜Bfñ∆W2˜"∆V‚Üfñ∆W2í‚C†¢&ó6RÖEEWÜ6WFñˆ‚ÉC#"¬%W∆ˆB&WGvVV‚ÊBC6∆ñ“fñ∆W2"ê¢6∆ñ’ˆñB“Ü6∆ñ’ˆñB˜"""íÁ7G&óÇí˜"b%5D%"◊∑WVñBÁWVñCBÇíÊÜWÖ≥£“ÁWW"Çó“ ¢ˆ∆ñ7ïˆÁV÷&W"“áˆ∆ñ7ïˆÁV÷&W"˜"""íÁ7G&óÇê¢G'ì†¢˜6fUˆ6∆ñ’ˆñBÜ6∆ñ’ˆñBê¢WÜ6WBf«VTW'&˜"2WÜ3†¢&ó6RÖEEWÜ6WFñˆ‚ÉC#"¬7G"ÜWÜ2ííg&ˆ“WÜ0¢W∆ˆEˆFó"“6WGFñÊw2ÊFFˆFó"Ú&ñÊ6ˆ÷ñÊr"Ú6∆ñ’ˆñBÚ7G"áWVñBÁWVñCBÇíê¢W∆ˆEˆFó"Ê÷∂Fó"á&VÁG3’G'VR¬WÜó7Eˆˆ≥’G'VRê¢6˜W&6W2“µ–¢÷Üñ◊V““6WGFñÊw2Ê÷Ö˜W∆ˆEˆ÷"¢#B¢#@¢G'ì†¢f˜"ñÊFWÇ¬W∆ˆBñ‚VÁV÷W&FRÜfñ∆W2¬ì†¢fñ∆VÊ÷R“áW∆ˆBÊfñ∆VÊ÷R˜"&Fˆ7V÷VÁB"íÁ&W∆6RÇ%≈¬"¬"Ú"íÁ'7∆óBÇ"Ú"¬ï≤”–¢7VffóÇ“FÇÜfñ∆VÊ÷RíÁ7VffóÇÊ∆˜vW"Çê¢ñb7VffóÇÊ˜Bñ‚≤"ÁFb"¬"Êßr"¬"ÊßVr"¬"ÁÊr"¬"ÁFñb"¬"ÁFñfb"¬"ÁvV''”†¢&ó6RÖEEWÜ6WFñˆ‚ÉCR¬b%VÁ7W˜'FVBFˆ7V÷VÁBGóRf˜"fñ∆R∂ñÊFWá“"ê¢FW7FñÊFñˆ‚“W∆ˆEˆFó"Úb'∂ñÊFWÉ£6G“◊∂fñ∆VÊ÷W“ ¢6ó¶R“ ¢vóFÇFW7FñÊFñˆ‚Ê˜V‚Ç'v""í2˜WGWC†¢vÜñ∆R6áVÊ≤£“vóBW∆ˆBÁ&VBÉ#B¢#Bì†¢6ó¶R≥“∆V‚Ü6áVÊ≤ê¢ñb6ó¶R‚÷Üñ◊V”†¢&ó6RÖEEWÜ6WFñˆ‚ÉC2¬b$fñ∆R∂ñÊFWá“WÜ6VVG2∑6WGFñÊw2Ê÷Ö˜W∆ˆEˆ÷'“‘""ê¢˜WGWBÁw&óFRÜ6áVÊ≤ê¢6˜W&6W2ÊVÊBá≤'FÇ#¢7G"ÜFW7FñÊFñˆ‚Á&W6ˆ«fRÇíí¬&fñ∆VÊ÷R#¢fñ∆VÊ÷W“ê¢x„[hëÈÏ∂ªßq´^tóH‹àñ◊HäBà€XﬁHHú€€ãõÿY €Z[V»ú€XﬁW⁄ú€€àóH‹àûﬂHäBàôYô\ô[òŸ\ŒàX›‹›ã›óHH»êÃHéàê€Z[Hô]öY]»›[[X\ûHüBà€›\òŸW‹ôYúŒàX››\V‹›ã[ùK›óHHﬂBÇàYàÿ›[Y[ù‹ôYô\ô[òŸJö[[ò[YNà›ãYŸNà[ùõ€ôJHOà›éÇàŸ^HH
-ö[[ò[YK[ù
-YŸH‹àJJBàYàŸ^Hõ›[à€›\òŸW‹ôYúŒÇàôYó⁄YHàë€[ä€›\òŸW‹ôYú H
-»_HÇà€›\òŸW‹ôYú÷⁄Ÿ^WHHôYó⁄YàôYô\ô[òŸ\÷‹ôYó⁄YHHàûŸö[[ò[Y_KYŸH⁄Ÿ^VÃW_HÇàô]\õà€›\òŸW‹ôYú÷⁄Ÿ^WBÇàöY[‹€›\òŸ\»HöY[ÀôŸ]
-ôöY[‹€›\òŸ\»äH‹àﬂBàö\⁄XõWŸöY[»HﬂBàõ‹àò[YH[à
-òYZ\‹⁄[€óŸ]Hãô\ÿ⁄\ôŸWŸ]HãôXY€õ‹⁄\»ãù›[ÿö[Yãúö[ùYÿö[››[ãú€XﬁW€ù[Xô\àãò€Z[W‹ôYô\ô[òŸHäNÇàò[YHHöY[ÀôŸ]
-ò[YJBàYàò[YH\»õ€ôH‹à›äò[YJKú›ö\
+from __future__ import annotations
 
-HOHàéÇà€€ù[ùYBà»»õ›Ÿ[ô\ôX›Y[ù]H‹à€XﬁHY[ùYöY\ú»»H⁄][Ÿ[ÇàYàò[YHOHú€XﬁW€ù[Xô\àéÇà€€ù[ùYBà€›\òŸHHöY[‹€›\òŸ\ÀôŸ]
-ò[YJH‹àﬂBàö\⁄XõWŸöY[÷€ò[YWHH»ùò[YHéàò[YKú€›\òŸW‹ôYàéàÿ›[Y[ù‹ôYô\ô[òŸJ€›\òŸKôŸ]
-ôö[[ò[YHãê€Z[Hÿ›[Y[ùäK€›\òŸKôŸ]
-úYŸHãJJHYà€›\òŸH[ŸHêÃHüBÇàö\⁄XõW€[ô\»H◊Bàõ‹à[ôH[à[ô\÷ŒåLNÇà€›\òŸHH[ôKôŸ]
-ú€›\òŸHäH‹àﬂBàö\⁄XõW€[ô\Àò\[ô
-¬àô\ÿ‹ö\[€àéà[ôKôŸ]
-ô\ÿ‹ö\[€àäKò[[›[ùéà[ôKôŸ]
-ò[[›[ùäKàú^XXõWÿ[[›[ùéà[ôKôŸ]
-ú^XXõWÿ[[›[ùäKúôX\€€àéà[ôKôŸ]
-úôX\€€àäKàú€XﬁWÿ€]\Ÿ\»éà[ôKôŸ]
-ú€XﬁWÿ€]\Ÿ\»ã◊JKàú€›\òŸW‹ôYàéàÿ›[Y[ù‹ôYô\ô[òŸJ€›\òŸKôŸ]
-ôö[[ò[YHãê€Z[Hÿ›[Y[ùäK€›\òŸKôŸ]
-úYŸHãJJHYà€›\òŸH[ŸHêÃHãàJBÇà€XﬁWÿ€]\Ÿ\»H◊Bàõ‹à[ô^€]\ŸH[à[ù[Y\ò]J€XﬁKôŸ]
-ò⁄]][€ú»ã◊JVŒçKJNÇàôYó⁄YHàî⁄[ô^HÇàù[Xô\àH›ä€]\ŸKôŸ]
-õù[Xô\àãàäJBà]HH›ä€]\ŸKôŸ]
-ù]HãàäJBàôYô\ô[òŸ\÷‹ôYó⁄YHHàî€XﬁH€]\ŸH€ù[Xô\ü^…Œà	»
-»]HYà]H[ŸH	…ﬂHÇà€XﬁWÿ€]\Ÿ\Àò\[ô
-»úôYô\ô[òŸHéàôYó⁄Yõù[Xô\àéàù[Xô\ãù]Héà]Kù^éà›ä€]\ŸKôŸ]
-ù^ãàäJVŒåÃ_JBÇà€€ù^H¬àò€Z[W›\Héàú€€ãõÿY €Z[V»ú€XﬁW⁄ú€€àóH‹àûﬂHäKôŸ]
-ò€Z[W›\Hãö[ú]Y[ùäKàõô]€‹ö◊‹›]\»éà€Z[V»õô]€‹ö◊‹›]\»óKú›YŸŸ\›YŸX⁄\⁄[€àéà€Z[V»ôX⁄\⁄[€àóKàú^XXõWÿ[[›[ù⁄[úàéà€Z[V»ú^XXõWÿ[[›[ùóKòö[Yÿ[[›[ù⁄[úàéà€Z[V»òö[Yÿ[[›[ùóKàôöY[»éàö\⁄XõWŸöY[Àõ[ôW⁄][\»éàö\⁄XõW€[ô\Ààôúò]YŸõY‹»éàú€€ãõÿY €Z[V»ôúò]Y⁄ú€€àóH‹àñ◊HäKàú€XﬁWÿ€]\Ÿ\»éà€XﬁWÿ€]\Ÿ\ÀàBàûNÇàô\›[H]ÿZ][ú›Ÿ\óÿ€Z[W‹]Y\›[€äàõ›öY\è\Ÿ][ô‹Àò€]\ŸW€W‹õ›öY\ãàÿ\ùò[Wÿ\W⁄Ÿ^O\Ÿ][ô‹Àúÿ\ùò[Wÿ\W⁄Ÿ^Kàò\ŸW›\õ\Ÿ][ô‹Àò€]\ŸW€Wÿò\ŸW›\õà\W⁄Ÿ^O\Ÿ][ô‹Àò€]\ŸW€Wÿ\W⁄Ÿ^Kà[Ÿ[\Ÿ][ô‹Àò€]\ŸW€W€[Ÿ[à]Y\›[€è\ô\]Y\›ú]Y\›[€ãú›ö\
+import asyncio
+import hmac
+import json
+import re
+import secrets
+import threading
+import time
+import shutil
+import uuid
+from contextlib import asynccontextmanager, closing
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Literal
 
-Kà\›‹ûOV⁄][KôX›
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from pydantic import BaseModel, Field
 
-Hõ‹à][H[àô\]Y\›ö\›‹ûVÀLLóWKà€€ù^X€€ù^àôYô\ô[òŸ\œ\ôYô\ô[òŸ\Àà
-Bà^Ÿ\ù[ù[YQ\úõ‹à\»^ŒÇàòZ\ŸH^Ÿ\[€äLÀê€Z[H⁄]\»[ò]òZ[XõHôXÿ]\ŸH]»[ô›XYŸHŸ\ùöXŸH\»õ›€€ôöY›\ôYäHúõ€H^¬à^Ÿ\^Ÿ\[€à\»^ŒÇàòZ\ŸH^Ÿ\[€äLãê€Z[H⁄]€›[õ›ôXX⁄]»[ô›XYŸHŸ\ùöXŸKàô]öY]»H€Z[HòX›»[ô€XﬁH⁄]][€ú»\ôX›KàäHúõ€H^¬àô]\õàô\›[ÇÇê\ú‹›
-ãÿ\Kÿ€Z[\Àﬁÿ€Z[W⁄YK€ô]€‹ö»äBò\ﬁ[ò»Yà\]W€ô]€‹ö◊‹›]\ €Z[W⁄Yà›ãô\]Y\›àô]€‹ö‘›]\’\]JHOàX›Çà€Z[HH]Xò\ŸKõ€ôJî—SP’
-àîì”H€Z[\»“TëH€Z[W⁄YO»ã
-€Z[W⁄Y
-JBàYàõ›€Z[H‹à€Z[V»ú›]\»óHOHúôXYHéÇàòZ\ŸH^Ÿ\[€äKê€Z[H]\›ö[ö\⁄õÿŸ\‹⁄[ô»ôYõ‹ôH‹‹][ô]€‹ö»›]\»ÿ[àôHŸ]äBàô]ö[›\»H€Z[V»õô]€‹ö◊‹›]\»óBàöY[»Hú€€ãõÿY €Z[V»ôöY[◊⁄ú€€àóH‹àûﬂHäBà[ô\»Hú€€ãõÿY €Z[V»õ[ô\◊⁄ú€€àóH‹àñ◊HäBàúò]YŸõY‹»Hú€€ãõÿY €Z[V»ôúò]Y⁄ú€€àóH‹àñ◊HäBà€XﬁW‹›]HHú€€ãõÿY €Z[V»ú€XﬁW⁄ú€€àóH‹àûﬂHäBàúõ€H\òYùYXÿ][€à[\‹ùYùYXÿ]Bàô\›[HYùYXÿ]JàöY[Àà[ô\Àà€XﬁW‹›]Kàúò]YŸõY‹Ààô]€‹ö◊‹›]\œ\ô\]Y\›õô]€‹ö◊‹›]\Àà^Wÿÿ\ôW⁄[ôXÿ]YXõ€€
-öY[ÀôŸ]
-ô^Wÿÿ\ôW⁄[ôXÿ]YäJKàù[W›ô\ú⁄[€ó€›ô\úöYO\€XﬁW‹›]KôŸ]
-úù[W›ô\ú⁄[€àäKà
-Bà€XﬁW‹›]Kù\]J¬àúù[W›ô\ú⁄[€àéàô\›[»úù[W›ô\ú⁄[€àóKò€Z[W›\Héàô\›[»ò€Z[W›\HóKàò€Z[W›\W‹ôX\€€àéàô\›[»ò€Z[W›\W‹ôX\€€àóKõô]€‹ö◊‹›]\»éàô\›[»õô]€‹ö◊‹›]\»óKàò⁄]][€ú»éàô\›[»ò⁄]][€ú»óKú€XﬁWÿ€]\Ÿ\»éàô\›[»ú€XﬁWÿ€]\Ÿ\»óKàJBà[ù\úô]][€àHõ€ôBà[ù\úô]][€óŸ\úõ‹àHõ€ôBàûNÇà[ù\úô]][€àH]ÿZ][ù\úô]ÿ€]\ŸW‹ò][€ò[Jàò\ŸW›\õ\Ÿ][ô‹Àò€]\ŸW€Wÿò\ŸW›\õà\W⁄Ÿ^O\Ÿ][ô‹Àò€]\ŸW€Wÿ\W⁄Ÿ^Kà[Ÿ[\Ÿ][ô‹Àò€]\ŸW€W€[Ÿ[àX⁄\⁄[€è\ô\›[à[è\›ä€XﬁW‹›]KôŸ]
-ú[àäH‹àïSí”ì’”àäKàõ›öY\è\Ÿ][ô‹Àò€]\ŸW€W‹õ›öY\ãàÿ\ùò[Wÿ\W⁄Ÿ^O\Ÿ][ô‹Àúÿ\ùò[Wÿ\W⁄Ÿ^Kà
-Bà^Ÿ\^Ÿ\[€à\»^ŒÇà[ù\úô]][€óŸ\úõ‹àH\J^ Kó◊€ò[YW◊¬à€XﬁW‹›]V»õW⁄[ù\úô]][€àóHH[ù\úô]][€Çàõ›»H]◊€õ› 
-Bà]Xò\ŸKô^X›]JàïTUH€Z[\»—Uô]€‹ö◊‹›]\œOÀ[ô\◊⁄ú€€èOÀX⁄\⁄[€èOÀ^XXõWÿ[[›[ùOÀö[Yÿ[[›[ùOÀôX\€€èOÀ€XﬁW⁄ú€€èOÀ\]Yÿ]O»“TëH€Z[W⁄YO»ãà
-ô\]Y\›õô]€‹ö◊‹›]\Àú€€ãô[\ ô\›[»õ[ô\»óK[ú›\ôWÿ\ÿ⁄ZOQò[ŸJKô\›[»ôX⁄\⁄[€àóKô\›[»ú^XXõWÿ[[›[ùóKô\›[»òö[Yÿ[[›[ùóKô\›[»úôX\€€àóKú€€ãô[\ €XﬁW‹›]K[ú›\ôWÿ\ÿ⁄ZOQò[ŸJKõ›À€Z[W⁄Y
-Kà
-Bà]Xò\ŸKò]Y]
-€Z[W⁄Yõô]€‹ö◊‹›]\◊›\]YãõŸôöXŸ\àã»úô]ö[›\»éàô]ö[›\Àõô]€‹ö◊‹›]\»éàô\]Y\›õô]€‹ö◊‹›]\ﬂJBà]Xò\ŸKò]Y]
-€Z[W⁄Yò]]€X]YŸX⁄\⁄[€ó‹ôXÿ[›[]Yãò€Z[\ÀX€‹[›ã¬àôX⁄\⁄[€àéàô\›[»ôX⁄\⁄[€àóKú^XXõWÿ[[›[ùéàô\›[»ú^XXõWÿ[[›[ùóKúôX\€€àéàô\›[»úôX\€€àóKàúù[W›ô\ú⁄[€àéàô\›[»úù[W›ô\ú⁄[€àóKò€Z[W›\Héàô\›[»ò€Z[W›\HóKú€XﬁWÿ€]\Ÿ\»éàô\›[»ú€XﬁWÿ€]\Ÿ\»óKàõW⁄[ù\úô]][€àéà[ù\úô]][€ãõWŸ\úõ‹àéà[ù\úô]][€óŸ\úõ‹ãàJBàô]\õà»ò€Z[W⁄Yéà€Z[W⁄Yõô]€‹ö◊‹›]\»éàô\]Y\›õô]€‹ö◊‹›]\Àò€Z[W›\Héàô\›[»ò€Z[W›\HóKôX⁄\⁄[€àéàô\›[»ôX⁄\⁄[€àóKú^XXõWÿ[[›[ùéàô\›[»ú^XXõWÿ[[›[ùóKúôX\€€àéàô\›[»úôX\€€àó_BÇÇê\ôŸ]
-ãÿ\KŸÿ›[Y[ùÀﬁŸÿ›[Y[ù⁄YHäBò\ﬁ[ò»Yàÿ›[Y[ùŸö[Jÿ›[Y[ù⁄Yà[ù
-HOàö[Tô\‹€úŸNÇàÿ›[Y[ùH]Xò\ŸKõ€ôJî—SP’ö[[ò[YK]îì”Hÿ›[Y[ù»“TëHYO»ã
-ÿ›[Y[ù⁄Y
-JBàYàõ›ÿ›[Y[ù‹àõ›]
-ÿ›[Y[ù»ú]óJKö\◊Ÿö[J
-NÇàòZ\ŸH^Ÿ\[€äëÿ›[Y[ùõ›õ›[ôäBàô]\õàö[Tô\‹€úŸJÿ›[Y[ù»ú]óKö[[ò[YOYÿ›[Y[ù»ôö[[ò[YHóJBÇÇê\ú‹›
-ãÿ\Kÿ€Z[\Àﬁÿ€Z[W⁄YKŸX⁄\⁄[€àäBò\ﬁ[ò»YàŸôöXŸ\óŸX⁄\⁄[€ä€Z[W⁄Yà›ãô\]Y\›àŸôöXŸ\ëX⁄\⁄[€äHOàX›Çà€Z[HH]Xò\ŸKõ€ôJî—SP’
-àîì”H€Z[\»“TëH€Z[W⁄YO»ã
-€Z[W⁄Y
-JBàYàõ›€Z[H‹à€Z[V»ú›]\»óHOHúôXYHéÇàòZ\ŸH^Ÿ\[€äKê€Z[H]\›ö[ö\⁄[ôŸ\›[€àôYõ‹ôH[àŸôöXŸ\àÿ[àX⁄YHäBà€XﬁW‹›]HHú€€ãõÿY €Z[V»ú€XﬁW⁄ú€€àóH‹àûﬂHäBàY]öX‹»Hú€€ãõÿY €Z[V»õY]öX‹◊⁄ú€€àóH‹àûﬂHäBà€õ›€ó‹[àH›ä€XﬁW‹›]KôŸ]
-ú[àäH‹àïSí”ì’”àäKù\\ä
-H[à»î”PTïãëêSRSHãî—SíS‘àüBàY[ù]W›ÿ\õö[ô‹»H\JY]öX‹ÀôŸ]
-ùÿ\õö[ô‹»ã◊JJBà€XﬁW⁄Y[ù]Wÿõÿ⁄ŸYH
-àõ››ä€Z[V»ú€XﬁW€ù[Xô\àóH‹ààäKú›ö\
+from app.config import load_settings
+from app.db import Database, utc_now
+from app.processor import ClaimProcessor, _safe_claim_id
+from app.reasoner import answer_claim_question, interpret_clause_rationale
+from app.soap import CoreClient, SoapError
+from app.security import CSRF_COOKIE, SESSION_COOKIE, issue_session, parse_users, password_hash, read_session, verify_password
 
-Bà‹àõ›€õ›€ó‹[Çà‹à[ûJÿ\õö[ôÀú›\ù›⁄]
+settings = load_settings()
+database = Database(settings.database_path)
+core = CoreClient(settings.soap_base_url, settings.soap_username, settings.soap_password)
+processor = ClaimProcessor(settings, database, core)
 
-àïH[ù\ôY€XﬁHù[Xô\àŸ\»õ›X]⁄ãàê€‹ôH€XﬁH€⁄›\[ò]òZ[XõHãàî€XﬁHù[Xô\àÿ\»õ›õ›[ôãà
-JHõ‹àÿ\õö[ô»[àY[ù]W›ÿ\õö[ô‹ Bà
-BàYà€XﬁW⁄Y[ù]Wÿõÿ⁄ŸY[ôô\]Y\›ôX⁄\⁄[€àOHú]Y\ûHéÇàòZ\ŸH^Ÿ\[€äKî€XﬁHY[ù]H‹à€›ô\òYŸH\»õ›ô\öYöYYàŸ[ô\»€Z[HòX⁄»õ‹àô]öY]»ôYõ‹ôHXZ⁄[ô»H^[Y[ùX⁄\⁄[€ãàäBà[[›[ùHåYàô\]Y\›ôX⁄\⁄[€àOHúôZôX›à[ŸHõ›[ô
-ô\]Y\›ú^XXõWÿ[[›[ùäBàYà€Z[V»òö[Yÿ[[›[ùóH\»õ›õ€ôH[ô[[›[ùàõÿ]
-€Z[V»òö[Yÿ[[›[ùóJH
-»åNÇàòZ\ŸH^Ÿ\[€äåãî^XXõH[[›[ùÿ[õõ›^ŸYY›[ö[YäBà€ŸX⁄\⁄[€àH»ôX⁄\⁄[€àéà€Z[V»ôX⁄\⁄[€àóKú^XXõWÿ[[›[ùéà€Z[V»ú^XXõWÿ[[›[ùó_Bà]Xò\ŸKô^X›]JïTUH€Z[\»—UX⁄\⁄[€èOÀ^XXõWÿ[[›[ùOÀôX\€€èOÀ\]Yÿ]O»“TëH€Z[W⁄YO»ãà
-ô\]Y\›ôX⁄\⁄[€ã[[›[ùô\]Y\›úôX\€€ã]◊€õ› 
-K€Z[W⁄Y
-JBà]Xò\ŸKò]Y]
-€Z[W⁄YõŸôöXŸ\óŸX⁄\⁄[€àãõŸôöXŸ\àã»úô]ö[›\»éà€ŸX⁄\⁄[€ãôX⁄\⁄[€àéàô\]Y\›ôX⁄\⁄[€ãú^XXõWÿ[[›[ùéà[[›[ùúôX\€€àéàô\]Y\›úôX\€€ãúù[W›ô\ú⁄[€àéà€XﬁW‹›]KôŸ]
-úù[W›ô\ú⁄[€àä_JBà€ÿ\H»ú›]\»éàõõ›X€€ôöY›\ôYüBàYà€‹ôKò€€ôöY›\ôY
 
-NÇàûNÇà›XõZ]H]ÿZ]€‹ôKú›XõZ]ŸX⁄\⁄[€ä€Z[W⁄Yô\]Y\›ôX⁄\⁄[€ã[[›[ùô\]Y\›úôX\€€äBà›]\»H]ÿZ]€‹ôKôŸ]ÿ€Z[W‹›]\ €Z[W⁄Y
-Bà€ÿ\H»úôYô\ô[òŸW€ù[Xô\àéà›XõZ]ôŸ]
-îôYô\ô[òŸSù[Xô\àäKú›XõZ]‹›]\»éà›XõZ]ôŸ]
-î›]\»äKúôX€€ò⁄[Y‹›]\»éà›]\ÀôŸ]
-î›]\»äKúôX€€ò⁄[Yÿ[[›[ùéà›]\ÀôŸ]
-î^XXõP[[›[ùä_Bà]Xò\ŸKô^X›]JïTUH€Z[\»—U€ÿ\‹›]\œO»“TëH€Z[W⁄YO»ã
-›]\ÀôŸ]
-î›]\»ã›XõZ]ôŸ]
-î›]\»ãú›XõZ]YäJK€Z[W⁄Y
-JBà]Xò\ŸKò]Y]
-€Z[W⁄Yò€‹ôW‹ôX€€ò⁄[Yãú€ÿ\XY\\àã€ÿ\
-Bà^Ÿ\€ÿ\\úõ‹à\»^ŒÇà]Xò\ŸKô^X›]JïTUH€Z[\»—U€ÿ\‹›]\œIŸ\úõ‹â»“TëH€Z[W⁄YO»ã
-€Z[W⁄Y
-JBà]Xò\ŸKò]Y]
-€Z[W⁄Yò€‹ôW‹›XõZ\‹⁄[€óŸòZ[Yãú€ÿ\XY\\àã»ô\úõ‹àéà›ä^ VŒç_JBà€ÿ\H»ú›]\»éàô\úõ‹àãõY\‹ÿYŸHéà›ä^ _Bàô]\õà»ò€Z[W⁄Yéà€Z[W⁄YôX⁄\⁄[€àéàô\]Y\›ôX⁄\⁄[€ãú^XXõWÿ[[›[ùéà[[›[ùú€ÿ\éà€ÿ\BÇÇê\ú‹›
-ãÿ\Kÿ€Z[\Àﬁÿ€Z[W⁄YK‹ôX€€ò⁄[HäBò\ﬁ[ò»YàôX€€ò⁄[Wÿ€Z[J€Z[W⁄Yà›äHOàX›ÇàYàõ›€‹ôKò€€ôöY›\ôY
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    database.initialize()
+    work_queue: asyncio.Queue[str] = asyncio.Queue()
+    app.state.work_queue = work_queue
+    for job in database.all("SELECT job_id FROM jobs WHERE status IN ('queued','processing') ORDER BY created_at"):
+        database.execute("UPDATE jobs SET status='queued',progress=0,stage='queued',updated_at=? WHERE job_id=?", (utc_now(), job["job_id"]))
+        database.execute("UPDATE claims SET status='queued',updated_at=? WHERE claim_id=(SELECT claim_id FROM jobs WHERE job_id=?)", (utc_now(), job["job_id"]))
+        work_queue.put_nowait(job["job_id"])
 
-NÇàòZ\ŸH^Ÿ\[€äLÀî”–T€‹ôHY\\à\»õ›€€ôöY›\ôYäBàûNÇà›]\»H]ÿZ]€‹ôKôŸ]ÿ€Z[W‹›]\ €Z[W⁄Y
-Bà^Ÿ\€ÿ\\úõ‹à\»^ŒÇàòZ\ŸH^Ÿ\[€äLã›ä^ JHúõ€H^¬à]Xò\ŸKô^X›]JïTUH€Z[\»—U€ÿ\‹›]\œOÀ\]Yÿ]O»“TëH€Z[W⁄YO»ã
-›]\ÀôŸ]
-î›]\»äK]◊€õ› 
-K€Z[W⁄Y
-JBà]Xò\ŸKò]Y]
-€Z[W⁄Yò€‹ôW‹ôX€€ò⁄[Yãú€ÿ\XY\\àã›]\ Bàô]\õà»ò€Z[W⁄Yéà€Z[W⁄Yò€‹ôHéà›]\ﬂBÇÇê\ú‹›
-ãÿ\Kÿ€Z[\Àﬁÿ€Z[W⁄YK‹€XﬁHäBò\ﬁ[ò»Yàô\öYûW‹€XﬁJ€Z[W⁄Yà›ãô\]Y\›à€XﬁUô\öYöXÿ][€äHOàX›Çà€Z[HH]Xò\ŸKõ€ôJî—SP’
-àîì”H€Z[\»“TëH€Z[W⁄YO»ã
-€Z[W⁄Y
-JBàYàõ›€Z[H‹à€Z[V»ú›]\»óHOHúôXYHéÇàòZ\ŸH^Ÿ\[€äKê€Z[H]\›ö[ö\⁄ÿ›[Y[ùô]öY]»ôYõ‹ôH€XﬁHô\öYöXÿ][€àäBà€XﬁW€ù[Xô\àHô\]Y\›ú€XﬁW€ù[Xô\ãú›ö\
+    async def worker() -> None:
+        while True:
+            job_id = await work_queue.get()
+            try:
+                await processor.process(job_id)
+            finally:
+                work_queue.task_done()
 
-BàYàõ›€XﬁW€ù[Xô\éÇàòZ\ŸH^Ÿ\[€äåãë[ù\àH€XﬁHù[Xô\à»ô\öYûHäBàYàõ›€‹ôKò€€ôöY›\ôY
+    worker_task = asyncio.create_task(worker(), name="claim-worker")
+    try:
+        yield
+    finally:
+        worker_task.cancel()
+        try:
+            await worker_task
+        except asyncio.CancelledError:
+            pass
+        await core.close()
 
-NÇàòZ\ŸH^Ÿ\[€äLÀî€XﬁH€⁄›\\»[ò]òZ[XõN»ŸY\H€Z[H[à]Y\ûHäBàöY[»Hú€€ãõÿY €Z[V»ôöY[◊⁄ú€€àóH‹àûﬂHäBà^òX›Y‹€XﬁW€ù[Xô\àH›äöY[ÀôŸ]
-ú€XﬁW€ù[Xô\àäH‹ààäKú›ö\
 
-Bàÿ›[Y[ù€Z\€X]⁄Hõ€€
-à^òX›Y‹€XﬁW€ù[Xô\Çà[ô^òX›Y‹€XﬁW€ù[Xô\ãòÿ\ŸYõ€
+app = FastAPI(title="Starr Health Claims Copilot", version="0.1.0", lifespan=lifespan)
+WEB_DIR = Path(__file__).parent / "web"
+try:
+    auth_users = parse_users(settings.auth_users_json)
+except ValueError as exc:
+    raise RuntimeError(str(exc)) from exc
+if settings.auth_enabled and (not settings.session_signing_key or len(settings.session_signing_key) < 64 or not auth_users):
+    raise RuntimeError("AUTH_ENABLED requires a 64-character SESSION_SIGNING_KEY and at least one AUTH_USERS_JSON account")
+_DUMMY_PASSWORD_HASH = password_hash("unusable-dummy-account-password")
+_LOGIN_FAILURES: dict[str, tuple[float, int]] = {}
+_LOGIN_FAILURES_LOCK = threading.Lock()
 
-HOH€XﬁW€ù[Xô\ãòÿ\ŸYõ€
 
-Bà
-BàYàÿ›[Y[ù€Z\€X]⁄[ôõ›ô\]Y\›ò€€ôö\õWŸÿ›[Y[ù€Z\€X]⁄ÇàòZ\ŸH^Ÿ\[€äKïH[ù\ôYù[Xô\àYôô\ú»úõ€HHÿ›[Y[ùà⁄X⁄»H€XﬁHÿ\ô[ô€€ôö\õHH€‹úôX›ù[Xô\àôYõ‹ôH€€ù[ùZ[ôÀàäBàûNÇà€XﬁHH]ÿZ]€‹ôKôŸ]‹€XﬁJ€XﬁW€ù[Xô\äBà^Ÿ\€ÿ\\úõ‹à\»^ŒÇàòZ\ŸH^Ÿ\[€äLãàî€XﬁH€⁄›\òZ[Y
-›\J^ Kó◊€ò[YW◊ﬂJN»€Z[Hô[XZ[ú»[à]Y\ûHäHúõ€H^¬à[àH›ä€XﬁKôŸ]
-ú[àäH‹àïSí”ì’”àäKù\\ä
-BàYà[àõ›[à»î”PTïãëêSRSHãî—SíS‘àüNÇàòZ\ŸH^Ÿ\[€äïH€‹ôHYõ›ö[ôH€›ô\ôY€XﬁN»€Z[Hô[XZ[ú»[à]Y\ûHäBà[ô\»Hú€€ãõÿY €Z[V»õ[ô\◊⁄ú€€àóH‹àñ◊HäBàúò]YŸõY‹»Hú€€ãõÿY €Z[V»ôúò]Y⁄ú€€àóH‹àñ◊HäBàúõ€H\òYùYXÿ][€à[\‹ùYùYXÿ]Bàô\›[HYùYXÿ]JàöY[À[ô\À€XﬁKúò]YŸõY‹Ààô]€‹ö◊‹›]\œX€Z[V»õô]€‹ö◊‹›]\»óKà^Wÿÿ\ôW⁄[ôXÿ]YXõ€€
-öY[ÀôŸ]
-ô^Wÿÿ\ôW⁄[ôXÿ]YäJKà
-Bà€XﬁKù\]J¬àúù[W›ô\ú⁄[€àéàô\›[»úù[W›ô\ú⁄[€àóKò€Z[W›\Héàô\›[»ò€Z[W›\HóKàò€Z[W›\W‹ôX\€€àéàô\›[»ò€Z[W›\W‹ôX\€€àóKõô]€‹ö◊‹›]\»éàô\›[»õô]€‹ö◊‹›]\»óKàò⁄]][€ú»éàô\›[»ò⁄]][€ú»óKú€XﬁWÿ€]\Ÿ\»éàô\›[»ú€XﬁWÿ€]\Ÿ\»óKàJBàY]öX‹»Hú€€ãõÿY €Z[V»õY]öX‹◊⁄ú€€àóH‹àûﬂHäBàY]öX‹÷»ùÿ\õö[ô‹»óHH¬àÿ\õö[ô»õ‹àÿ\õö[ô»[àY]öX‹ÀôŸ]
-ùÿ\õö[ô‹»ã◊JBàYàõ›ÿ\õö[ôÀú›\ù›⁄]
+@app.middleware("http")
+async def security_and_auth(request: Request, call_next):
+    path = request.url.path
+    method = request.method.upper()
+    response = None
+    eval_route = settings.eval_hook_enabled and (path == "/api/eval/claims" or path.startswith("/api/jobs/"))
+    public_route = path in {"/health", "/auth/login"} or eval_route
+    if settings.auth_enabled and not public_route:
+        session = read_session(request.cookies.get(SESSION_COOKIE), settings.session_signing_key)
+        if not session:
+            if path == "/" and "text/html" in request.headers.get("accept", ""):
+                response = RedirectResponse(f"{settings.public_path_prefix}/auth/login", status_code=303)
+            else:
+                response = JSONResponse({"detail": "Authentication required"}, status_code=401)
+        else:
+            role = session["role"]
+            allowed_roles = {"reviewer", "approver", "auditor", "admin"}
+            if method == "POST" and path == "/api/claims":
+                allowed_roles = {"reviewer", "admin"}
+            elif method == "POST" and path.endswith("/decision"):
+                allowed_roles = {"approver", "admin"}
+            elif method == "POST" and path.endswith("/reconcile"):
+                allowed_roles = {"approver", "admin"}
+            elif method == "POST" and path.endswith("/network"):
+                allowed_roles = {"reviewer", "approver", "admin"}
+            elif method == "POST" and path.endswith("/policy"):
+                allowed_roles = {"reviewer", "approver", "admin"}
+            if role not in allowed_roles:
+                response = JSONResponse({"detail": "Your role cannot perform this action"}, status_code=403)
+            elif method in {"POST", "PUT", "PATCH", "DELETE"}:
+                supplied = request.headers.get("x-csrf-token", "")
+                if not supplied or not hmac.compare_digest(supplied, str(session["csrf"])) or request.cookies.get(CSRF_COOKIE) != supplied:
+                    response = JSONResponse({"detail": "CSRF token missing or invalid"}, status_code=403)
+            request.state.user = session
+    if response is None:
+        response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
-àïH[ù\ôY€XﬁHù[Xô\àŸ\»õ›X]⁄ãàê€‹ôH€XﬁH€⁄›\[ò]òZ[XõHãàî€XﬁHù[Xô\àÿ\»õ›õ›[ôãà
-JBàBàõ›»H]◊€õ› 
-Bà]Xò\ŸKô^X›]JàïTUH€Z[\»—U€XﬁW€ù[Xô\èOÀX⁄\⁄[€èOÀ^XXõWÿ[[›[ùOÀö[Yÿ[[›[ùOÀôX\€€èOÀ€XﬁW⁄ú€€èOÀY]öX‹◊⁄ú€€èOÀ\]Yÿ]O»“TëH€Z[W⁄YO»ãà
-€XﬁW€ù[Xô\ãô\›[»ôX⁄\⁄[€àóKô\›[»ú^XXõWÿ[[›[ùóKô\›[»òö[Yÿ[[›[ùóKô\›[»úôX\€€àóKú€€ãô[\ €XﬁK[ú›\ôWÿ\ÿ⁄ZOQò[ŸJKú€€ãô[\ Y]öX‹À[ú›\ôWÿ\ÿ⁄ZOQò[ŸJKõ›À€Z[W⁄Y
-Kà
-Bà]Xò\ŸKò]Y]
-€Z[W⁄Yú€XﬁW⁄Y[ù]W›ô\öYöYYãõŸôöXŸ\àã¬àú€XﬁW€ù[Xô\àéà€XﬁW€ù[Xô\ãú[àéà[ãôÿ›[Y[ù€Z\€X]⁄ÿ€€ôö\õYYéàÿ›[Y[ù€Z\€X]⁄àúôX\€€àéàô\]Y\›úôX\€€ãàJBà]Xò\ŸKò]Y]
-€Z[W⁄Yò]]€X]YŸX⁄\⁄[€ó‹ôXÿ[›[]Yãò€Z[\ÀX€‹[›ã¬àôX⁄\⁄[€àéàô\›[»ôX⁄\⁄[€àóKú^XXõWÿ[[›[ùéàô\›[»ú^XXõWÿ[[›[ùóKúôX\€€àéàô\›[»úôX\€€àóKàúù[W›ô\ú⁄[€àéàô\›[»úù[W›ô\ú⁄[€àóKò€Z[W›\Héàô\›[»ò€Z[W›\HóKú€XﬁWÿ€]\Ÿ\»éàô\›[»ú€XﬁWÿ€]\Ÿ\»óKàJBàô]\õà»ò€Z[W⁄Yéà€Z[W⁄Yú€XﬁW€ù[Xô\àéà€XﬁW€ù[Xô\ãú[àéà[ãôX⁄\⁄[€àéàô\›[»ôX⁄\⁄[€àóKú^XXõWÿ[[›[ùéàô\›[»ú^XXõWÿ[[›[ùó_BÇÇê\ôŸ]
-ãÿ\K€Y]öX‹»äBò\ﬁ[ò»YàY]öX‹ 
-HOàX›Çàõ›‹»H]Xò\ŸKò[
-î—SP’›]\À‹ôX]Yÿ]\]Yÿ]Y]öX‹◊⁄ú€€àîì”H€Z[\»äBàôXYHH‹õ›»õ‹àõ›»[àõ›‹»Yàõ›÷»ú›]\»óHOHúôXYHóBà\ò][€ú»H◊Bàõ‹àõ›»[àôXYNÇàûNÇà›\ùH]][YKôúõ€Z\€Ÿõ‹õX]
-õ›÷»ò‹ôX]Yÿ]óJBà[ôH]][YKôúõ€Z\€Ÿõ‹õX]
-õ›÷»ù\]Yÿ]óJBà\ò][€úÀò\[ô
-X^
-
-[ôH›\ù
-Kù›[‹ŸX€€ô 
-JJBà^Ÿ\
-\Q\úõ‹ãò[YQ\úõ‹äNÇà€€ù[ùYBàô]\õà¬àù›[éà[äõ›‹ Kú]Y]YYéà›[Jõ›÷»ú›]\»óHOHú]Y]YYàõ‹àõ›»[àõ›‹ KàúõÿŸ\‹⁄[ô»éà›[Jõ›÷»ú›]\»óHOHúõÿŸ\‹⁄[ô»àõ‹àõ›»[àõ›‹ KúôXYHéà[äôXYJKàôòZ[Yéà›[Jõ›÷»ú›]\»óHOHôòZ[Yàõ‹àõ›»[àõ›‹ Kàò]ô\òYŸW›\õò\õ›[ô‹ŸX€€ô»éàõ›[ô
-›[J\ò][€ú H»[ä\ò][€ú KJHYà\ò][€ú»[ŸHõ€ôKàBÇ
+
+class EvalClaimRequest(BaseModel):
+    claim_id: str = Field(min_length=1, max_length=64)
+    policy_number: str = Field(min_length=1, max_length=64)
+    files: list[str] = Field(min_length=1, max_length=40)
+    network: bool = True
+
+
+class NetworkStatusUpdate(BaseModel):
+    network_status: Literal["network", "non-network", "unknown"]
+
+
+class PolicyVerification(BaseModel):
+    policy_number: str = Field(min_length=1, max_length=64)
+    reason: str = Field(min_length=5, max_length=1000)
+    confirm_document_mismatch: bool = False
+
+
+class ClaimChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=1200)
+
+
+class ClaimChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=1000)
+    history: list[ClaimChatMessage] = Field(default_factory=list)
+
+
+class OfficerDecision(BaseModel):
+    decision: Literal["approve", "partial", "reject", "query"]
+    payable_amount: float = Field(ge=0)
+    reason: str = Field(min_length=5, max_length=1000)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=1, max_length=1024)
+
+
+@app.get("/auth/login", response_class=HTMLResponse)
+async def login_page() -> HTMLResponse:
+    prefix = settings.public_path_prefix
+    return HTMLResponse(f"""<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Officer sign in</title><style>body{{font:16px system-ui;background:#f3f6f9;color:#17293a;display:grid;place-items:center;min-height:100vh;margin:0}}.card{{width:min(390px,calc(100% - 40px));background:white;padding:28px;border:1px solid #dce4ec;border-radius:16px;box-shadow:0 10px 35px #18304712}}h1{{margin:0 0 8px;font-size:24px}}p{{color:#5e7182}}label{{display:block;margin:14px 0 6px;font-weight:600}}input,button{{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bccbd7;border-radius:8px;font:inherit}}button{{margin-top:18px;background:#126f67;color:white;border:0;font-weight:700;cursor:pointer}}#error{{color:#9d2e2e;min-height:1.2em}}</style><main class='card'><h1>Officer sign in</h1><p>Use your Starr claims workbench account.</p><form id='login'><label for='username'>Username</label><input id='username' autocomplete='username' required><label for='password'>Password</label><input id='password' type='password' autocomplete='current-password' required><button>Sign in</button><p id='error' role='alert'></p></form></main><script>document.querySelector('#login').addEventListener('submit',async e=>{{e.preventDefault();const error=document.querySelector('#error');error.textContent='';try{{const r=await fetch('{prefix}/auth/login',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{username:document.querySelector('#username').value,password:document.querySelector('#password').value}})}});if(!r.ok)throw new Error('Sign in failed. Check your account and try again.');location.assign('{prefix}/')}}catch(x){{error.textContent=x.message}}}})</script></html>""")
+
+
+@app.post("/auth/login")
+async def login(request: Request, payload: LoginRequest) -> JSONResponse:
+    client_key = (request.client.host if request.client else "unknown") + ":" + payload.username.strip().casefold()
+    now = time.monotonic()
+    with _LOGIN_FAILURES_LOCK:
+        start, count = _LOGIN_FAILURES.get(client_key, (now, 0))
+        if now - start >= 900:
+            start, count = now, 0
+        if count >= 10:
+            response = JSONResponse({"detail": "Too many sign-in attempts. Try again in 15 minutes."}, status_code=429)
+            response.headers["Retry-After"] = str(max(1, int(900 - (now - start))))
+            return response
+    user = auth_users.get(payload.username.strip().casefold())
+    valid = await asyncio.to_thread(verify_password, payload.password, user.password_hash if user else _DUMMY_PASSWORD_HASH)
+    if not user or not valid:
+        with _LOGIN_FAILURES_LOCK:
+            _LOGIN_FAILURES[client_key] = (start, count + 1)
+        return JSONResponse({"detail": "Invalid username or password"}, status_code=401)
+    with _LOGIN_FAILURES_LOCK:
+        _LOGIN_FAILURES.pop(client_key, None)
+    csrf = secrets.token_urlsafe(32)
+    token = issue_session(user.username, user.role, csrf, settings.session_signing_key or "")
+    response = JSONResponse({"username": user.username, "role": user.role})
+    response.set_cookie(SESSION_COOKIE, token, httponly=True, secure=settings.secure_cookies, samesite="strict", max_age=8 * 60 * 60, path="/")
+    response.set_cookie(CSRF_COOKIE, csrf, httponly=False, secure=settings.secure_cookies, samesite="strict", max_age=8 * 60 * 60, path="/")
+    return response
+
+
+@app.post("/auth/logout")
+async def logout() -> JSONResponse:
+    response = JSONResponse({"status": "signed out"})
+    response.delete_cookie(SESSION_COOKIE, path="/")
+    response.delete_cookie(CSRF_COOKIE, path="/")
+    return response
+
+
+@app.get("/auth/me")
+async def auth_me(request: Request) -> dict:
+    user = getattr(request.state, "user", None)
+    if not user:
+        return {"authenticated": not settings.auth_enabled, "role": "admin" if not settings.auth_enabled else None}
+    return {"authenticated": True, "username": user["sub"], "role": user["role"]}
+
+
+def _create_claim_job(claim_id: str, policy_number: str, files: list[dict], source: str, network_status: str = "unknown") -> str:
+    try:
+        _safe_claim_id(claim_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    policy_number = (policy_number or "").strip()
+    now = utc_now()
+    job_id = str(uuid.uuid4())
+    with closing(database.connect()) as connection:
+        with connection:
+            connection.execute(
+                "INSERT INTO claims(claim_id,policy_number,status,created_at,updated_at,source,network_status) VALUES(?,?,?,?,?,?,?) "
+                "ON CONFLICT(claim_id) DO UPDATE SET policy_number=excluded.policy_number,status='queued',updated_at=excluded.updated_at,source=excluded.source,network_status=excluded.network_status",
+                (claim_id, policy_number, "queued", now, now, source, network_status),
+            )
+            connection.execute("INSERT INTO jobs(job_id,claim_id,status,files_json,network_status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
+                               (job_id, claim_id, "queued", json.dumps(files), network_status, now, now))
+            connection.execute(
+                "INSERT INTO audit_events(claim_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
+                (claim_id, "claim_queued", source, json.dumps({"job_id": job_id, "file_count": len(files), "network_status": network_status}), now),
+            )
+    return job_id
+
+
+@app.get("/", response_class=HTMLResponse)
+async def workbench() -> HTMLResponse:
+    return HTMLResponse((WEB_DIR / "index.html").read_text(encoding="utf-8"))
+
+
+@app.get("/health")
+async def health() -> dict:
+    return {"status": "ok", "service": "starr-claims-copilot", "soap_configured": core.configured(), "eval_hook_enabled": settings.eval_hook_enabled}
+
+
+@app.post("/api/eval/claims", status_code=202)
+async def eval_claim(request: EvalClaimRequest) -> dict:
+    if not settings.eval_hook_enabled:
+        raise HTTPException(404, "Evaluation hook is disabled")
+    for file_url in request.files:
+        if not re.match(r"^https?://", file_url, re.I):
+            raise HTTPException(422, "Evaluation files must be HTTP or HTTPS URLs")
+    network_status = "network" if request.network else "non-network"
+    job_id = _create_claim_job(request.claim_id, request.policy_number, [{"url": url} for url in request.files], "eval-hook", network_status)
+    app.state.work_queue.put_nowait(job_id)
+    return {"status_url": f"{settings.public_path_prefix}/api/jobs/{job_id}"}
+
+
+@app.post("/api/claims", status_code=202)
+async def upload_claim(
+    claim_id: str = Form(""),
+    policy_number: str = Form(""),
+    files: list[UploadFile] = File(...),
+    network_status: Literal["network", "non-network", "unknown"] = Form("unknown"),
+) -> dict:
+    if not files or len(files) > 40:
+        raise HTTPException(422, "Upload between 1 and 40 claim files")
+    claim_id = (claim_id or "").strip() or f"STARR-{uuid.uuid4().hex[:10].upper()}"
+    policy_number = (policy_number or "").strip()
+    try:
+        _safe_claim_id(claim_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    upload_dir = settings.data_dir / "incoming" / claim_id / str(uuid.uuid4())
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    sources = []
+    maximum = settings.max_upload_mb * 1024 * 1024
+    try:
+        for index, upload in enumerate(files, 1):
+            filename = (upload.filename or "document").replace("\\", "/").rsplit("/", 1)[-1]
+            suffix = Path(filename).suffix.lower()
+            if suffix not in {".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}:
+                raise HTTPException(415, f"Unsupported document type for file {index}")
+            destination = upload_dir / f"{index:03d}-{filename}"
+            size = 0
+            with destination.open("wb") as output:
+                while chunk := await upload.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > maximum:
+                        raise HTTPException(413, f"File {index} exceeds {settings.max_upload_mb} MB")
+                    output.write(chunk)
+            sources.append({"path": str(destination.resolve()), "filename": filename})
+        job_id = _create_claim_job(claim_id, policy_number, sources, "officer-upload", network_status)
+    except BaseException:
+        shutil.rmtree(upload_dir, ignore_errors=True)
+        raise
+    app.state.work_queue.put_nowait(job_id)
+    return {"claim_id": claim_id, "status_url": f"/api/jobs/{job_id}"}
+
+
+def _job_response(job_id: str) -> dict:
+    job = database.one("SELECT * FROM jobs WHERE job_id=?", (job_id,))
+    if not job:
+        raise HTTPException(404, "Job not found")
+    result = None
+    if job["status"] == "ready":
+        claim = database.one("SELECT * FROM claims WHERE claim_id=?", (job["claim_id"],))
+        fields = json.loads(claim["fields_json"] or "{}")
+        result = {
+            "decision": claim["decision"],
+            "payable_amount": claim["payable_amount"],
+            "claim_type": json.loads(claim["policy_json"] or "{}").get("claim_type", "inpatient"),
+            "fields": {key: fields.get(key) for key in ("patient_name", "admission_date", "discharge_date", "diagnosis", "total_billed")},
+            "fraud_flags": json.loads(claim["fraud_json"] or "[]"),
+            "reason": claim["reason"],
+            "line_items": json.loads(claim["lines_json"] or "[]"),
+        }
+    return {"status": job["status"], "progress": job["progress"], "stage": job["stage"], "result": result, "error": job["error"]}
+
+
+@app.get("/api/jobs/{job_id}")
+async def job_status(job_id: str) -> dict:
+    return _job_response(job_id)
+
+
+@app.get("/api/claims")
+async def list_claims() -> dict:
+    rows = database.all("SELECT * FROM claims ORDER BY CASE status WHEN 'queued' THEN 0 WHEN 'processing' THEN 1 WHEN 'ready' THEN 2 ELSE 3 END, updated_at DESC")
+    items = []
+    for row in rows:
+        items.append({
+            "claim_id": row["claim_id"], "policy_number": row["policy_number"], "status": row["status"],
+            "decision": row["decision"], "payable_amount": row["payable_amount"], "billed_amount": row["billed_amount"],
+            "claim_type": json.loads(row["policy_json"] or "{}").get("claim_type", "inpatient"),
+            "created_at": row["created_at"], "updated_at": row["updated_at"], "fraud_flags": json.loads(row["fraud_json"] or "[]"),
+        })
+    return {"items": items}
+
+
+@app.get("/api/claims/{claim_id}")
+async def claim_detail(claim_id: str) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim:
+        raise HTTPException(404, "Claim not found")
+    documents = database.all("SELECT id,filename,page_count,sha256,created_at FROM documents WHERE claim_id=? ORDER BY id", (claim_id,))
+    events = database.all("SELECT event_type,actor,details_json,created_at FROM audit_events WHERE claim_id=? ORDER BY id", (claim_id,))
+    job = database.one("SELECT job_id,status,progress,stage,error FROM jobs WHERE claim_id=? ORDER BY created_at DESC LIMIT 1", (claim_id,))
+    return {
+        "claim_id": claim["claim_id"], "policy_number": claim["policy_number"], "status": claim["status"],
+        "decision": claim["decision"], "payable_amount": claim["payable_amount"], "billed_amount": claim["billed_amount"],
+        "claim_type": json.loads(claim["policy_json"] or "{}").get("claim_type", "inpatient"), "network_status": claim["network_status"],
+        "reason": claim["reason"], "fields": json.loads(claim["fields_json"] or "{}"),
+        "lines": json.loads(claim["lines_json"] or "[]"), "fraud_flags": json.loads(claim["fraud_json"] or "[]"),
+        "policy": json.loads(claim["policy_json"] or "{}"), "metrics": json.loads(claim["metrics_json"] or "{}"),
+        "soap_status": claim["soap_status"], "documents": [dict(row) for row in documents],
+        "job": dict(job) if job else None,
+        "audit": [{**dict(row), "details": json.loads(row["details_json"])} for row in events],
+    }
+
+
+@app.post("/api/claims/{claim_id}/chat")
+async def claim_chat(claim_id: str, request: ClaimChatRequest) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim:
+        raise HTTPException(404, "Claim not found")
+    if claim["status"] != "ready":
+        raise HTTPException(409, "Wait until document processing is complete before asking about this claim")
+
+    fields = json.loads(claim["fields_json"] or "{}")
+    lines = json.loads(claim["lines_json"] or "[]")
+    policy = json.loads(claim["policy_json"] or "{}")
+    references: dict[str, str] = {"C1": "Claim review summary"}
+    source_refs: dict[tuple[str, int], str] = {}
+
+    def document_reference(filename: str, page: int | None) -> str:
+        key = (filename, int(page or 1))
+        if key not in source_refs:
+            ref_id = f"D{len(source_refs) + 1}"
+            source_refs[key] = ref_id
+            references[ref_id] = f"{filename}, page {key[1]}"
+        return source_refs[key]
+
+    field_sources = fields.get("field_sources") or {}
+    visible_fields = {}
+    for name in ("admission_date", "discharge_date", "diagnosis", "total_billed", "printed_bill_total", "policy_number", "claim_reference"):
+        value = fields.get(name)
+        if value is None or str(value).strip() == "":
+            continue
+        # Do not send direct identity or policy identifiers to the chat model.
+        if name == "policy_number":
+            continue
+        source = field_sources.get(name) or {}
+        visible_fields[name] = {"value": value, "source_ref": document_reference(source.get("filename", "Claim document"), source.get("page", 1)) if source else "C1"}
+
+    visible_lines = []
+    for line in lines[:100]:
+        source = line.get("source") or {}
+        visible_lines.append({
+            "description": line.get("description"), "amount": line.get("amount"),
+            "payable_amount": line.get("payable_amount"), "reason": line.get("reason"),
+            "policy_clauses": line.get("policy_clauses", []),
+            "source_ref": document_reference(source.get("filename", "Claim document"), source.get("page", 1)) if source else "C1",
+        })
+
+    policy_clauses = []
+    for index, clause in enumerate(policy.get("citations", [])[:40], 1):
+        ref_id = f"P{index}"
+        number = str(clause.get("number", ""))
+        title = str(clause.get("title", ""))
+        references[ref_id] = f"Policy clause {number}{': ' + title if title else ''}"
+        policy_clauses.append({"reference": ref_id, "number": number, "title": title, "text": str(clause.get("text", ""))[:3000]})
+
+    context = {
+        "claim_type": json.loads(claim["policy_json"] or "{}").get("claim_type", "inpatient"),
+        "network_status": claim["network_status"], "suggested_decision": claim["decision"],
+        "payable_amount_inr": claim["payable_amount"], "billed_amount_inr": claim["billed_amount"],
+        "fields": visible_fields, "line_items": visible_lines,
+        "fraud_flags": json.loads(claim["fraud_json"] or "[]"),
+        "policy_clauses": policy_clauses,
+    }
+    try:
+        result = await answer_claim_question(
+            provider=settings.clause_llm_provider,
+            sarvam_api_key=settings.sarvam_api_key,
+            base_url=settings.clause_llm_base_url,
+            api_key=settings.clause_llm_api_key,
+            model=settings.clause_llm_model,
+            question=request.question.strip(),
+            history=[item.dict() for item in request.history[-10:]],
+            context=context,
+            references=references,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(503, "Claim chat is unavailable because its language service is not configured") from exc
+    except Exception as exc:
+        raise HTTPException(502, "Claim chat could not reach its language service. Review the claim facts and policy citations directly.") from exc
+    return result
+
+
+@app.post("/api/claims/{claim_id}/network")
+async def update_network_status(claim_id: str, request: NetworkStatusUpdate) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim or claim["status"] != "ready":
+        raise HTTPException(409, "Claim must finish processing before hospital network status can be set")
+    previous = claim["network_status"]
+    fields = json.loads(claim["fields_json"] or "{}")
+    lines = json.loads(claim["lines_json"] or "[]")
+    fraud_flags = json.loads(claim["fraud_json"] or "[]")
+    policy_state = json.loads(claim["policy_json"] or "{}")
+    from app.adjudication import adjudicate
+    result = adjudicate(
+        fields,
+        lines,
+        policy_state,
+        fraud_flags,
+        network_status=request.network_status,
+        day_care_indicated=bool(fields.get("day_care_indicated")),
+        rule_version_override=policy_state.get("rule_version"),
+    )
+    policy_state.update({
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"],
+        "claim_type_reason": result["claim_type_reason"], "network_status": result["network_status"],
+        "citations": result["citations"], "policy_clauses": result["policy_clauses"],
+    })
+    interpretation = None
+    interpretation_error = None
+    try:
+        interpretation = await interpret_clause_rationale(
+            base_url=settings.clause_llm_base_url,
+            api_key=settings.clause_llm_api_key,
+            model=settings.clause_llm_model,
+            decision=result,
+            plan=str(policy_state.get("plan") or "UNKNOWN"),
+            provider=settings.clause_llm_provider,
+            sarvam_api_key=settings.sarvam_api_key,
+        )
+    except Exception as exc:
+        interpretation_error = type(exc).__name__
+    policy_state["llm_interpretation"] = interpretation
+    now = utc_now()
+    database.execute(
+        "UPDATE claims SET network_status=?,lines_json=?,decision=?,payable_amount=?,billed_amount=?,reason=?,policy_json=?,updated_at=? WHERE claim_id=?",
+        (request.network_status, json.dumps(result["lines"], ensure_ascii=False), result["decision"], result["payable_amount"], result["billed_amount"], result["reason"], json.dumps(policy_state, ensure_ascii=False), now, claim_id),
+    )
+    database.audit(claim_id, "network_status_updated", "officer", {"previous": previous, "network_status": request.network_status})
+    database.audit(claim_id, "automated_decision_recalculated", "claims-copilot", {
+        "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"], "policy_clauses": result["policy_clauses"],
+        "llm_interpretation": interpretation, "llm_error": interpretation_error,
+    })
+    return {"claim_id": claim_id, "network_status": request.network_status, "claim_type": result["claim_type"], "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"]}
+
+
+@app.get("/api/documents/{document_id}")
+async def document_file(document_id: int) -> FileResponse:
+    document = database.one("SELECT filename,path FROM documents WHERE id=?", (document_id,))
+    if not document or not Path(document["path"]).is_file():
+        raise HTTPException(404, "Document not found")
+    return FileResponse(document["path"], filename=document["filename"])
+
+
+@app.post("/api/claims/{claim_id}/decision")
+async def officer_decision(claim_id: str, request: OfficerDecision) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim or claim["status"] != "ready":
+        raise HTTPException(409, "Claim must finish ingestion before an officer can decide")
+    policy_state = json.loads(claim["policy_json"] or "{}")
+    metrics = json.loads(claim["metrics_json"] or "{}")
+    known_plan = str(policy_state.get("plan") or "UNKNOWN").upper() in {"SMART", "FAMILY", "SENIOR"}
+    identity_warnings = tuple(metrics.get("warnings", []))
+    policy_identity_blocked = (
+        not str(claim["policy_number"] or "").strip()
+        or not known_plan
+        or any(warning.startswith((
+            "The entered policy number does not match",
+            "Core policy lookup unavailable",
+            "Policy number was not found",
+        )) for warning in identity_warnings)
+    )
+    if policy_identity_blocked and request.decision != "query":
+        raise HTTPException(409, "Policy identity or coverage is not verified. Send this claim back for review before making a payment decision.")
+    amount = 0.0 if request.decision == "reject" else round(request.payable_amount, 2)
+    if claim["billed_amount"] is not None and amount > float(claim["billed_amount"]) + 0.01:
+        raise HTTPException(422, "Payable amount cannot exceed total billed")
+    old_decision = {"decision": claim["decision"], "payable_amount": claim["payable_amount"]}
+    database.execute("UPDATE claims SET decision=?,payable_amount=?,reason=?,updated_at=? WHERE claim_id=?",
+                     (request.decision, amount, request.reason, utc_now(), claim_id))
+    database.audit(claim_id, "officer_decision", "officer", {"previous": old_decision, "decision": request.decision, "payable_amount": amount, "reason": request.reason, "rule_version": policy_state.get("rule_version")})
+    soap = {"status": "not-configured"}
+    if core.configured():
+        try:
+            submit = await core.submit_decision(claim_id, request.decision, amount, request.reason)
+            status = await core.get_claim_status(claim_id)
+            soap = {"reference_number": submit.get("ReferenceNumber"), "submit_status": submit.get("Status"), "reconciled_status": status.get("Status"), "reconciled_amount": status.get("PayableAmount")}
+            database.execute("UPDATE claims SET soap_status=? WHERE claim_id=?", (status.get("Status", submit.get("Status", "submitted")), claim_id))
+            database.audit(claim_id, "core_reconciled", "soap-adapter", soap)
+        except SoapError as exc:
+            database.execute("UPDATE claims SET soap_status='error' WHERE claim_id=?", (claim_id,))
+            database.audit(claim_id, "core_submission_failed", "soap-adapter", {"error": str(exc)[:400]})
+            soap = {"status": "error", "message": str(exc)}
+    return {"claim_id": claim_id, "decision": request.decision, "payable_amount": amount, "soap": soap}
+
+
+@app.post("/api/claims/{claim_id}/reconcile")
+async def reconcile_claim(claim_id: str) -> dict:
+    if not core.configured():
+        raise HTTPException(503, "SOAP core adapter is not configured")
+    try:
+        status = await core.get_claim_status(claim_id)
+    except SoapError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    database.execute("UPDATE claims SET soap_status=?,updated_at=? WHERE claim_id=?", (status.get("Status"), utc_now(), claim_id))
+    database.audit(claim_id, "core_reconciled", "soap-adapter", status)
+    return {"claim_id": claim_id, "core": status}
+
+
+@app.post("/api/claims/{claim_id}/policy")
+async def verify_policy(claim_id: str, request: PolicyVerification) -> dict:
+    claim = database.one("SELECT * FROM claims WHERE claim_id=?", (claim_id,))
+    if not claim or claim["status"] != "ready":
+        raise HTTPException(409, "Claim must finish document review before policy verification")
+    policy_number = request.policy_number.strip()
+    if not policy_number:
+        raise HTTPException(422, "Enter a policy number to verify")
+    if not core.configured():
+        raise HTTPException(503, "Policy lookup is unavailable; keep the claim in query")
+    fields = json.loads(claim["fields_json"] or "{}")
+    extracted_policy_number = str(fields.get("policy_number") or "").strip()
+    document_mismatch = bool(
+        extracted_policy_number
+        and extracted_policy_number.casefold() != policy_number.casefold()
+    )
+    if document_mismatch and not request.confirm_document_mismatch:
+        raise HTTPException(409, "The entered number differs from the document. Check the policy card and confirm the correct number before continuing.")
+    try:
+        policy = await core.get_policy(policy_number)
+    except SoapError as exc:
+        raise HTTPException(502, f"Policy lookup failed ({type(exc).__name__}); claim remains in query") from exc
+    plan = str(policy.get("plan") or "UNKNOWN").upper()
+    if plan not in {"SMART", "FAMILY", "SENIOR"}:
+        raise HTTPException(404, "The core did not find a covered policy; claim remains in query")
+    lines = json.loads(claim["lines_json"] or "[]")
+    fraud_flags = json.loads(claim["fraud_json"] or "[]")
+    from app.adjudication import adjudicate
+    result = adjudicate(
+        fields, lines, policy, fraud_flags,
+        network_status=claim["network_status"],
+        day_care_indicated=bool(fields.get("day_care_indicated")),
+    )
+    policy.update({
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"],
+        "claim_type_reason": result["claim_type_reason"], "network_status": result["network_status"],
+        "citations": result["citations"], "policy_clauses": result["policy_clauses"],
+    })
+    metrics = json.loads(claim["metrics_json"] or "{}")
+    metrics["warnings"] = [
+        warning for warning in metrics.get("warnings", [])
+        if not warning.startswith((
+            "The entered policy number does not match",
+            "Core policy lookup unavailable",
+            "Policy number was not found",
+        ))
+    ]
+    now = utc_now()
+    database.execute(
+        "UPDATE claims SET policy_number=?,decision=?,payable_amount=?,billed_amount=?,reason=?,policy_json=?,metrics_json=?,updated_at=? WHERE claim_id=?",
+        (policy_number, result["decision"], result["payable_amount"], result["billed_amount"], result["reason"], json.dumps(policy, ensure_ascii=False), json.dumps(metrics, ensure_ascii=False), now, claim_id),
+    )
+    database.audit(claim_id, "policy_identity_verified", "officer", {
+        "policy_number": policy_number, "plan": plan, "document_mismatch_confirmed": document_mismatch,
+        "reason": request.reason,
+    })
+    database.audit(claim_id, "automated_decision_recalculated", "claims-copilot", {
+        "decision": result["decision"], "payable_amount": result["payable_amount"], "reason": result["reason"],
+        "rule_version": result["rule_version"], "claim_type": result["claim_type"], "policy_clauses": result["policy_clauses"],
+    })
+    return {"claim_id": claim_id, "policy_number": policy_number, "plan": plan, "decision": result["decision"], "payable_amount": result["payable_amount"]}
+
+
+@app.get("/api/metrics")
+async def metrics() -> dict:
+    rows = database.all("SELECT status,created_at,updated_at,metrics_json FROM claims")
+    ready = [row for row in rows if row["status"] == "ready"]
+    durations = []
+    for row in ready:
+        try:
+            start = datetime.fromisoformat(row["created_at"])
+            end = datetime.fromisoformat(row["updated_at"])
+            durations.append(max(0, (end - start).total_seconds()))
+        except (TypeError, ValueError):
+            continue
+    return {
+        "total": len(rows), "queued": sum(row["status"] == "queued" for row in rows),
+        "processing": sum(row["status"] == "processing" for row in rows), "ready": len(ready),
+        "failed": sum(row["status"] == "failed" for row in rows),
+        "average_turnaround_seconds": round(sum(durations) / len(durations), 1) if durations else None,
+    }
+
