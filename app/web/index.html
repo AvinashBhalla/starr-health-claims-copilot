@@ -19,7 +19,7 @@
     .metric b { display:block; font-size:20px } .metric small { color:var(--muted); font-size:13px }
     .claim-row { padding:15px; border-bottom:1px solid #edf1f2; cursor:pointer } .claim-row:hover,.claim-row.active { background:#eaf6f4 }
     .rowtop { display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:15px } .rowbottom { margin-top:5px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px }
-    .badge { display:inline-flex; border-radius:20px; padding:4px 9px; font-size:12px; font-weight:700; background:#edf1f2; color:#53646a; white-space:nowrap }
+    .badge { display:inline-flex; border-radius:20px; padding:4px 9px; font-size:12px; font-weight:700; background:#edf1f2; color:#53646a; white-space:nowrap; text-transform:capitalize }
     .badge.queued,.badge.processing { color:#8c6100; background:var(--amber) } .badge.ready { color:#146a61; background:var(--mint) } .badge.failed,.badge.query { color:var(--red); background:#fdecea }
     .detail { min-width:0 } .detail-empty { min-height:380px; display:grid; place-items:center; color:var(--muted); text-align:center; padding:30px }
     .detail-head { padding:18px 20px; display:flex; align-items:start; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line) }
@@ -48,7 +48,7 @@
     table { width:100%; border-collapse:collapse; font-size:14px } th { color:var(--muted); text-align:left; font-weight:650 } th,td { padding:10px 8px; border-bottom:1px solid #edf1f2; vertical-align:top } td.money { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums }
     .reason { color:#4e6268; max-width:410px } .clauses { color:var(--teal); white-space:nowrap }
     .action { border:1px solid #cfe1df; background:#f7fbfa; padding:14px; border-radius:10px } .action-grid { display:grid; grid-template-columns:140px 160px 1fr auto; gap:9px; align-items:end }
-    input,select { width:100%; font:inherit; border:1px solid #cbd9dc; padding:11px 12px; min-height:44px; border-radius:7px; background:white } .control label,.control-label { display:block; font-size:14px; color:var(--muted); font-weight:600; margin-bottom:5px }
+    input,select { width:100%; font:inherit; border:1px solid #cbd9dc; padding:11px 12px; min-height:44px; border-radius:7px; background:white } select { appearance:none; padding-right:42px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2362747d' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:16px 16px } .control label,.control-label { display:block; font-size:14px; color:var(--muted); font-weight:600; margin-bottom:5px }
     .audit { max-height:210px; overflow:auto; border:1px solid var(--line); border-radius:8px } .audit-row { padding:10px 12px; border-bottom:1px solid #edf1f2; font-size:14px } .audit-row:last-child { border:0 }
     .notice { margin-top:10px; font-size:13px; color:var(--muted) } .toast { position:fixed; right:20px; bottom:20px; background:#123e42; color:white; padding:12px 15px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none }
     @media(max-width:1120px) { .review-layout { grid-template-columns:minmax(0,1fr) } .review-side { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start } }
@@ -56,7 +56,7 @@
   </style>
 </head>
 <body>
-  <header><div><strong>STARR HEALTH</strong> <span>Claims Copilot · Officer Workbench</span></div><div style="display:flex;align-items:center;gap:14px"><span id="health">Connecting…</span><button id="signout" class="secondary" type="button" hidden>Sign out</button></div></header>
+  <header><div><strong>STARR HEALTH</strong></div><button id="signout" class="secondary" type="button" hidden>Sign out</button></header>
   <main>
     <aside class="card queue">
       <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><button class="secondary" id="refresh">Refresh</button></div>
@@ -64,12 +64,12 @@
       <div id="queue-list"></div>
       <div style="padding:13px 15px;border-top:1px solid var(--line)">
         <h3 style="margin-bottom:5px">New claim</h3>
-        <div class="subtle" style="margin-bottom:12px">Add the hospital bill and other papers. We’ll create a tracking number and read the policy number from the files when possible.</div>
+        <div class="subtle" style="margin-bottom:12px">Add the hospital bill and other papers. We’ll create a tracking number and read the policy number from the files when possible. Confirm the policy number before a payment decision.</div>
         <form id="upload-form">
-          <label class="control-label" for="claim-ref">Claim number <span class="subtle">(optional)</span></label>
-          <input id="claim-ref" name="claim_id" placeholder="Enter claim number if you have it" style="margin-bottom:10px">
-          <label class="control-label" for="policy-ref">Policy number <span class="subtle">(optional)</span></label>
-          <input id="policy-ref" name="policy_number" placeholder="We’ll try to read it from the papers" style="margin-bottom:10px">
+          <label class="control-label" for="claim-ref">Claim reference <span class="subtle">(optional)</span></label>
+          <input id="claim-ref" name="claim_id" placeholder="Optional: reference printed on the papers" style="margin-bottom:10px">
+          <label class="control-label" for="policy-ref">Policy number <span class="subtle">(if known)</span></label>
+          <input id="policy-ref" name="policy_number" placeholder="Leave blank if it’s on the papers" style="margin-bottom:10px">
           <label class="control-label" for="network-status">Hospital network</label>
           <select id="network-status" name="network_status" aria-label="Hospital network status" style="margin-bottom:10px"><option value="unknown">I’m not sure</option><option value="network">Network hospital</option><option value="non-network">Non-network hospital</option></select>
           <label class="control-label" for="claim-files">Documents <span class="subtle">(PDFs or photos; select more than one)</span></label>
@@ -90,10 +90,9 @@
     const money = value => value == null ? "—" : "₹" + Number(value).toLocaleString("en-IN", {maximumFractionDigits:2});
     const toast = message => { const el=document.querySelector('#toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2600); };
     async function api(url, options = {}) { const request={...options,headers:new Headers(options.headers||{})}; if(request.method&&['POST','PUT','PATCH','DELETE'].includes(request.method.toUpperCase())) { const csrf=document.cookie.split('; ').find(item=>item.startsWith('starr_csrf='))?.split('=').slice(1).join('='); if(csrf) request.headers.set('X-CSRF-Token',decodeURIComponent(csrf)); } const response=await fetch(pathFor(url),request); if(response.status===401) { location.assign(pathFor('/auth/login')); throw new Error('Please sign in again.'); } if(!response.ok) { let text=await response.text(); try { text=JSON.parse(text).detail || text } catch {} throw new Error(text) } return response.json(); }
-    async function setupAuth() { const state=await api('/auth/me'); currentRole=state.role||'admin'; if(state.username) { document.querySelector('#health').textContent=`Signed in · ${state.role}`; const button=document.querySelector('#signout'); button.hidden=false; button.onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.assign(pathFor('/auth/login'))}catch(error){toast(error.message)}}; } if(!['reviewer','admin'].includes(currentRole)) document.querySelector('#upload-form').style.display='none'; }
+    async function setupAuth() { const state=await api('/auth/me'); currentRole=state.role||'admin'; if(state.username) { const button=document.querySelector('#signout'); button.hidden=false; button.onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.assign(pathFor('/auth/login'))}catch(error){toast(error.message)}}; } if(!['reviewer','admin'].includes(currentRole)) document.querySelector('#upload-form').style.display='none'; }
     async function refresh() {
-      const [queue, metrics, health] = await Promise.all([api('/api/claims'),api('/api/metrics'),api('/health')]);
-      document.querySelector('#health').textContent = health.soap_configured ? 'Core connected · officer confirmation required' : 'Local mode · SOAP credentials not configured';
+      const [queue, metrics] = await Promise.all([api('/api/claims'),api('/api/metrics')]);
       document.querySelector('#queue-count').textContent = `${queue.items.length} claims`;
       document.querySelector('#metrics').innerHTML = `<div class="metric"><b>${metrics.queued+metrics.processing}</b><small>In flight</small></div><div class="metric"><b>${metrics.ready}</b><small>Ready</small></div><div class="metric"><b>${metrics.failed}</b><small>Failed</small></div>`;
       document.querySelector('#queue-list').innerHTML = queue.items.map(item => `<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(item.status)}</span></div><div class="rowbottom"><span>${esc(item.policy_number||'Policy number needs review')} · ${esc(item.claim_type||'inpatient')}</span><span>${item.decision ? `${esc(item.decision)} · ${money(item.payable_amount)}` : (item.fraud_flags?.length ? '⚠ Review signal' : '')}</span></div></div>`).join('') || '<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
@@ -124,8 +123,11 @@
       const linePayable=itemLines.reduce((sum,line)=>sum+Number(line.payable_amount||0),0);
       const amountAlert=amountMismatch?`<div class="review-alert"><strong>Hold: bill totals do not match</strong>Printed bill total ${money(printedTotal)}; itemized charges ${money(itemizedTotal)}. Check the bill before approving a payment.</div>`:'';
       const flagAlert=flags?`<div class="review-alert"><strong>Needs officer review</strong>${flags}</div>`:'';
-      const allAlerts=amountAlert+(!amountMismatch?flagAlert:'');
-      const issuePresent=qualityFlags.size>0;
+      const exclusionFlags=c.fields?.policy_exclusion_flags||[];
+      const m3ExclusionAlert=exclusionFlags.length?`<div class="review-alert"><strong>Check possible policy exclusion</strong>The documents mention ${exclusionFlags.map(flag=>esc(flag.replaceAll('_',' '))).join(', ')}. The suggested amount is held at zero until an officer checks clause 5.2.</div>`:'';
+      const m7DaycareAlert=c.policy.rule_version==='rules-v2'&&c.claim_type==='daycare'?'<div class="review-alert"><strong>Confirm day-care eligibility</strong>The supplied policy refers to an Annexure II procedure list that was not included. Check the treatment against the current list before approving.</div>':'';
+      const allAlerts=amountAlert+(!amountMismatch?flagAlert:'')+m3ExclusionAlert+m7DaycareAlert;
+      const issuePresent=qualityFlags.size>0||exclusionFlags.length>0;
       detail.innerHTML=`<div class="detail-head"><div><h1>${esc(c.claim_id)}</h1><div class="subtle">${esc(c.policy.member_name||'Member not confirmed')} · Policy ${esc(c.policy_number)} · ${esc(c.policy.plan||'Plan lookup unavailable')}</div><div style="margin-top:6px"><span class="badge">${esc(c.claim_type||'inpatient')}</span> <span class="subtle">${esc(c.policy.claim_type_reason||'')}</span>${c.policy.rule_version==='rules-v2'?'<span class="rule-tag">M7 rules active</span>':''}</div></div><div style="text-align:right"><span class="badge decision-pill ${esc(c.decision)}">Suggested: ${esc(c.decision)}</span><div class="summary-amount">${money(c.payable_amount)}</div><div class="subtle">Suggested payable · billed ${money(c.billed_amount)}</div></div></div>
         <div class="detail-body"><div class="review-layout"><div class="review-main">
         <section class="section"><h2>Claim details</h2><div class="fields">${sourceFields.map(([key,label])=>`<div class="field"><label>${label}</label><div>${sourceLink(key,c)}</div></div>`).join('')}</div>${allAlerts}${c.metrics?.warnings?.map(w=>`<div class="review-alert"><strong>Processing note</strong>${esc(w)}</div>`).join('')||''}</section>
@@ -143,7 +145,7 @@
       networkForm.onsubmit=async event=>{event.preventDefault();try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/network`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({network_status:networkForm.elements.network_status.value})});toast(`Status updated · ${money(result.payable_amount)} payable`);await refresh()}catch(error){toast(error.message)}};
       decisionForm.elements.decision.value=issuePresent?'query':(c.decision||'query');
       const submitButton=decisionForm.querySelector('button[type="submit"]');
-      if(issuePresent && decisionForm.elements.decision.value==='query') decisionForm.elements.reason.value=amountMismatch?'Hold for officer review: printed total does not match itemized charges.':'Hold for officer review: quality signal needs resolution.';
+      if(issuePresent && decisionForm.elements.decision.value==='query') decisionForm.elements.reason.value=amountMismatch?'Hold for officer review: printed total does not match itemized charges.':exclusionFlags.length?'Hold for officer review: possible clause 5.2 exclusion needs confirmation.':'Hold for officer review: quality signal needs resolution.';
       const syncDecisionAction=()=>{ const query=decisionForm.elements.decision.value==='query'; submitButton.textContent=query?'Send query to core':'Confirm and submit'; submitButton.disabled=!['approver','admin'].includes(currentRole)||(issuePresent&&!query); };
       decisionForm.elements.decision.onchange=()=>{ if(decisionForm.elements.decision.value==='reject') decisionForm.elements.payable_amount.value=0; syncDecisionAction(); };
       syncDecisionAction();
@@ -157,3 +159,4 @@
   </script>
 </body>
 </html>
+
