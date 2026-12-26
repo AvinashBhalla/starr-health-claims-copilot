@@ -60,7 +60,8 @@ def test_sarvam_sdk_call_uses_v2_and_returns_only_allowed_citations(monkeypatch)
     request = calls["request"]
     user_message = json.loads(request["messages"][1]["content"])
     assert request["model"] == "sarvam-105b"
-    assert request["response_format"] == {"type": "json_object"}
+    assert request["response_format"]["type"] == "json_schema"
+    assert request["response_format"]["json_schema"]["schema"]["properties"]["citations"]["items"]["enum"] == ["5.1"]
     assert calls["key"] == "test-only-secret"
     assert "private OCR text" not in request["messages"][1]["content"]
     assert "description" not in user_message["line_items"][0]
