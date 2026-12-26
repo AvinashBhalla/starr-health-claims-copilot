@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 from typing import Any
 
 import httpx
@@ -32,7 +33,12 @@ def _validated_interpretation(parsed: dict[str, Any], allowed: dict[str, str]) -
     raw_citations = parsed.get("citations", [])
     if not isinstance(raw_citations, list):
         raw_citations = []
-    citations = list(dict.fromkeys(str(item) for item in raw_citations if str(item) in allowed))
+    canonical = {re.sub(r"^(?:clause\s*|§\s*)", "", number.strip(), flags=re.IGNORECASE).rstrip("."): number for number in allowed}
+    citations = []
+    for item in raw_citations:
+        normalized = re.sub(r"^(?:clause\s*|§\s*)", "", str(item).strip(), flags=re.IGNORECASE).rstrip(".")
+        if normalized in canonical and canonical[normalized] not in citations:
+            citations.append(canonical[normalized])
     summary = parsed.get("summary", "")
     if not isinstance(summary, str):
         summary = ""
