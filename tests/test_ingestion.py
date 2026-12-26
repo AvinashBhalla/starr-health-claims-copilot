@@ -78,6 +78,22 @@ def test_policy_and_claim_references_are_extracted_with_page_sources(tmp_path, m
     assert result["field_sources"]["claim_reference"] == {"filename": "member-card.pdf", "page": 2}
 
 
+def test_explicit_clause_5_2_text_is_flagged_for_officer_review(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingestion, "document_pages", lambda path: [{
+        "page": 1,
+        "page_type": "discharge",
+        "text": "Discharge summary. Cosmetic treatment. Self-inflicted injury. Treatment outside India.",
+        "source_kind": "pdf",
+        "filename": path.name,
+    }])
+
+    result = ingestion.extract_claim([tmp_path / "discharge.pdf"])
+
+    assert set(result["fields"]["policy_exclusion_flags"]) == {
+        "cosmetic_treatment", "self_inflicted_injury", "treatment_outside_india",
+    }
+
+
 def test_sarvam_ocr_pages_keep_page_numbers_confidence_and_classification(tmp_path, monkeypatch):
     image_block = {"text": "Discharge summary\nPatient Name: Demo Member", "reading_order": 1, "confidence": 0.91}
     page = {"page_num": 1, "blocks": [image_block]}
@@ -160,4 +176,5 @@ Grand total 103900
     assert "total_mismatch" in flags
     assert result["payable_amount"] == 51_300
     assert result["decision"] == "query"
+
 
