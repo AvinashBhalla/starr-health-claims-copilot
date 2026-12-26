@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import math
+import mimetypes
 import os
 import re
 import threading
+import time
+import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -95,15 +98,107 @@ def _extract_image(path: Path) -> list[tuple[str, str]]:
         return [(_tesseract_image(image.convert("RGB")).strip(), "image")]
 
 
+def _sarvam_document_pages(path: Path, content_type: str = "mixed") -> list[dict[str, Any]]:
+    api_key = os.getenv("SARVAM_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("SARVAM_API_KEY is not configured")
+    try:
+        from sarvamai import SarvamAI
+    except ImportError as exc:
+        raise RuntimeError("Sarvam OCR SDK is not installed") from exc
+
+    client = SarvamAI(api_subscription_key=api_key)
+    suffix = path.suffix.lower()
+    mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    chunks: list[tuple[Path, int]] = []
+    with tempfile.TemporaryDirectory(prefix="starr-sarvam-") as temporary:
+        if suffix == ".pdf":
+            source = fitz.open(path)
+            try:
+                for start in range(0, source.page_count, 20):
+                    chunk = fitz.open()
+                    chunk.insert_pdf(source, from_page=start, to_page=min(start + 19, source.page_count - 1))
+                    chunk_path = Path(temporary) / f"{start + 1:04d}.pdf"
+                    chunk.save(chunk_path)
+                    chunk.close()
+                    chunks.append((chunk_path, start))
+            finally:
+                source.close()
+        else:
+            chunks.append((path, 0))
+
+        result_pages: list[dict[str, Any]] = []
+        for chunk_path, page_offset in chunks:
+            with chunk_path.open("rb") as handle:
+                job = client.doc_ai.parse(
+                    file=[(chunk_path.name, handle, mime)],
+                    language="hi-IN",
+                    content_type=content_type,
+                    output_format="json",
+                )
+            deadline = time.monotonic() + 240
+            while str(job.status).lower() not in {"completed", "partially_completed", "failed", "rejected"}:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Sarvam OCR job timed out")
+                time.sleep(2)
+                job = client.doc_ai.get_status(job_id=job.job_id)
+            if str(job.status).lower() not in {"completed", "partially_completed"}:
+                raise RuntimeError(f"Sarvam OCR job ended with {job.status}")
+            result = client.doc_ai.get_results(job_id=job.job_id)
+            documents = _sarvam_value(result, "documents") or []
+            if not documents:
+                raise RuntimeError("Sarvam OCR returned no document")
+            for page in _sarvam_value(documents[0], "pages") or []:
+                blocks = sorted(_sarvam_value(page, "blocks") or [], key=lambda item: _sarvam_value(item, "reading_order", 0))
+                text = "\n".join(str(_sarvam_value(block, "text", "")).strip() for block in blocks if str(_sarvam_value(block, "text", "")).strip())
+                confidences = [float(value) for block in blocks if (value := _sarvam_value(block, "confidence")) is not None]
+                result_pages.append({
+                    "page": page_offset + int(_sarvam_value(page, "page_num", len(result_pages) + 1)),
+                    "text": text,
+                    "source_kind": "pdf" if suffix == ".pdf" else "image",
+                    "filename": path.name,
+                    "ocr_engine": "sarvam-document-ai",
+                    "ocr_confidence": round(sum(confidences) / len(confidences), 4) if confidences else None,
+                })
+        return result_pages
+
+
+def _sarvam_value(value: Any, key: str, default: Any = None) -> Any:
+    return value.get(key, default) if isinstance(value, dict) else getattr(value, key, default)
+
+
 def document_pages(path: Path) -> list[dict[str, Any]]:
     suffix = path.suffix.lower()
+    engine_choice = os.getenv("OCR_ENGINE", "auto").strip().lower()
+    use_sarvam = engine_choice == "sarvam" or (engine_choice == "auto" and bool(os.getenv("SARVAM_API_KEY", "").strip()))
+    if use_sarvam:
+        try:
+            raw = _sarvam_document_pages(path)
+            result = []
+            for page in raw:
+                lowered = page["text"].lower()
+                scores = {category: sum(term in lowered for term in terms) for category, terms in DOC_KEYWORDS.items()}
+                result.append({**page, "page_type": max(scores, key=scores.get) if max(scores.values(), default=0) else "other"})
+            return result
+        except Exception as exc:
+            if engine_choice == "sarvam":
+                detail = "SARVAM_API_KEY is not configured" if not os.getenv("SARVAM_API_KEY", "").strip() else f"Sarvam OCR unavailable ({type(exc).__name__})"
+                return [{"page": 1, "page_type": "other", "text": "", "source_kind": "pdf" if suffix == ".pdf" else "image", "filename": path.name, "ocr_engine": "sarvam-document-ai", "ocr_warning": f"{detail}."}]
+            warning = f"Sarvam OCR unavailable ({type(exc).__name__}); local OCR fallback used."
+        else:
+            warning = None
+    else:
+        warning = None
     raw_pages = _extract_pdf(path) if suffix == ".pdf" else _extract_image(path) if suffix in {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"} else [("", "unsupported")]
     result = []
     for index, (text, kind) in enumerate(raw_pages, 1):
         lowered = text.lower()
         scores = {category: sum(term in lowered for term in terms) for category, terms in DOC_KEYWORDS.items()}
         page_type = max(scores, key=scores.get) if max(scores.values(), default=0) else "other"
-        result.append({"page": index, "page_type": page_type, "text": text, "source_kind": kind, "filename": path.name})
+        page = {"page": index, "page_type": page_type, "text": text, "source_kind": kind, "filename": path.name, "ocr_engine": "tesseract/rapidocr"}
+        if warning:
+            page["ocr_warning"] = warning
+        result.append(page)
     return result
 
 
@@ -435,7 +530,6 @@ def extract_claim(files: list[Path]) -> dict[str, Any]:
         "day_care_indicated": day_care_indicated,
         "pages": [{k: v for k, v in page.items() if k not in {"text", "source_kind"}} | {"text_excerpt": page["text"][:300]} for page in pages],
         "raw_page_text": [{"filename": page["filename"], "page": page["page"], "text": page["text"]} for page in pages],
-        "ocr_warnings": ["OCR engine unavailable or returned no text for one or more scanned pages. Install Tesseract with English and Hindi language data." for page in pages if page["source_kind"] in {"pdf", "image"} and not page["text"]],
+        "ocr_warnings": [page["ocr_warning"] for page in pages if page.get("ocr_warning")] + ["OCR engine unavailable or returned no text for one or more scanned pages. Install Tesseract with English and Hindi language data." for page in pages if page["source_kind"] in {"pdf", "image"} and not page["text"]],
     }
-
 
