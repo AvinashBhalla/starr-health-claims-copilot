@@ -9,14 +9,23 @@
     * { box-sizing:border-box } body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif }
     header { background:#103940; color:white; padding:18px 26px; display:flex; align-items:center; justify-content:space-between }
     header strong { font-size:18px; letter-spacing:.02em } header span { color:#b7d6d3; font-size:14px }
-    main { max-width:1500px; margin:auto; padding:24px; display:grid; grid-template-columns:380px 1fr; gap:20px }
+    main { max-width:1500px; margin:auto; padding:24px; display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start }
     .card { background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 16px #183d4408 }
-    .queue { overflow:hidden } .card-head { padding:15px 17px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center }
+    .queue { position:sticky; top:12px; height:calc(100vh - 24px); min-height:0; overflow:hidden; display:grid; grid-template-rows:auto auto minmax(120px,1fr) auto }
+    .card-head { padding:15px 17px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center }
     h1,h2,h3,p { margin:0 } h1 { font-size:20px } h2 { font-size:18px } h3 { font-size:16px }
     .subtle { color:var(--muted); font-size:14px } button { cursor:pointer; border:0; background:var(--teal); color:white; border-radius:7px; padding:10px 14px; min-height:42px; font:inherit; font-weight:650 }
     button.secondary { color:var(--teal); background:var(--mint) } button:disabled { opacity:.5; cursor:default }
     .metrics { display:flex; gap:10px; padding:14px; border-bottom:1px solid var(--line) } .metric { flex:1; background:#f5f8f8; padding:11px; border-radius:8px; text-align:center }
     .metric b { display:block; font-size:20px } .metric small { color:var(--muted); font-size:13px }
+    #queue-list { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable }
+    .queue-intake { min-height:0; overflow:hidden; border-top:1px solid var(--line) }
+    .queue-intake[open] { max-height:min(38vh,360px); overflow-y:auto; overscroll-behavior:contain }
+    .queue-intake summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 15px }
+    .queue-intake summary::-webkit-details-marker { display:none }
+    .queue-intake summary::after { content:"+"; color:var(--teal); font-size:22px; line-height:1; font-weight:500 }
+    .queue-intake[open] summary::after { content:"−" }
+    .queue-intake-body { padding:0 15px 13px }
     .claim-row { padding:15px; border-bottom:1px solid #edf1f2; cursor:pointer } .claim-row:hover,.claim-row.active { background:#eaf6f4 }
     .rowtop { display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:15px } .rowbottom { margin-top:5px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px }
     .badge { display:inline-flex; border-radius:20px; padding:4px 9px; font-size:12px; font-weight:700; background:#edf1f2; color:#53646a; white-space:nowrap; text-transform:capitalize }
@@ -57,7 +66,7 @@
     .chat-input-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center } .chat-input-row input { min-width:0 } .chat-error { color:var(--red); font-size:13px; margin-top:6px }
     .notice { margin-top:10px; font-size:13px; color:var(--muted) } .toast { position:fixed; right:20px; bottom:20px; background:#123e42; color:white; padding:12px 15px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none }
     @media(max-width:1120px) { .review-layout { grid-template-columns:minmax(0,1fr) } .review-side { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start } }
-    @media(max-width:900px) { main { grid-template-columns:1fr } .fields { grid-template-columns:repeat(2,1fr) } .review-side { grid-template-columns:1fr } .action-grid { grid-template-columns:1fr 1fr } }
+    @media(max-width:900px) { main { grid-template-columns:1fr } .queue { position:static; height:min(72vh,720px); min-height:380px } .fields { grid-template-columns:repeat(2,1fr) } .review-side { grid-template-columns:1fr } .action-grid { grid-template-columns:1fr 1fr } }
   </style>
 </head>
 <body>
@@ -67,8 +76,9 @@
       <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><button class="secondary" id="refresh">Refresh</button></div>
       <div class="metrics" id="metrics"></div>
       <div id="queue-list"></div>
-      <div style="padding:13px 15px;border-top:1px solid var(--line)">
-        <h3 style="margin-bottom:5px">New claim</h3>
+      <details class="queue-intake">
+        <summary><h3>New claim</h3><span class="subtle">Add documents</span></summary>
+        <div class="queue-intake-body">
         <div class="subtle" style="margin-bottom:12px">Add the hospital bill and other papers. We’ll create a tracking number and read the policy number from the files when possible. Confirm the policy number before a payment decision.</div>
         <form id="upload-form">
           <label class="control-label" for="claim-ref">Claim reference <span class="subtle">(optional)</span></label>
@@ -81,7 +91,8 @@
           <input id="claim-files" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp" required style="margin-bottom:10px">
           <button type="submit">Add claim for review</button>
         </form>
-      </div>
+        </div>
+      </details>
     </aside>
     <section class="card detail" id="detail"><div class="detail-empty"><div><h2>Select a claim to review</h2><p style="margin-top:6px">Choose a claim in the list to see its papers and suggested amount. Check the details before sending a decision.</p></div></div></section>
   </main>
@@ -110,7 +121,9 @@
       const [queue, metrics] = await Promise.all([api('/api/claims'),api('/api/metrics')]);
       document.querySelector('#queue-count').textContent = `${queue.items.length} claims`;
       document.querySelector('#metrics').innerHTML = `<div class="metric"><b>${metrics.queued+metrics.processing}</b><small>In flight</small></div><div class="metric"><b>${metrics.ready}</b><small>Ready</small></div><div class="metric"><b>${metrics.failed}</b><small>Failed</small></div>`;
-      document.querySelector('#queue-list').innerHTML = queue.items.map(item => `<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(initialCap(item.status))}</span></div><div class="rowbottom"><span>${esc(item.policy_number||'Policy number needs review')} · ${esc(initialCap(item.claim_type||'inpatient'))}</span><span>${item.decision ? `${esc(initialCap(item.decision))} · ${money(item.payable_amount)}` : (item.fraud_flags?.length ? '⚠ Review signal' : '')}</span></div></div>`).join('') || '<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
+      const queueList=document.querySelector('#queue-list'); const queueScrollTop=queueList.scrollTop;
+      queueList.innerHTML = queue.items.map(item => `<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(initialCap(item.status))}</span></div><div class="rowbottom"><span>${esc(item.policy_number||'Policy number needs review')} · ${esc(initialCap(item.claim_type||'inpatient'))}</span><span>${item.decision ? `${esc(initialCap(item.decision))} · ${money(item.payable_amount)}` : (item.fraud_flags?.length ? '⚠ Review signal' : '')}</span></div></div>`).join('') || '<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
+      queueList.scrollTop=queueScrollTop;
       document.querySelectorAll('.claim-row').forEach(el => el.onclick=()=>openClaim(el.dataset.id));
       if(selectedClaim) { const present=queue.items.some(item=>item.claim_id===selectedClaim); if(present) await renderDetail(selectedClaim); }
     }
@@ -185,9 +198,10 @@
       document.querySelector('#reconcile')?.addEventListener('click',async()=>{try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/reconcile`,{method:'POST'});toast(`Core status ${result.core.Status||'updated'}`);await refresh()}catch(error){toast(error.message)}});
     }
     document.querySelector('#refresh').onclick=()=>refresh().catch(error=>toast(error.message));
-    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;uploadForm.reset();await refresh()}catch(error){toast(error.message)}};
+    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;uploadForm.reset();uploadForm.closest('.queue-intake').open=false;await refresh()}catch(error){toast(error.message)}};
     setupAuth().then(()=>refresh()).catch(error=>toast(error.message));
     setInterval(()=>{if(!pauseAutoRefresh())refresh().catch(()=>{})},4000);
   </script>
 </body>
 </html>
+
