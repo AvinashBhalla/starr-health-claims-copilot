@@ -12,20 +12,24 @@
     main { max-width:1500px; margin:auto; padding:24px; display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:start }
     .card { background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 16px #183d4408 }
     .queue { position:sticky; top:12px; height:calc(100vh - 24px); min-height:0; overflow:hidden; display:grid; grid-template-rows:auto auto minmax(120px,1fr) auto }
-    .card-head { padding:15px 17px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center }
+    .card-head { padding:15px 17px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px }
+    .queue-actions { display:flex; align-items:center; gap:8px; flex:0 0 auto }
+    .queue-actions button { padding:9px 10px; white-space:nowrap }
     h1,h2,h3,p { margin:0 } h1 { font-size:20px } h2 { font-size:18px } h3 { font-size:16px }
     .subtle { color:var(--muted); font-size:14px } button { cursor:pointer; border:0; background:var(--teal); color:white; border-radius:7px; padding:10px 14px; min-height:42px; font:inherit; font-weight:650 }
     button.secondary { color:var(--teal); background:var(--mint) } button:disabled { opacity:.5; cursor:default }
     .metrics { display:flex; gap:10px; padding:14px; border-bottom:1px solid var(--line) } .metric { flex:1; background:#f5f8f8; padding:11px; border-radius:8px; text-align:center }
     .metric b { display:block; font-size:20px } .metric small { color:var(--muted); font-size:13px }
     #queue-list { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable }
-    .queue-intake { min-height:0; overflow:hidden; border-top:1px solid var(--line) }
-    .queue-intake[open] { max-height:min(38vh,360px); overflow-y:auto; overscroll-behavior:contain }
-    .queue-intake summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 15px }
-    .queue-intake summary::-webkit-details-marker { display:none }
-    .queue-intake summary::after { content:"+"; color:var(--teal); font-size:22px; line-height:1; font-weight:500 }
-    .queue-intake[open] summary::after { content:"−" }
-    .queue-intake-body { padding:0 15px 13px }
+    dialog.claim-dialog { width:min(520px,calc(100vw - 32px)); max-width:none; max-height:90vh; border:1px solid var(--line); border-radius:14px; padding:0; color:var(--ink); background:white; box-shadow:0 24px 70px #10282e55 }
+    dialog.claim-dialog::backdrop { background:#10282e99; backdrop-filter:blur(2px) }
+    .dialog-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:17px 20px; border-bottom:1px solid var(--line) }
+    .dialog-head h2 { margin-bottom:3px }
+    .dialog-close { flex:0 0 auto }
+    .dialog-body { max-height:calc(90vh - 77px); overflow-y:auto; overscroll-behavior:contain; padding:17px 20px 20px }
+    .dialog-intro { margin-bottom:14px }
+    .dialog-body input,.dialog-body select { margin-bottom:10px }
+    .dialog-body input[type="file"] { padding:8px; min-height:44px }
     .claim-row { padding:15px; border-bottom:1px solid #edf1f2; cursor:pointer } .claim-row:hover,.claim-row.active { background:#eaf6f4 }
     .rowtop { display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:15px } .rowbottom { margin-top:5px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px }
     .badge { display:inline-flex; border-radius:20px; padding:4px 9px; font-size:12px; font-weight:700; background:#edf1f2; color:#53646a; white-space:nowrap; text-transform:capitalize }
@@ -73,29 +77,29 @@
   <header><div><strong>STARR HEALTH</strong></div><button id="signout" class="secondary" type="button" hidden>Sign out</button></header>
   <main>
     <aside class="card queue">
-      <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><button class="secondary" id="refresh">Refresh</button></div>
+      <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><div class="queue-actions"><button class="secondary" id="new-claim" type="button">New claim</button><button class="secondary" id="refresh" type="button">Refresh</button></div></div>
       <div class="metrics" id="metrics"></div>
       <div id="queue-list"></div>
-      <details class="queue-intake">
-        <summary><h3>New claim</h3><span class="subtle">Add documents</span></summary>
-        <div class="queue-intake-body">
-        <div class="subtle" style="margin-bottom:12px">Add the hospital bill and other papers. We’ll create a tracking number and read the policy number from the files when possible. Confirm the policy number before a payment decision.</div>
-        <form id="upload-form">
-          <label class="control-label" for="claim-ref">Claim reference <span class="subtle">(optional)</span></label>
-          <input id="claim-ref" name="claim_id" placeholder="Reference printed on the papers" style="margin-bottom:10px">
-          <label class="control-label" for="policy-ref">Policy number <span class="subtle">(if known)</span></label>
-          <input id="policy-ref" name="policy_number" placeholder="Leave blank if it’s on the papers" style="margin-bottom:10px">
-          <label class="control-label" for="network-status">Hospital network</label>
-          <select id="network-status" name="network_status" aria-label="Hospital network status" style="margin-bottom:10px"><option value="unknown">I’m not sure</option><option value="network">Network hospital</option><option value="non-network">Non-network hospital</option></select>
-          <label class="control-label" for="claim-files">Documents <span class="subtle">(PDFs or photos; select more than one)</span></label>
-          <input id="claim-files" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp" required style="margin-bottom:10px">
-          <button type="submit">Add claim for review</button>
-        </form>
-        </div>
-      </details>
     </aside>
     <section class="card detail" id="detail"><div class="detail-empty"><div><h2>Select a claim to review</h2><p style="margin-top:6px">Choose a claim in the list to see its papers and suggested amount. Check the details before sending a decision.</p></div></div></section>
   </main>
+  <dialog class="claim-dialog" id="new-claim-dialog" aria-labelledby="new-claim-title">
+    <div class="dialog-head"><div><h2 id="new-claim-title">Add a claim</h2><p class="subtle">Upload the bill and any supporting papers.</p></div><button class="secondary dialog-close" id="close-new-claim" type="button">Close</button></div>
+    <div class="dialog-body">
+      <p class="subtle dialog-intro">We’ll create a tracking number and read the policy number from the files when possible. Confirm the policy number before a payment decision.</p>
+      <form id="upload-form">
+        <label class="control-label" for="claim-ref">Claim reference <span class="subtle">(optional)</span></label>
+        <input id="claim-ref" name="claim_id" placeholder="Reference printed on the papers">
+        <label class="control-label" for="policy-ref">Policy number <span class="subtle">(if known)</span></label>
+        <input id="policy-ref" name="policy_number" placeholder="Leave blank if it’s on the papers">
+        <label class="control-label" for="network-status">Hospital network</label>
+        <select id="network-status" name="network_status" aria-label="Hospital network status"><option value="unknown">I’m not sure</option><option value="network">Network hospital</option><option value="non-network">Non-network hospital</option></select>
+        <label class="control-label" for="claim-files">Documents <span class="subtle">(PDFs or photos; select more than one)</span></label>
+        <input id="claim-files" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp" required>
+        <button type="submit">Add claim for review</button>
+      </form>
+    </div>
+  </dialog>
   <div class="toast" id="toast"></div>
   <script>
     let selectedClaim = null;
@@ -116,7 +120,7 @@
     const pauseAutoRefresh = () => { const active=document.activeElement; return active!==document.body&&Boolean(active?.matches?.('input,select,textarea,button,summary')); };
     const toast = message => { const el=document.querySelector('#toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2600); };
     async function api(url, options = {}) { const request={...options,headers:new Headers(options.headers||{})}; if(request.method&&['POST','PUT','PATCH','DELETE'].includes(request.method.toUpperCase())) { const csrf=document.cookie.split('; ').find(item=>item.startsWith('starr_csrf='))?.split('=').slice(1).join('='); if(csrf) request.headers.set('X-CSRF-Token',decodeURIComponent(csrf)); } const response=await fetch(pathFor(url),request); if(response.status===401) { location.assign(pathFor('/auth/login')); throw new Error('Please sign in again.'); } if(!response.ok) { let text=await response.text(); try { text=JSON.parse(text).detail || text } catch {} throw new Error(text) } return response.json(); }
-    async function setupAuth() { const state=await api('/auth/me'); currentRole=state.role||'admin'; if(state.username) { const button=document.querySelector('#signout'); button.hidden=false; button.onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.assign(pathFor('/auth/login'))}catch(error){toast(error.message)}}; } if(!['reviewer','admin'].includes(currentRole)) document.querySelector('#upload-form').style.display='none'; }
+    async function setupAuth() { const state=await api('/auth/me'); currentRole=state.role||'admin'; if(state.username) { const button=document.querySelector('#signout'); button.hidden=false; button.onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.assign(pathFor('/auth/login'))}catch(error){toast(error.message)}}; } if(!['reviewer','admin'].includes(currentRole)) { document.querySelector('#upload-form').style.display='none'; document.querySelector('#new-claim').hidden=true; } }
     async function refresh() {
       const [queue, metrics] = await Promise.all([api('/api/claims'),api('/api/metrics')]);
       document.querySelector('#queue-count').textContent = `${queue.items.length} claims`;
@@ -197,8 +201,12 @@
       decisionForm.onsubmit=async event=>{event.preventDefault();const payload=Object.fromEntries(new FormData(decisionForm));payload.payable_amount=Number(payload.payable_amount);try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/decision`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});toast(result.soap.status==='error'?'Saved locally; core submission needs retry':'Officer decision saved');await refresh()}catch(error){toast(error.message)}};
       document.querySelector('#reconcile')?.addEventListener('click',async()=>{try{const result=await api(`/api/claims/${encodeURIComponent(c.claim_id)}/reconcile`,{method:'POST'});toast(`Core status ${result.core.Status||'updated'}`);await refresh()}catch(error){toast(error.message)}});
     }
+    const newClaimDialog=document.querySelector('#new-claim-dialog');
+    document.querySelector('#new-claim').onclick=()=>newClaimDialog.showModal();
+    document.querySelector('#close-new-claim').onclick=()=>newClaimDialog.close();
+    newClaimDialog.addEventListener('click',event=>{if(event.target===newClaimDialog)newClaimDialog.close()});
     document.querySelector('#refresh').onclick=()=>refresh().catch(error=>toast(error.message));
-    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;uploadForm.reset();uploadForm.closest('.queue-intake').open=false;await refresh()}catch(error){toast(error.message)}};
+    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;uploadForm.reset();newClaimDialog.close();await refresh()}catch(error){toast(error.message)}};
     setupAuth().then(()=>refresh()).catch(error=>toast(error.message));
     setInterval(()=>{if(!pauseAutoRefresh())refresh().catch(()=>{})},4000);
   </script>
