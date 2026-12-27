@@ -33,6 +33,8 @@
     .dialog-intro { margin-bottom:14px }
     .dialog-body input,.dialog-body select { margin-bottom:10px }
     .dialog-body input[type="file"] { padding:8px; min-height:44px }
+    .required-mark { color:var(--red); font-weight:800; margin-left:2px }
+    .dialog-body form > button[type="submit"] { width:100% }
     .claim-row { padding:10px 12px; border-bottom:1px solid #edf1f2; cursor:pointer } .claim-row:hover,.claim-row.active { background:#eaf6f4 }
     .rowtop { display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:14px } .rowbottom { margin-top:3px; display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:12px }
     .badge { display:inline-flex; border-radius:20px; padding:4px 9px; font-size:12px; font-weight:700; background:#edf1f2; color:#53646a; white-space:nowrap; text-transform:capitalize }
@@ -98,7 +100,7 @@
         <input id="policy-ref" name="policy_number" placeholder="Leave blank if it’s on the papers">
         <label class="control-label" for="network-status">Hospital network</label>
         <select id="network-status" name="network_status" aria-label="Hospital network status"><option value="unknown">I’m not sure</option><option value="network">Network hospital</option><option value="non-network">Non-network hospital</option></select>
-        <label class="control-label" for="claim-files">Documents <span class="subtle">(PDFs or photos; select more than one)</span></label>
+        <label class="control-label" for="claim-files">Documents <span class="required-mark" aria-hidden="true">*</span><span class="subtle"> (PDFs or photos; select more than one)</span></label>
         <input id="claim-files" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp" required>
         <button type="submit">Add claim for review</button>
       </form>
