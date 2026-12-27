@@ -11,7 +11,7 @@
     header strong { font-size:18px; letter-spacing:.02em } header span { color:#b7d6d3; font-size:14px }
     main { width:100%; max-width:1500px; height:calc(100vh - 64px); margin:auto; padding:16px 24px; overflow:hidden; display:grid; grid-template-columns:380px minmax(0,1fr); gap:20px; align-items:stretch }
     .card { background:white; border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 16px #183d4408 }
-    .queue { min-height:0; overflow:hidden; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto }
+    .queue { min-height:0; overflow:hidden; display:grid; grid-template-rows:auto auto minmax(0,1fr) }
     .card-head { padding:15px 17px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px }
     .queue-actions { display:flex; align-items:center; gap:8px; flex:0 0 auto }
     .queue-actions button { padding:9px 10px; white-space:nowrap }
@@ -20,10 +20,10 @@
     button.secondary { color:var(--teal); background:var(--mint) } button:disabled { opacity:.5; cursor:default }
     .metrics { display:flex; gap:10px; padding:14px; border-bottom:1px solid var(--line) } .metric { flex:1; background:#f5f8f8; padding:11px; border-radius:8px; text-align:center }
     .metric b { display:block; font-size:20px } .metric small { color:var(--muted); font-size:13px }
-    #queue-list { min-height:0; overflow:hidden }
-    .queue-pagination { min-height:52px; padding:7px 12px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--muted); font-size:13px }
-    .page-actions { display:flex; align-items:center; gap:7px }
-    .page-actions button { min-height:36px; padding:6px 9px; font-size:13px }
+    #queue-list { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable }
+    #queue-list::-webkit-scrollbar { width:9px }
+    #queue-list::-webkit-scrollbar-thumb { background:#b7c7c9; border:2px solid white; border-radius:8px }
+    #queue-list::-webkit-scrollbar-thumb:hover { background:#8fa8aa }
     dialog.claim-dialog { width:min(520px,calc(100vw - 32px)); max-width:none; max-height:90vh; border:1px solid var(--line); border-radius:14px; padding:0; color:var(--ink); background:white; box-shadow:0 24px 70px #10282e55 }
     dialog.claim-dialog::backdrop { background:#10282e99; backdrop-filter:blur(2px) }
     .dialog-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:17px 20px; border-bottom:1px solid var(--line) }
@@ -84,7 +84,6 @@
       <div class="card-head"><div><h1>Claims queue</h1><div class="subtle" id="queue-count">Loading…</div></div><div class="queue-actions"><button class="secondary" id="new-claim" type="button">New claim</button><button class="secondary" id="refresh" type="button">Refresh</button></div></div>
       <div class="metrics" id="metrics"></div>
       <div id="queue-list"></div>
-      <div class="queue-pagination" id="queue-pagination" aria-label="Claims pages"></div>
     </aside>
     <section class="card detail" id="detail"><div class="detail-empty"><div><h2>Select a claim to review</h2><p style="margin-top:6px">Choose a claim in the list to see its papers and suggested amount. Check the details before sending a decision.</p></div></div></section>
   </main>
@@ -110,13 +109,11 @@
     let selectedClaim = null;
     let currentRole = 'admin';
     let currentQueueItems = [];
-    let queuePage = 0;
     const chatSessions = new Map();
     const basePath = window.location.pathname.startsWith('/starr/') ? '/starr' : '';
     const pathFor = path => `${basePath}${path}`;
     const esc = (value) => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const money = value => value == null ? "—" : "₹" + Number(value).toLocaleString("en-IN", {maximumFractionDigits:2});
-    const queuePageSize = () => window.innerWidth <= 900 ? (window.innerHeight < 580 ? 1 : window.innerHeight < 720 ? 2 : 3) : (window.innerHeight < 720 ? 4 : 6);
     const initialCap = value => { const text=String(value??''); return text ? text[0].toLocaleUpperCase()+text.slice(1) : text; };
     const readableKey = value => initialCap(String(value??'').replaceAll('_',' ').replace(/\s+/g,' ').trim());
     const eventTitles = { claim_queued:'Claim added to review queue', automated_decision:'Copilot calculation completed', automated_decision_recalculated:'Calculation updated', officer_decision:'Officer decision recorded', network_status_updated:'Hospital network status changed', policy_identity_verified:'Policy details verified', core_submission_failed:'Core system submission needs retry', core_reconciled:'Core system status checked', claim_chat_used:'Claim chat opened' };
@@ -130,15 +127,10 @@
     async function api(url, options = {}) { const request={...options,headers:new Headers(options.headers||{})}; if(request.method&&['POST','PUT','PATCH','DELETE'].includes(request.method.toUpperCase())) { const csrf=document.cookie.split('; ').find(item=>item.startsWith('starr_csrf='))?.split('=').slice(1).join('='); if(csrf) request.headers.set('X-CSRF-Token',decodeURIComponent(csrf)); } const response=await fetch(pathFor(url),request); if(response.status===401) { location.assign(pathFor('/auth/login')); throw new Error('Please sign in again.'); } if(!response.ok) { let text=await response.text(); try { text=JSON.parse(text).detail || text } catch {} throw new Error(text) } return response.json(); }
     async function setupAuth() { const state=await api('/auth/me'); currentRole=state.role||'admin'; if(state.username) { const button=document.querySelector('#signout'); button.hidden=false; button.onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.assign(pathFor('/auth/login'))}catch(error){toast(error.message)}}; } if(!['reviewer','admin'].includes(currentRole)) { document.querySelector('#upload-form').style.display='none'; document.querySelector('#new-claim').hidden=true; } }
     function renderQueue() {
-      const pageSize=queuePageSize(); const pageCount=Math.max(1,Math.ceil(currentQueueItems.length/pageSize));
-      queuePage=Math.max(0,Math.min(queuePage,pageCount-1));
-      const start=queuePage*pageSize; const visibleItems=currentQueueItems.slice(start,start+pageSize);
-      document.querySelector('#queue-list').innerHTML=visibleItems.map(item=>`<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(initialCap(item.status))}</span></div><div class="rowbottom"><span>${esc(item.policy_number||'Policy number needs review')} · ${esc(initialCap(item.claim_type||'inpatient'))}</span><span>${item.decision?`${esc(initialCap(item.decision))} · ${money(item.payable_amount)}`:(item.fraud_flags?.length?'⚠ Review signal':'')}</span></div></div>`).join('')||'<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
-      const from=currentQueueItems.length?start+1:0; const to=Math.min(start+pageSize,currentQueueItems.length);
-      document.querySelector('#queue-pagination').innerHTML=currentQueueItems.length>pageSize?`<span>Showing ${from} to ${to} of ${currentQueueItems.length}</span><div class="page-actions"><button class="secondary" id="previous-claims" type="button" aria-label="Previous claims page" ${queuePage===0?'disabled':''}>Previous</button><span>Page ${queuePage+1} of ${pageCount}</span><button class="secondary" id="next-claims" type="button" aria-label="Next claims page" ${queuePage>=pageCount-1?'disabled':''}>Next</button></div>`:`<span>${currentQueueItems.length?`Showing ${from} to ${to} of ${currentQueueItems.length}`:'No claims yet'}</span>`;
+      const queueList=document.querySelector('#queue-list'); const queueScrollTop=queueList.scrollTop;
+      queueList.innerHTML=currentQueueItems.map(item=>`<div class="claim-row ${selectedClaim===item.claim_id?'active':''}" data-id="${esc(item.claim_id)}"><div class="rowtop"><span>${esc(item.claim_id)}</span><span class="badge ${esc(item.status)}">${esc(initialCap(item.status))}</span></div><div class="rowbottom"><span>${esc(item.policy_number||'Policy number needs review')} · ${esc(initialCap(item.claim_type||'inpatient'))}</span><span>${item.decision?`${esc(initialCap(item.decision))} · ${money(item.payable_amount)}`:(item.fraud_flags?.length?'⚠ Review signal':'')}</span></div></div>`).join('')||'<div class="subtle" style="padding:18px">No claims have been queued yet.</div>';
+      queueList.scrollTop=queueScrollTop;
       document.querySelectorAll('.claim-row').forEach(el=>el.onclick=()=>openClaim(el.dataset.id));
-      document.querySelector('#previous-claims')?.addEventListener('click',()=>{queuePage--;renderQueue()});
-      document.querySelector('#next-claims')?.addEventListener('click',()=>{queuePage++;renderQueue()});
     }
     async function refresh() {
       const [queue, metrics] = await Promise.all([api('/api/claims'),api('/api/metrics')]);
@@ -148,7 +140,7 @@
       renderQueue();
       if(selectedClaim) { const present=queue.items.some(item=>item.claim_id===selectedClaim); if(present) await renderDetail(selectedClaim); }
     }
-    async function openClaim(id) { selectedClaim=id; const index=currentQueueItems.findIndex(item=>item.claim_id===id); if(index>=0) queuePage=Math.floor(index/queuePageSize()); await refresh(); }
+    async function openClaim(id) { selectedClaim=id; await refresh(); }
     function sourceLink(field, claim) {
       const src=claim.fields?.field_sources?.[field]; const doc=claim.documents.find(d=>d.filename===src?.filename);
       if(!src||!doc) return esc(claim.fields?.[field]);
@@ -223,7 +215,7 @@
     document.querySelector('#close-new-claim').onclick=()=>newClaimDialog.close();
     newClaimDialog.addEventListener('click',event=>{if(event.target===newClaimDialog)newClaimDialog.close()});
     document.querySelector('#refresh').onclick=()=>refresh().catch(error=>toast(error.message));
-    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;queuePage=0;uploadForm.reset();newClaimDialog.close();await refresh()}catch(error){toast(error.message)}};
+    document.querySelector('#upload-form').onsubmit=async event=>{event.preventDefault();const uploadForm=event.currentTarget;const form=new FormData(uploadForm);try{const result=await api('/api/claims',{method:'POST',body:form});toast('Claim queued');selectedClaim=result.claim_id;document.querySelector('#queue-list').scrollTop=0;uploadForm.reset();newClaimDialog.close();await refresh()}catch(error){toast(error.message)}};
     setupAuth().then(()=>refresh()).catch(error=>toast(error.message));
     setInterval(()=>{if(!pauseAutoRefresh())refresh().catch(()=>{})},4000);
   </script>
